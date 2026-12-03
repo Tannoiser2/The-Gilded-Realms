@@ -3238,10 +3238,10 @@ func _p_forza(p: Dictionary) -> void:
 	_metti(passi)
 
 func _p_avanzano(_p: Dictionary) -> void:
-	## Ogni Sarrukar avanza di una casella verso il Muro, o verso la Rocca se il Muro non c'è più.
+	## Dopo l'Assalto ogni Sarrukar scende fino alla casella a ridosso del Muro, o della Rocca se il Muro non c'è più.
 	for l in corsie_usate():
 		var C := corsia(l)
-		C["sar"] = min(C["sar"] + 1, 2 if C["muro"] > 0 else 3)
+		C["sar"] = 2 if C["muro"] > 0 else 3
 
 func _p_assegna(p: Dictionary) -> void:
 	if p["corsie"].is_empty() or S["sconfitta"]:
@@ -3277,9 +3277,9 @@ func _r_difendi_fortezza(g: int, tot: int, p: Dictionary) -> void:
 	var C := corsia(l)
 	var s: Array = [6, 4] if S["round"] <= 5 else [7, 5]
 	if tot >= s[0]:
-		_log("Corsia %d difesa! (%d Marchi): 1 Avanzamento in Coda." % [l, tot])
+		_log("Corsia %d difesa! (%d Marchi): l'Alleanza ottiene 1 Punto Regno." % [l, tot])
 		_montanari(g, p, true)
-		_metti([{"f": "accelera", "g": g, "tipo": "", "n": 1}])
+		_pr(1)
 		return
 	var era_muro: bool = C["muro"] > 0
 	if tot >= s[1]:
@@ -3321,8 +3321,8 @@ func _r_fronte_coop(g: int, tot: int, p: Dictionary) -> void:
 	var s: Array = [8, 5] if S["round"] <= 5 else [9, 6]
 	if tot >= s[1]:
 		if tot >= s[0]:
-			_log("Strage sul Fronte, corsia %d: 1 Avanzamento in Coda." % l)
-			_metti([{"f": "accelera", "g": g, "tipo": "", "n": 1}])
+			_log("Strage sul Fronte, corsia %d: l'Alleanza ottiene 1 Punto Regno." % l)
+			_pr(1)
 			if C["bes"] != "":
 				C["bes"] = ""
 		else:
@@ -3404,6 +3404,8 @@ func _d_integrita(_at: Dictionary, a: Dictionary) -> void:
 func _op_alleanza(g: int, op: Array, finale: bool) -> void:
 	var G: Dictionary = S["G"][g]
 	var co: Dictionary = S["coop"]
+	if finale:
+		return
 	for p in Dati.PROV_PR:
 		var t: String = G["rp_tok"].get(p, "via")
 		if t == "su" and G["prov"][p] > 0:
