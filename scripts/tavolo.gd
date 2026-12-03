@@ -48,7 +48,7 @@ func _ready() -> void:
 	mondo.add_child(cam)
 	var piano := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(60, 44)
+	pm.size = Vector2(80, 64)
 	piano.mesh = pm
 	piano.material_override = _colore(Color(0.2, 0.15, 0.11))
 	piano.position = Vector3(0, -0.02, 3)
@@ -70,23 +70,23 @@ func vista_piatta(si: bool) -> void:
 func _camera() -> void:
 	inclinazione = clamp(inclinazione, 0.35, 1.56)
 	dist = clamp(dist, 5.0, 44.0)
-	bersaglio.x = clamp(bersaglio.x, -13.0, 13.0)
-	bersaglio.z = clamp(bersaglio.z, -5.0, 12.0)
+	bersaglio.x = clamp(bersaglio.x, -14.0, 19.0)
+	bersaglio.z = clamp(bersaglio.z, -10.0, 20.0)
 	var d := Vector3(sin(imbardata) * cos(inclinazione), sin(inclinazione), cos(imbardata) * cos(inclinazione))
 	cam.position = bersaglio + d * dist
 	cam.look_at(bersaglio, Vector3(-sin(imbardata), 0.001, -cos(imbardata)) if inclinazione > 1.5 else Vector3.UP)
 
 func centro_regno(g: int, n: int) -> Vector3:
-	return Vector3(0, 0, 1.2) if n == 1 else Vector3(-6.6 + (g % 2) * 13.2, 0, 0.6 + (g / 2) * 7.4)
+	return Vector3(0, 0, 0.6) if n == 1 else Vector3(-6.6 + (g % 2) * 13.2, 0, 0.6 + (g / 2) * 10.2)
 
 func inquadra(g: int, n: int) -> void:
 	## Porta la camera sul Regno g; con g < 0 inquadra tutto il tavolo.
 	if g < 0:
-		bersaglio = Vector3(0, 0, 1.6 if n <= 2 else 4.6)
-		dist = 20.0 if n == 1 else (27.0 if n == 2 else 35.0)
+		bersaglio = Vector3(0, 0, 1.6 if n <= 2 else 6.4)
+		dist = 22.0 if n == 1 else (29.0 if n == 2 else 40.0)
 	else:
-		bersaglio = centro_regno(g, n) + Vector3(0, 0, 1.3)
-		dist = 17.5
+		bersaglio = centro_regno(g, n) + Vector3(0, 0, 3.6)
+		dist = 19.0
 	_camera()
 
 func _sposta(rel: Vector2) -> void:
@@ -280,16 +280,16 @@ func aggiorna(m: Motore, vista: int, mostra_posture: bool) -> void:
 	UI.svuota(pezzi)
 	var S: Dictionary = m.S
 	# tabellone centrale
-	var tb := _carta("t/t17", Vector3(0, 0, -4.6), 3.75, 22.0, PI * 0.5, false, 0.05)
+	var tb := _carta("co/centro" if m.var_coop() else "t/t17", Vector3(0, 0, -4.6), 3.75, 22.0, PI * 0.5, false, 0.05)
 	for r in range(1, S["ultimo"] + 1):
 		var e: Dictionary = S["eventi"][r - 1]
 		var pos := _posto_evento(r)
 		var id := m.evento_visibile(vista, r)
 		if r < S["round"] or (r == S["round"] and not e["coperto"]):
-			if Dati.EVENTI[e["id"]]["tipo"] != "minaccia":
+			if Dati.ev(e["id"])["tipo"] != "minaccia":
 				continue
 		if id != "":
-			_carta(Dati.EVENTI[id]["img"], pos, 0.74, 1.13, PI * 0.5, e["coperto"])
+			_carta(Dati.ev(id)["img"], pos, 0.74, 1.13, PI * 0.5, e["coperto"])
 		else:
 			_carta("c/retro_evento", pos, 0.74, 1.13, PI * 0.5, false)
 		if e["velo"] != null and e["coperto"]:
@@ -300,92 +300,189 @@ func aggiorna(m: Motore, vista: int, mostra_posture: bool) -> void:
 			_solido(_cilindro(0.14, 0.04), Color(0.7, 0.72, 0.78), pos + Vector3(-0.42, 0.08, -0.22), 0.3)
 	# gettoni Rotta ancora disponibili
 	var k := 0
-	for t in Dati.ROTTE:
+	for t in S["rotte"]:
 		for i in S["rotte"][t]:
 			_carta("t/t%02d" % Dati.ROTTE[t]["t"], Vector3(-10.4 + i * 0.5, 0.06 + i * 0.01, -5.9 + k * 0.62), 0.5, 0.5, 0, false, 0.05)
 		k += 1
-	# Fronte di Guerra (solitario)
+	# Fronte di Guerra (solitario): la plancia originale del Fronte
 	if S["solo"]:
-		for i in 14:
-			var c := Color(0.25, 0.4, 0.3) if i <= 6 else (Color(0.5, 0.42, 0.2) if i <= 12 else Color(0.6, 0.15, 0.12))
-			_solido(_cubo(Vector3(0.62, 0.06, 0.62)), c, Vector3(-4.2 + i * 0.66, 0.03, -7.2), 0.9)
-		_pedina("attacco", Color(0.75, 0.16, 0.14), Vector3(-4.2 + min(S["fronte"]["pos"], 13) * 0.66, 0.06, -7.2), 0.7)
-		for i in S["fronte"]["entro"].size():
-			_carta(Dati.img_carta(S["fronte"]["entro"][i]), Vector3(6.4 + i * 1.0, 0.02, -7.4), 0.9, 1.37)
+		_fronte(m)
+	# la Fortezza (cooperativo): la plancia originale con corsie, Mura e Rocche
+	if m.var_coop():
+		_fortezza(m)
+	if m.opp_attiva("gemme"):
+		_carta("plance/mercato_gemme", Vector3(9.0, 0.0, -8.3), 3.0, 1.53, 0, false, 0.04)
 	# i Regni
 	var n: int = S["G"].size()
 	for g in n:
 		_regno(m, g, centro_regno(g, n), g == vista, mostra_posture)
 
+func _su(o: Vector3, x0: float, z0: float, larg: float, alt: float, u: float, v: float, y := 0.06) -> Vector3:
+	## Un punto della plancia (u, v da 0 a 1) che ha l'angolo in alto a sinistra in (x0, z0).
+	return o + Vector3(x0 + u * larg, y, z0 + v * alt)
+
+func _fronte(m: Motore) -> void:
+	var S: Dictionary = m.S
+	var L := 9.6
+	var A := L * 683.0 / 2048.0
+	var x0 := -L * 0.5
+	var z0 := -11.0
+	_carta("plance/fronte", Vector3(0, 0, z0 + A * 0.5), L, A, 0, false, 0.05)
+	var o := Vector3.ZERO
+	var pos: int = min(S["fronte"]["pos"], 13)
+	_pedina("attacco", Color(0.75, 0.16, 0.14), _su(o, x0, z0, L, A, 0.519 + pos * 0.0336, 0.83), 0.55)
+	# Alleati nelle tre nicchie con il calice
+	var al := []
+	for c in S["G"][0]["cons"]:
+		if Dati.ALLEATI.has(c) or _alleato_fazione(c):
+			al.append(c)
+	for k in min(al.size(), 3):
+		_carta(Dati.CONSIGLIERI[al[k]]["img"], _su(o, x0, z0, L, A, 0.07 + k * 0.118, 0.24, 0.05), 0.66, 1.0)
+	# Entroterra del Fronte sulla mensola di legno
+	for i in S["fronte"]["entro"].size():
+		_carta(Dati.img_carta(S["fronte"]["entro"][i]), _su(o, x0, z0, L, A, 0.56 + i * 0.14, 0.67, 0.05), 0.62, 0.95, PI * 0.5)
+
+func _alleato_fazione(c: String) -> bool:
+	for f in Dati.ALLEATI_FAZIONE:
+		if Dati.ALLEATI_FAZIONE[f].has(c):
+			return true
+	return false
+
+func _fortezza(m: Motore) -> void:
+	var co: Dictionary = m.S["coop"]
+	var L := 4.8
+	var A := L * 2.0
+	var x0 := 14.0
+	var z0 := -1.6
+	var o := Vector3.ZERO
+	_carta("co/fortezza", Vector3(x0 + L * 0.5, 0, z0 + A * 0.5), L, A, 0, false, 0.05)
+	var vs := [0.05, 0.14, 0.26, 0.43]
+	for l in range(1, 5):
+		var C: Dictionary = co["corsie"][l - 1]
+		var u := 0.125 + (l - 1) * 0.25
+		if not C["usata"]:
+			_solido(_cubo(Vector3(L * 0.24, 0.02, A * 0.42)), Color(0.08, 0.07, 0.07), _su(o, x0, z0, L, A, u, 0.24, 0.06), 0.9)
+			continue
+		_carta("co/muro_%d" % C["muro"], _su(o, x0, z0, L, A, u, 0.345, 0.05), L * 0.24, L * 0.24 * 306.0 / 480.0, 0, false, 0.04)
+		_carta("co/rocca_%d" % C["rocca"], _su(o, x0, z0, L, A, u, 0.43, 0.05), L * 0.24, L * 0.24 * 306.0 / 480.0, 0, false, 0.04)
+		if C["sar"] >= 0:
+			_carta("co/sarrukar", _su(o, x0, z0, L, A, u, vs[C["sar"]], 0.07), 0.8, 0.67, 0, false, 0.08)
+		if C["cat"] > 0:
+			_carta("co/catapulta" if C["cat"] == 1 else "co/catapulta_r", _su(o, x0, z0, L, A, u + 0.06, 0.05, 0.16), 0.62, 0.52, 0, false, 0.08)
+		if C["bes"] != "":
+			_carta(Dati.BES[C["bes"]]["img"], _su(o, x0, z0, L, A, u - 0.06, 0.15, 0.16), 0.62, 0.52, 0, false, 0.08)
+		if C["add"] != "":
+			_carta(Dati.ADDON[C["add"]]["img"], _su(o, x0, z0, L, A, u, 0.5, 0.05), 0.75, 0.7, 0, false, 0.05)
+	# le tre Requisizioni di Guerra
+	for i in co["req"].size():
+		_carta(Dati.REQUISIZIONI[co["req"][i]]["img"], _su(o, x0, z0, L, A, 0.17 + i * 0.333, 0.69, 0.05), 1.3, 1.98)
+	# Punti Regno sul tracciato da 0 a 10: oltre il 10 un gettone d'oro segna la decina
+	var pr: int = co["pr"]
+	if pr > 10:
+		_solido(_cilindro(0.16, 0.05), UI.ORO, _su(o, x0, z0, L, A, 0.07 + 10 * 0.0862, 0.9, 0.09), 0.3)
+	_carta("co/pr_segnalino", _su(o, x0, z0, L, A, 0.07 + (pr % 11 if pr <= 10 else pr - 10) * 0.0862, 0.92, 0.1), 0.32, 0.46, 0, false, 0.05)
+
+const PANNELLO_FAZ := {"lorian": "plance/faz_lorian", "kihleed": "plance/faz_kihleed", "ender": "plance/faz_ender", "gnorvic": "plance/faz_gnorvic"}
+
 func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> void:
+	## Il Regno sulle plance originali: la striscia con Province, Carovana e nicchie dei Consiglieri,
+	## sotto la plancia con Popolazione, Tesoro, Esercito e Coda di Costruzione.
 	var S: Dictionary = m.S
 	var G: Dictionary = S["G"][g]
 	var F: Dictionary = Dati.FAZIONI[G["fazione"]]
 	var col: Color = F["col"]
-	# tappeto del Regno con il colore della fazione
-	_solido(_cubo(Vector3(12.6, 0.04, 7.0)), col.darkened(0.72), o + Vector3(0, 0.0, 2.4), 0.95)
-	_solido(_cubo(Vector3(12.6, 0.05, 0.12)), col, o + Vector3(0, 0.01, -1.05), 0.6)
-	# Province
+	# striscia superiore
+	var SL := 12.6
+	var SA := SL * 567.0 / 2048.0
+	var sx := -6.3
+	var sz := -1.1
+	_carta("plance/regno_striscia", o + Vector3(0, 0, sz + SA * 0.5), SL, SA, 0, false, 0.05)
+	_solido(_cubo(Vector3(SL, 0.05, 0.1)), col, o + Vector3(0, 0.0, sz - 0.08), 0.6)
 	var i := 0
 	for p in Dati.PROV:
-		var pp := o + Vector3(-3.4 + i * 1.7, 0.03, 0.6)
-		_carta("prov/%s_%d" % [p, G["prov"][p]], pp, 1.6, 2.74)
+		var pp := _su(o, sx, sz, SL, SA, 0.04 + i * 0.083, 0.37, 0.05)
+		_carta("prov/%s_%d" % [p, G["prov"][p]], pp, 0.98, 1.68)
 		if G["postura"] == "lavoro" and G["dove"] == p and mostra_posture:
-			_pedina("lavoro", col.lightened(0.25), pp + Vector3(0, 0.06, 0.2), 0.8)
+			_pedina("lavoro", col.lightened(0.25), pp + Vector3(0, 0.06, 0.3), 0.6)
 		if p == "mil":
 			for f in G["forti"]:
-				_solido(_cubo(Vector3(0.2, 0.2, 0.2)), Color(0.62, 0.66, 0.66), pp + Vector3(-0.5 + (f % 5) * 0.25, 0.16 + (f / 5) * 0.21, 0.75), 0.8)
+				_solido(_cubo(Vector3(0.16, 0.16, 0.16)), Color(0.62, 0.66, 0.66), pp + Vector3(-0.32 + (f % 4) * 0.21, 0.12 + (f / 4) * 0.17, 0.55), 0.8)
 			if mostra_posture and G["postura"] == "difesa":
-				_pedina("difesa", col.lightened(0.25), pp + Vector3(0, 0.06, 0.1), 0.8)
+				_pedina("difesa", col.lightened(0.25), pp + Vector3(0, 0.06, 0.1), 0.6)
 		i += 1
-	if mostra_posture and G["postura"] == "attacco":
-		_pedina("attacco", col.lightened(0.25), o + Vector3(4.9, 0.06, 0.1), 0.8)
-	# Conoscenze sopra le Province
+	# Conoscenze sopra le Province, fuori dalla plancia
 	for c in G["con"].size():
 		var K: Dictionary = Dati.CONOSCENZE[G["con"][c]]
-		_carta("t/t%02d" % K["t"], o + Vector3(-3.4 + Dati.PROV.find(K["p"]) * 1.7, 0.03 + c * 0.012, -1.42 - 0.0 * c + (c % 2) * 0.0), 1.2, 0.72, 0, false, 0.04)
-	# Popolazione: in piedi se disponibile, stesa se esaurita
-	for k in 6:
-		_pedina("lavoro", col if k < G["pop"] else Color(0.3, 0.29, 0.28), o + Vector3(-5.9 + (k % 3) * 0.55, 0.04, -0.4 + (k / 3) * 0.75), 0.6, k >= G["pop"])
-	_carta("t/t%02d" % F["pop"], o + Vector3(-5.35, 0.03, 1.5), 1.3, 1.3, 0, false, 0.05)
-	# Tesoro
-	var t := o + Vector3(4.4, 0.04, 0.9)
-	_pila(_cilindro(0.14, 0.045), UI.ORO, t, G["arg"] / 2, 0.047)
-	_pila(_cilindro(0.12, 0.04), Color(0.75, 0.77, 0.8), t + Vector3(1.3, 0, 0), G["arg"] % 2, 0.042)
-	_pila(_cubo(Vector3(0.24, 0.17, 0.2)), Color(0.6, 0.66, 0.66), t + Vector3(0, 0, 0.75), G["mat"], 0.175, 4, 0.3, 0.85)
-	_pila(_cilindro(0.13, 0.09, 10), Color(0.87, 0.76, 0.56), t + Vector3(0, 0, 1.5), G["cibo"], 0.093, 4, 0.3, 0.85)
-	for k in G["gemme"]:
-		_solido(_gemma(), Color(0.55, 0.3, 0.8), t + Vector3(1.3 + (k % 2) * 0.3, 0.1, 0.7 + (k / 2) * 0.3), 0.15)
-	for k in G["det"]:
-		_solido(_cilindro(0.11, 0.04, 6), Color(0.72, 0.2, 0.18), t + Vector3(1.3 + (k % 2) * 0.28, 0.02 + 0, 1.6 + (k / 2) * 0.26), 0.5)
-	# Carovana: a casa o in viaggio
+		var q := 0
+		for d in c:
+			if Dati.CONOSCENZE[G["con"][d]]["p"] == K["p"]:
+				q += 1
+		_carta("t/t%02d" % K["t"], _su(o, sx, sz, SL, SA, 0.04 + Dati.PROV.find(K["p"]) * 0.083, 0.0, 0.03 + q * 0.02) + Vector3(0, 0, -0.55 - q * 0.3), 0.98, 0.59, 0, false, 0.04)
+	# Carovana nel suo scaffale, Rotte nei riquadri
 	if G["car"]["stato"] == "casa":
-		_carta("t/t%02d" % F["car"], o + Vector3(5.5, 0.03, -0.45), 1.1, 0.68, 0, false, 0.05)
+		_carta("t/t%02d" % F["car"], _su(o, sx, sz, SL, SA, 0.5, 0.2), 1.3, 0.8, 0, false, 0.05)
 	else:
 		var pe := _posto_evento(min(G["car"]["round"], S["ultimo"]))
 		_carta("t/t%02d" % F["car"], pe + Vector3(0, 0.06 + g * 0.03, 0), 0.9, 0.56, 0, false, 0.05)
 	for k in G["rotte"].size():
-		_carta("t/t%02d" % Dati.ROTTE[G["rotte"][k]]["t"], o + Vector3(4.2 + k * 0.52, 0.03, -0.45), 0.48, 0.48, 0, false, 0.05)
-	# Esercito: una pedina per Unità
+		var r: String = G["rotte"][k]
+		_carta("co/rotta_pr" if r == "pr" else "t/t%02d" % Dati.ROTTE[r]["t"], _su(o, sx, sz, SL, SA, 0.465 + (k % 2) * 0.07, 0.43 + (k / 2) * 0.17), 0.5, 0.5, 0, false, 0.05)
+	if mostra_posture and G["postura"] == "attacco":
+		_pedina("attacco", col.lightened(0.25), _su(o, sx, sz, SL, SA, 0.4, 0.85), 0.6)
+	# Consiglieri nelle nicchie: il Consigliere di fazione nella prima, poi il Consiglio
+	var nic := [0.66, 0.79]
+	var resto := []
+	for k in G["cons"].size():
+		var c: String = G["cons"][k]
+		if S["solo"] and (Dati.ALLEATI.has(c) or _alleato_fazione(c)):
+			continue
+		if k < 2:
+			_carta(Dati.CONSIGLIERI[c]["img"], _su(o, sx, sz, SL, SA, nic[k], 0.36), 0.95, 1.45)
+		else:
+			resto.append(c)
+	for k in resto.size():
+		_carta(Dati.CONSIGLIERI[resto[k]]["img"], _su(o, sx, sz, SL, SA, 0.92, 0.36, 0.05 + k * 0.03) + Vector3(k * 0.12, 0, k * 0.1), 0.95, 1.45)
+	# plancia del Regno
+	var RA := 6.4
+	var RL := RA * 1045.0 / 2048.0
+	var rx := -6.3
+	var rz := sz + SA + 0.15
+	_carta("plance/regno", o + Vector3(rx + RL * 0.5, 0, rz + RA * 0.5), RL, RA, 0, false, 0.05)
+	if PANNELLO_FAZ.has(G["fazione"]):
+		_carta(PANNELLO_FAZ[G["fazione"]], o + Vector3(5.85, 0, rz + 0.3 + 1.7), 0.85, 3.4, 0, false, 0.05)
+	# Popolazione nei sei cerchi: in piedi se disponibile, stesa se esaurita
+	for k in G["popmax"]:
+		var c2 := _su(o, rx, rz, RL, RA, [0.135, 0.32][k % 2], [0.0625, 0.156, 0.253][k / 2])
+		_pedina("lavoro", col if k < G["pop"] else Color(0.3, 0.29, 0.28), c2, 0.5, k >= G["pop"])
+	# Tesoro nella cassa
+	var t := _su(o, rx, rz, RL, RA, 0.53, 0.05, 0.04)
+	_pila(_cilindro(0.12, 0.04), UI.ORO, t, G["arg"] / 2, 0.042, 6, 0.27)
+	_pila(_cilindro(0.1, 0.035), Color(0.75, 0.77, 0.8), t + Vector3(1.1, 0, 0), G["arg"] % 2, 0.037)
+	_pila(_cubo(Vector3(0.2, 0.15, 0.17)), Color(0.6, 0.66, 0.66), t + Vector3(0, 0, 0.62), G["mat"], 0.152, 4, 0.25, 0.85)
+	_pila(_cilindro(0.11, 0.08, 10), Color(0.87, 0.76, 0.56), t + Vector3(0, 0, 1.15), G["cibo"], 0.083, 4, 0.25, 0.85)
+	for k in G["gemme"]:
+		_solido(_gemma(), Color(0.55, 0.3, 0.8), t + Vector3(1.1 + (k % 2) * 0.26, 0.1, 0.55 + (k / 2) * 0.26), 0.15)
+	for k in G["det"]:
+		_solido(_cilindro(0.1, 0.04, 6), Color(0.72, 0.2, 0.18), t + Vector3(1.1 + (k % 2) * 0.24, 0.02, 1.15 + (k / 2) * 0.22), 0.5)
+	# Esercito nella colonna: una pedina per Unità
 	for k in G["eser"].size():
 		var l: String = G["eser"][k]["l"]
 		var sag := "difesa" if Dati.LATI[l].get("dif", 0) >= 2 else "attacco"
-		_pedina(sag, col.lightened(0.1) if not Dati.LATI[l].get("com", false) else UI.ORO, o + Vector3(-5.9 + k * 0.62, 0.04, 3.0), 0.66 if not Dati.LATI[l].get("com", false) else 0.8)
-	# Coda di Costruzione: quattro colonne, la posizione 1 più vicina al Territorio
+		var com: bool = Dati.LATI[l].get("com", false)
+		_pedina(sag, col.lightened(0.1) if not com else UI.ORO, _su(o, rx, rz, RL, RA, [0.16, 0.32][k % 2], 0.47 + (k / 2) * 0.085), 0.5 if not com else 0.62)
+	# Coda di Costruzione: le carte sporgono dal bordo destro, la posizione 1 in basso
 	var conta := {}
 	for x in G["coda"]:
 		var c: int = conta.get(x["pos"], 0)
 		conta[x["pos"]] = c + 1
-		_carta(Dati.img_lato(x["l"]), o + Vector3(-5.7 + (min(x["pos"], 4) - 1) * 1.0 + c * 0.1, 0.03 + c * 0.035, 4.6 + c * 0.16), 0.9, 1.37, PI if Dati.capovolta(x["c"], x["l"]) else 0.0)
+		var v: float = [0.87, 0.62, 0.37, 0.12][min(x["pos"], 4) - 1]
+		_carta(Dati.img_lato(x["l"]), _su(o, rx, rz, RL, RA, 1.0, v, 0.04 + c * 0.035) + Vector3(0.42 + c * 0.16, 0, c * 0.12), 0.9, 1.37, PI if Dati.capovolta(x["c"], x["l"]) else 0.0)
 	# Territorio
+	var tx := rx + RL + 1.55
 	for k in G["terr"].size():
-		_carta(Dati.img_lato(G["terr"][k]["l"]), o + Vector3(-1.4 + (k % 9) * 0.82, 0.03 + (k / 9) * 0.04, 2.9 + (k / 9) * 0.5), 0.78, 1.19, PI if Dati.capovolta(G["terr"][k]["c"], G["terr"][k]["l"]) else 0.0)
+		_carta(Dati.img_lato(G["terr"][k]["l"]), o + Vector3(tx + (k % 8) * 0.82, 0.03 + (k / 8) * 0.04, rz + 0.8 + (k / 8) * 0.55), 0.78, 1.19, PI if Dati.capovolta(G["terr"][k]["c"], G["terr"][k]["l"]) else 0.0)
 	# Entroterra: scoperto solo per chi guarda il proprio Regno
 	for k in G["entro"].size():
-		if mio:
-			_carta(Dati.img_carta(G["entro"][k]), o + Vector3(-1.4 + k * 0.95, 0.03, 4.75), 0.9, 1.37)
-		else:
-			_carta("c/retro_impresa", o + Vector3(-1.4 + k * 0.95, 0.03, 4.75), 0.9, 1.37)
-	# Consiglieri
-	for k in G["cons"].size():
-		_carta(Dati.CONSIGLIERI[G["cons"][k]]["img"], o + Vector3(4.2 + (k % 3) * 0.95, 0.03, 3.6 + (k / 3) * 1.45), 0.9, 1.37)
+		var img: String = Dati.img_carta(G["entro"][k]) if mio else "c/retro_impresa"
+		_carta(img, o + Vector3(tx + (k % 6) * 0.95, 0.03 + (k / 6) * 0.04, rz + 3.6 + (k / 6) * 0.4), 0.9, 1.37)
+

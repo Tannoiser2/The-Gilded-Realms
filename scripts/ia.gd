@@ -72,7 +72,67 @@ static func scegli(m: Motore) -> int:
 			return m._caso(op.size())
 		"bottino":
 			return 0
+		"bottino_coop":
+			return 1 if op.size() > 1 and G["pop"] >= 4 else 0
+		"scegli_unita":
+			return _scegli_unita(m, g, at["p"], op)
+		"therosid":
+			return 0 if m.unita(g) < 2 else 1
+		"premi":
+			return _premi(m, op)
+		"vendi_premi":
+			return op.size() - 1
+		"riordina":
+			return _riordina(m, op)
+		"kassim":
+			return op.size() - 1
+		"prod_scelta":
+			return 0
+		"tributo":
+			return 0 if G["gemme"] < 3 and m.S["round"] >= 4 else 1
+		"carovana":
+			var i := -1
+			for j in op.size():
+				if op[j]["a"]["k"] == "affare":
+					i = j
+			if i >= 0:
+				return i
+			return _trova(op, "domanda") if _trova(op, "domanda") >= 0 else op.size() - 1
+		"assegna":
+			return _migliore(op, func(o): return m.unita(o["a"]["g"]) * 10 + m.S["G"][o["a"]["g"]]["det"])
+		"bersaglio_balista", "potenzia", "dono_gemma":
+			return 0
+		"dono_risorsa":
+			return _migliore(op, func(o): return -m.S["G"][o["a"]["g"]]["arg"])
+		"alleanza_scelta":
+			return 1 if op.size() > 1 and m.S["sparse"] > 0 else 0
+		"integrita":
+			return 0
+		"accetta":
+			return 0 if m._ia_accetta(g, at["p"]) else 1
+		"negozia":
+			return op.size() - 1
+		"scarta_carte":
+			return _migliore(op, func(o): return -_valore_carta(m, g, G[o["a"]["da"]][o["a"]["i"]]))
+		"caserma_f":
+			return 0 if G["pop"] >= 4 else 1
+		"pirro":
+			return 0
 	return 0
+
+static func _premi(m: Motore, op: Array) -> int:
+	## Ricompense dei Serpens: le preferite, finché i Punti Prosperità bastano.
+	for id in ["acciaio", "tattiche", "volume2", "fertili", "rinforzi", "decreto", "campi", "tesoro"]:
+		for i in op.size():
+			if op[i]["a"]["id"] == id:
+				return i
+	return op.size() - 1
+
+static func _riordina(m: Motore, op: Array) -> int:
+	## Decreto del Sovrano: prima gli Eventi favorevoli, le Invasioni il più tardi possibile.
+	return _migliore(op, func(o):
+		var E: Dictionary = Dati.ev(m.S["eventi"][o["a"]["r"] - 1]["id"])
+		return -5.0 if E["tipo"] == "inv" else (1.0 if E["tipo"] == "prod" else 0.0))
 
 static func _trova(op: Array, k: String) -> int:
 	for i in op.size():
@@ -192,7 +252,7 @@ static func _costruzione(m: Motore, g: int, op: Array) -> int:
 
 static func _invasione_in_vista(m: Motore, g: int) -> bool:
 	var id := m.evento_visibile(g, m.S["round"])
-	return id != "" and Dati.EVENTI[id]["tipo"] == "inv"
+	return id != "" and Dati.ev(id)["tipo"] == "inv"
 
 static func _azioni(m: Motore, g: int, op: Array) -> int:
 	var G: Dictionary = m.S["G"][g]
@@ -251,6 +311,26 @@ static func _azioni(m: Motore, g: int, op: Array) -> int:
 			"coscrizione":
 				if m.S["fronte"]["pos"] >= 11 and G["pop"] >= 4:
 					v = 3.0
+			"al_tok":
+				v = 2.7
+			"al_req":
+				v = 3.2 if m.S["coop"]["pr"] >= 4 else 0.0
+			"al_ricostruisci":
+				v = 5.0
+			"al_balista":
+				v = 3.4
+			"al_su":
+				v = 3.0 if m.S["coop"]["pr"] >= 7 else 0.0
+				if a["x"] == "rocca" and m.corsia(a["l"])["rocca"] <= 2:
+					v = 4.2
+			"al_gemma":
+				v = 1.6 if G["gemme"] >= 3 else 0.0
+			"esaltati":
+				v = 2.9 if G["pop"] >= 5 else 0.0
+			"mercato_gemme":
+				v = 3.6
+			"scarta_tipo":
+				v = 0.5
 			"merci":
 				if G["arg"] >= 12 and a["r"] == "mat" and G["mat"] < 2:
 					v = 1.0
@@ -271,10 +351,18 @@ static func _postura(m: Motore, g: int, op: Array) -> int:
 	var s := "lavoro"
 	if inv and scoperto > 1:
 		s = "difesa"
+	elif m.var_coop() and m.unita(g) >= 2 and not inv:
+		for l in m.corsie_usate():
+			if m.corsia(l)["sar"] >= 1:
+				s = "attacco"
 	elif not noto and scoperto > 3 and m._caso(4) > 0:
 		s = "difesa"
 	elif m.unita(g) >= 2 and not inv:
 		var bersagli: bool = (G["con"].has("assedio") and not m.S["minacce"].is_empty()) or (m.S["solo"] and m.S["fronte"]["pos"] >= 4)
+		if m.var_coop():
+			for l in m.corsie_usate():
+				if m.corsia(l)["sar"] >= 2:
+					bersagli = true
 		if bersagli or (not m.S["solo"] and m.unita(g) >= 4 and m._caso(3) == 0):
 			s = "attacco"
 	if s == "lavoro":
@@ -292,8 +380,26 @@ static func _postura(m: Motore, g: int, op: Array) -> int:
 	return 0
 
 static func _campagne(m: Motore, g: int, op: Array) -> int:
-	for k in ["carta", "predoni", "fronte", "entro"]:
+	for k in ["carta", "predoni", "fronte", "fronte_coop", "entro"]:
 		var i := _trova(op, k)
 		if i >= 0:
 			return i
 	return op.size() - 1
+
+const VAL_DADO := {"grigio": 1.33, "verde": 1.33, "blu": 2.0, "rosso": 2.33}
+
+static func _scegli_unita(m: Motore, g: int, p: Dictionary, op: Array) -> int:
+	## Difesa della Fortezza: se i dadi del Muro valgono più delle Unità, usa il Muro.
+	var im := -1
+	for i in op.size():
+		if op[i]["a"].get("muro", false):
+			im = i
+	if im < 0:
+		return 0
+	var G: Dictionary = m.S["G"][g]
+	var tot := 0.0
+	for i in m._migliori(g, 2, true):
+		tot += VAL_DADO[m._dado_unita(g, G["eser"][i]["l"], true)]
+	tot += (2 - min(2, G["eser"].size())) * VAL_DADO["grigio"]
+	var dm: String = Dati.MURO["dado"][p["muro"]]
+	return im if VAL_DADO[dm] * 2 > tot else 0

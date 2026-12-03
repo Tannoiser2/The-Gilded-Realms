@@ -29,7 +29,8 @@ var codice_stanza := ""
 var url_stanza := ""
 var qr_dati := ""
 var ia_in_corso := false
-var scelte := {"n": 3, "posti": [], "epica": false, "difficolta": "normale", "fazione": "apex", "ia_tv": 1}
+var scelte := {"n": 3, "posti": [], "epica": false, "difficolta": "normale", "fazione": "apex", "ia_tv": 1, "variante": "base", "dif_coop": "normale", "saga": false}
+const CHIAVE_SAGA := "tgr_saga"
 
 func _ready() -> void:
 	UI.prepara()
@@ -151,6 +152,7 @@ func _menu() -> void:
 	var v := _pagina_menu("The Gilded Realms", "Costruisci il tuo Regno fra le Montagne Incontaminate")
 	v.add_child(UI.bottone("Solitario: il Fronte di Guerra", _menu_solitario, 560))
 	v.add_child(UI.bottone("Partita sullo stesso schermo", _menu_locale, 560))
+	v.add_child(UI.bottone("Cooperativo: la Fortezza Alleata", func(): scelte["variante"] = "coop"; _menu_locale(), 560))
 	v.add_child(UI.bottone("Tavolo sulla TV con i telefoni", _menu_tv, 560))
 	v.add_child(UI.bottone("Partita online: apri una stanza", _menu_online, 560))
 	v.add_child(UI.bottone("Partita online: entra con il codice", func(): _finestra_entra(""), 560))
@@ -197,18 +199,64 @@ func _menu_solitario() -> void:
 	for d in Dati.DIFFICOLTA:
 		dv.append([d, Dati.DIFFICOLTA[d]["n"]])
 	v.add_child(_riga_scelta("Difficoltà", dv, scelte["difficolta"], func(x): scelte["difficolta"] = x; _menu_solitario()))
+	if scelte["variante"] == "coop":
+		scelte["variante"] = "base"
+	v.add_child(_riga_scelta("Gioco", [["base", "Base"], ["eg", "Emerald Glades"]], scelte["variante"], func(x): scelte["variante"] = x; _menu_solitario()))
 	v.add_child(_riga_scelta("Durata", [[false, "9 Anni"], [true, "Epica: 12"]], scelte["epica"], func(x): scelte["epica"] = x; _menu_solitario()))
-	var D: Dictionary = Dati.DIFFICOLTA[scelte["difficolta"]]
-	v.add_child(UI.paragrafo("Traguardo: %d Punti Vittoria. Il Fronte parte da %d." % [D["pv"][1 if scelte["epica"] else 0], D["fronte"]], 1100, 21, UI.GRIGIO))
+	var saga := _saga()
+	var voci_saga := [[false, "Partita singola"], [true, "Saga" if saga.is_empty() else "Saga: partita %d di 3" % int(saga["n"])]]
+	v.add_child(_riga_scelta("Modalità", voci_saga, scelte["saga"], func(x): scelte["saga"] = x; _menu_solitario()))
+	var tab: Dictionary = Dati.DIFFICOLTA_EG if scelte["variante"] == "eg" else Dati.DIFFICOLTA
+	var D: Dictionary = tab[scelte["difficolta"]]
+	var obiettivo: int = D["pv"][1 if scelte["epica"] else 0]
+	var nota := "Traguardo: %d Punti Vittoria. Il Fronte parte da %d. Punti Prosperità per le Ricompense dei Serpens: %d." % [obiettivo, D["fronte"], D["pp"]]
+	if scelte["saga"]:
+		var n: int = 1 if saga.is_empty() else int(saga["n"])
+		var tsaga: Dictionary = Dati.SAGA_PV_EG if scelte["variante"] == "eg" else Dati.SAGA_PV
+		nota = "Saga in tre partite: questa è la %d. Traguardo %d Punti Vittoria; il Fronte riparte da dove l'hai lasciato e le Ricompense restano tue." % [n, tsaga[scelte["difficolta"]][n - 1]]
+		if not saga.is_empty():
+			nota += " Punti Prosperità guadagnati: %d." % int(saga.get("pp", 0))
+	v.add_child(UI.paragrafo(nota, 1100, 21, UI.GRIGIO))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 14)
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_child(UI.bottone("Indietro", _menu, 220, 26, UI.SABBIA))
-	h.add_child(UI.bottone("Comincia", func(): _avvia({"modo": "solitario", "giocatori": [{"nome": "Tu", "fazione": scelte["fazione"], "ia": false}], "epica": scelte["epica"], "difficolta": scelte["difficolta"]}), 260))
+	h.add_child(UI.bottone("Comincia", _avvia_solitario, 260))
+	if scelte["saga"] and not _saga().is_empty():
+		h.add_child(UI.bottone("Ricomincia la Saga", func(): rete.salva(CHIAVE_SAGA, ""); _menu_solitario(), 300, 22, UI.SABBIA))
 	v.add_child(h)
+
+func _saga() -> Dictionary:
+	var d = JSON.parse_string(rete.carica(CHIAVE_SAGA)) if rete.carica(CHIAVE_SAGA) != "" else null
+	return d if d is Dictionary and int(d.get("n", 1)) <= 3 else {}
+
+func _avvia_solitario() -> void:
+	var cfg := {"modo": "solitario", "variante": scelte["variante"], "giocatori": [{"nome": "Tu", "fazione": scelte["fazione"], "ia": false}], "epica": scelte["epica"], "difficolta": scelte["difficolta"]}
+	if scelte["saga"]:
+		var saga := _saga()
+		cfg["saga"] = saga if not saga.is_empty() else {"n": 1, "pp": 0, "premi": [], "fazioni": []}
+	_avvia(cfg)
+
+func _righe_variante(v: VBoxContainer, rifai: Callable) -> void:
+	v.add_child(_riga_scelta("Gioco", [["base", "Base"], ["eg", "Emerald Glades"], ["coop", "Cooperativo"]], scelte["variante"], func(x): scelte["variante"] = x; rifai.call()))
+	if scelte["variante"] == "coop":
+		var dv := []
+		for d in Dati.DIFF_COOP:
+			dv.append([d, Dati.DIFF_COOP[d]["n"]])
+		v.add_child(_riga_scelta("Difficoltà", dv, scelte["dif_coop"], func(x): scelte["dif_coop"] = x; rifai.call()))
+		v.add_child(UI.paragrafo("Insieme difendete la Fortezza: se una Rocca cade, l'Alleanza perde. Alla fine si sommano i Punti Vittoria di tutti e quelli di Mura, Rocche e Aggiunte.", 1100, 20, UI.GRIGIO))
+	elif scelte["variante"] == "eg":
+		v.add_child(UI.paragrafo("Emerald Glades: a ogni Anno si rivela anche un'Opportunità; le Minacce sconfitte vanno nel Territorio (+2 Difesa) e lasciano Forze Sparse.", 1100, 20, UI.GRIGIO))
+
+func _cfg_variante(cfg: Dictionary) -> Dictionary:
+	cfg["variante"] = scelte["variante"]
+	if scelte["variante"] == "coop":
+		cfg["difficolta"] = scelte["dif_coop"]
+	return cfg
 
 func _menu_locale() -> void:
 	var v := _pagina_menu("Stesso schermo", "Da 2 a 4 Regni, con giocatori umani e IA")
+	_righe_variante(v, _menu_locale)
 	v.add_child(_riga_scelta("Giocatori", [[2, "2"], [3, "3"], [4, "4"]], scelte["n"], func(x): scelte["n"] = x; _menu_locale()))
 	for i in scelte["n"]:
 		var P: Dictionary = scelte["posti"][i]
@@ -250,7 +298,7 @@ func _avvia_locale() -> void:
 			_fazione_dopo(i)
 		usate.append(P["fazione"])
 		gioc.append({"nome": ("Regno %d" % (i + 1)) if P["tipo"] == "umano" else "IA %s" % Dati.FAZIONI[P["fazione"]]["n"], "fazione": P["fazione"], "ia": P["tipo"] == "ia"})
-	_avvia({"modo": "locale", "giocatori": gioc, "epica": scelte["epica"]})
+	_avvia(_cfg_variante({"modo": "locale", "giocatori": gioc, "epica": scelte["epica"]}))
 
 # ================================================================== stanze: TV con i telefoni e partita online
 
@@ -300,6 +348,7 @@ func _lobby() -> void:
 	v.add_child(_riga_scelta("Regni dell'IA", voci, scelte["ia_tv"], func(x): scelte["ia_tv"] = x; _lobby()))
 	if online:
 		v.add_child(_riga_scelta("La tua fazione", _voci_fazioni(), scelte["fazione"], func(x): scelte["fazione"] = x; _lobby()))
+	_righe_variante(v, _lobby)
 	v.add_child(_riga_scelta("Durata", [[false, "9 Anni"], [true, "Epica: 12"]], scelte["epica"], func(x): scelte["epica"] = x; _lobby()))
 	var h2 := HBoxContainer.new()
 	h2.add_theme_constant_override("separation", 14)
@@ -334,7 +383,7 @@ func _avvia_stanza() -> void:
 				usate.append(x)
 				gioc.append({"nome": "IA %s" % Dati.FAZIONI[x]["n"], "fazione": x, "ia": true})
 				break
-	_avvia({"modo": "locale", "giocatori": gioc, "epica": scelte["epica"]})
+	_avvia(_cfg_variante({"modo": "locale", "giocatori": gioc, "epica": scelte["epica"]}))
 	remoti = posti
 	_pubblica()
 	_ridisegna()
@@ -468,7 +517,7 @@ func _pubblica() -> void:
 		var previsti := []
 		for r in G["visti"]:
 			if S["eventi"][r - 1]["coperto"]:
-				previsti.append({"anno": r, "nome": Dati.EVENTI[S["eventi"][r - 1]["id"]]["n"], "img": Dati.EVENTI[S["eventi"][r - 1]["id"]]["img"]})
+				previsti.append({"anno": r, "nome": Dati.ev(S["eventi"][r - 1]["id"])["n"], "img": Dati.ev(S["eventi"][r - 1]["id"])["img"]})
 		var prov := []
 		for p in Dati.PROV:
 			prov.append("%s %s" % [Dati.NOME_PROV[p], Dati.ROMANI[G["prov"][p]]])
@@ -599,7 +648,7 @@ func _ridisegna() -> void:
 		barra.add_child(pf)
 	var note := []
 	for x in S["minacce"]:
-		note.append("%s (%d)" % [Dati.EVENTI[x["id"]]["n"].replace("Minaccia Incombente: ", ""), Dati.EVENTI[x["id"]]["min"]])
+		note.append("%s (%d)" % [Dati.ev(x["id"])["n"].replace("Minaccia Incombente: ", ""), Dati.ev(x["id"])["min"]])
 	var avviso := ("Minacce: " + ", ".join(note)) if not note.is_empty() else ""
 	if S["solo"]:
 		avviso = "Fronte %d di 12, traguardo %d PV. %s" % [S["fronte"]["pos"], S["fronte"]["pv"], avviso]
@@ -689,7 +738,7 @@ func _disegna_scelte() -> void:
 		col_scelte.add_child(UI.paragrafo("Minaccia nota: %d (%s). Difesa di base: %d." % [m.minaccia(g), ", ".join(parti), m.difesa_fissa(g)], 520, 18, UI.GRIGIO))
 		var noto := m.evento_visibile(g, m.S["round"])
 		if noto != "" and m.S["eventi"][m.S["round"] - 1]["coperto"]:
-			col_scelte.add_child(UI.paragrafo("Hai Previsto l'Evento di quest'anno: %s." % Dati.EVENTI[noto]["n"], 520, 18, UI.ORO))
+			col_scelte.add_child(UI.paragrafo("Hai Previsto l'Evento di quest'anno: %s." % Dati.ev(noto)["n"], 520, 18, UI.ORO))
 	var op: Array = at["op"]
 	var per_pagina := 14
 	var pagine: int = int(ceil(op.size() / float(per_pagina)))
@@ -845,9 +894,9 @@ func _finestra_eventi() -> void:
 		if e["coperto"] and id != "":
 			et += " (Previsto)"
 		col.add_child(UI.testo(et, 17, UI.ORO if r == m.S["round"] else UI.SABBIA))
-		var c := UI.carta(Dati.img(Dati.EVENTI[id]["img"] if id != "" else "c/retro_evento"), 300 if m.S["ultimo"] <= 9 else 250)
+		var c := UI.carta(Dati.img(Dati.ev(id)["img"] if id != "" else "c/retro_evento"), 300 if m.S["ultimo"] <= 9 else 250)
 		if id != "":
-			c.pressed.connect(func(): _carta_grande(Dati.EVENTI[id]["img"]))
+			c.pressed.connect(func(): _carta_grande(Dati.ev(id)["img"]))
 		col.add_child(c)
 		gr.add_child(col)
 	v.add_child(UI.paragrafo("Anno 3: Avanzamento del Regno (un Consigliere). Anno 6: Fine dell'Era (Missioni e un altro Consigliere).", 1100, 19, UI.GRIGIO))
@@ -953,6 +1002,21 @@ func _fine() -> void:
 			righe.append("Il Regno è caduto nell'Ultima Resistenza.")
 		else:
 			righe.append("Hai %s: %d Punti Vittoria, ne servivano %d." % ["vinto" if at["vinta"] else "perso", at["classifica"][0]["pv"], m.S["fronte"]["pv"]])
+		if at.has("saga"):
+			var sg: Dictionary = at["saga"]
+			if int(sg["n"]) > 3:
+				righe.append("La Saga è conclusa.")
+				rete.salva(CHIAVE_SAGA, "")
+			else:
+				righe.append("Saga: guadagni %d Punti Prosperità per la partita %d." % [int(sg["pp"]), int(sg["n"])])
+				rete.salva(CHIAVE_SAGA, JSON.stringify(sg))
+	if at.has("esito"):
+		var es: Dictionary = at["esito"]
+		righe.append("%s - %s" % [es["n"], es["e"]])
+		if es.has("d"):
+			righe.append(es["d"])
+		var pf: Dictionary = at.get("fortezza", {})
+		righe.append("Totale dell'Alleanza: %d Punti Vittoria (Mura %d, Rocche %d, Aggiunte %d)." % [int(at.get("totale", 0)), int(pf.get("Muri", 0)), int(pf.get("Rocche", 0)), int(pf.get("Aggiunte", 0))])
 	for i in at["classifica"].size():
 		var c: Dictionary = at["classifica"][i]
 		var voci := []

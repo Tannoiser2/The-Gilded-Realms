@@ -42,6 +42,14 @@ func _giro() -> void:
 	await scatta("02_solitario")
 	main._menu_locale()
 	await scatta("03_locale")
+	main.scelte["variante"] = "coop"
+	main._menu_locale()
+	await scatta("03b_coop_menu")
+	main.scelte["variante"] = "base"
+	main.scelte["saga"] = true
+	main._menu_solitario()
+	await scatta("02b_saga")
+	main.scelte["saga"] = false
 	main._aiuto()
 	await scatta("04_aiuto")
 	main.m = Motore.nuova({"modo": "locale", "seme": 7, "giocatori": [{"nome": "Regno 1", "fazione": "apex", "ia": false}, {"nome": "IA Clan Gnorvic", "fazione": "gnorvic", "ia": true}, {"nome": "IA Casa Lorian", "fazione": "lorian", "ia": true}]})
@@ -86,4 +94,23 @@ func _giro() -> void:
 	_avanza(300, "azioni")
 	main._ridisegna()
 	await scatta("15_solitario")
+	main.tavolo.inquadra(-1, 1)
+	main._ridisegna()
+	await scatta("16_solitario_tavolo")
+	main.m = Motore.nuova({"modo": "locale", "variante": "coop", "seme": 5, "difficolta": "difficile", "giocatori": [{"nome": "Tu", "fazione": "ender", "ia": false}, {"nome": "IA Casa Lorian", "fazione": "lorian", "ia": true}, {"nome": "IA Emberfall", "fazione": "emberfall", "ia": true}]})
+	main._entra_in_gioco()
+	_avanza(700)
+	_avanza(400, "azioni")
+	main._ridisegna()
+	await scatta("17_coop")
+	main.tavolo.dist = 13.0
+	main.tavolo.bersaglio = Vector3(16.4, 0, 3.4)
+	main.tavolo._camera()
+	await scatta("18_fortezza")
+	main.m = Motore.nuova({"modo": "locale", "variante": "eg", "seme": 9, "giocatori": [{"nome": "Tu", "fazione": "gnorvic", "ia": false}, {"nome": "IA Apex", "fazione": "apex", "ia": true}]})
+	main._entra_in_gioco()
+	_avanza(900)
+	_avanza(400, "azioni")
+	main._ridisegna()
+	await scatta("19_eg")
 	quit()

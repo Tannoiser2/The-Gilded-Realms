@@ -12,7 +12,7 @@ test -f build/web/index.pck
 cp -r web/telefono.html web/js web/css web/font build/web/
 # le immagini che servono ai telefoni: carte, tessere e Province
 mkdir -p build/web/img
-cp -r assets/img/c assets/img/t assets/img/prov build/web/img/
+cp -r assets/img/c assets/img/t assets/img/prov assets/img/co assets/img/plance build/web/img/
 find build/web/img -name "*.import" -delete
 # numero di versione (data e ora) per non far usare al browser i file vecchi
 V=$(date -u +%Y%m%d%H%M)
