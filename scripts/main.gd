@@ -38,6 +38,13 @@ var pag_chiave := -1
 var tut_rec := -1
 var tut_guidato := false
 var tut_contenuto := {}
+## Gioco sul tavolo (senza la colonna dei pulsanti), con l'interfaccia a pulsanti come alternativa.
+const CHIAVE_UI := "tgr_ui"
+var ui_tavolo := true
+var pannello_destro: Control
+var strato_tavolo: Control
+var tav_mappa := {}
+var suggerimento: Label
 var scelte := {"n": 3, "posti": [], "epica": false, "difficolta": "normale", "fazione": "apex", "ia_tv": 1, "variante": "base", "dif_coop": "normale", "saga": false}
 const CHIAVE_SAGA := "tgr_saga"
 
@@ -53,6 +60,7 @@ func _ready() -> void:
 	rete = Rete.new()
 	add_child(rete)
 	rete.evento.connect(_evento_rete)
+	ui_tavolo = rete.carica(CHIAVE_UI) != "pulsanti"
 	var fz: Array = Dati.FAZIONI.keys()
 	for i in 4:
 		scelte["posti"].append({"tipo": "umano" if i == 0 else "ia", "fazione": fz[i]})
@@ -102,6 +110,14 @@ func _costruisci_gioco() -> void:
 	var pd := UI.pannello(UI.PANNELLO, Color(0.3, 0.25, 0.14), 10)
 	pd.custom_minimum_size.x = 560
 	h.add_child(pd)
+	pannello_destro = pd
+	tavolo.add_to_group("tavolo")
+	tavolo.zona_premuta.connect(_zona_premuta)
+	tavolo.zona_sopra.connect(_zona_sopra)
+	tavolo.rilascio.connect(_rilascio)
+	tavolo.resized.connect(func():
+		if ui_tavolo and m != null and strato_gioco.visible and m.S.get("attesa") != null:
+			_disegna_scelte.call_deferred())
 	col_scelte = VBoxContainer.new()
 	col_scelte.add_theme_constant_override("separation", 6)
 	pd.add_child(col_scelte)
@@ -118,6 +134,10 @@ func _costruisci_gioco() -> void:
 	anteprima.visible = false
 	anteprima.z_index = 5
 	strato_gioco.add_child(anteprima)
+	strato_tavolo = Control.new()
+	strato_tavolo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	strato_tavolo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strato_gioco.add_child(strato_tavolo)
 	guida = UI.pannello(Color(0.1, 0.09, 0.08, 0.95), UI.ORO, 18)
 	guida.position = Vector2(342, 70)
 	guida.custom_minimum_size = Vector2(660, 0)
@@ -175,6 +195,7 @@ func _menu() -> void:
 	v.add_child(UI.bottone("Partita online: entra con il codice", func(): _finestra_entra(""), 560))
 	if rete.carica(CHIAVE) != "":
 		v.add_child(UI.bottone("Riprendi la partita salvata", _riprendi, 560, 26, UI.SABBIA))
+	v.add_child(UI.bottone("Interfaccia: %s" % ("gioco sul tavolo" if ui_tavolo else "pulsanti"), func(): _cambia_ui(); _menu(), 560, 22, UI.SABBIA))
 	v.add_child(UI.bottone("Come si gioca", _aiuto, 560, 26, UI.SABBIA))
 
 func _aiuto() -> void:
@@ -590,6 +611,7 @@ func _riprendi() -> void:
 	_dopo_mossa()
 
 func _entra_in_gioco() -> void:
+	tavolo.azzera_tiri()
 	strato_menu.visible = false
 	UI.svuota(strato_menu)
 	strato_gioco.visible = true
@@ -696,6 +718,8 @@ func _ridisegna() -> void:
 	barra.add_child(UI.bottone("Eventi", _finestra_eventi, 110, 18, UI.SABBIA))
 	if _tutorial():
 		barra.add_child(UI.bottone("Guida", func(): guida_aperta = not guida_aperta; _disegna_scelte(), 110, 18, UI.ORO))
+	if not tv:
+		barra.add_child(UI.bottone("Pulsanti" if ui_tavolo else "Sul tavolo", func(): _cambia_ui(); _ridisegna(), 130, 18, UI.SABBIA))
 	barra.add_child(UI.bottone("Diario", _finestra_diario, 110, 18, UI.SABBIA))
 	barra.add_child(UI.bottone("Schermo", func(): rete.schermo_intero(), 110, 18, UI.SABBIA))
 	barra.add_child(UI.bottone("Menu", _chiedi_menu, 110, 18, UI.SABBIA))
@@ -750,6 +774,12 @@ func _scheda_giocatore(g: int, di_turno: bool) -> Control:
 
 func _disegna_scelte() -> void:
 	UI.svuota(col_scelte)
+	UI.svuota(strato_tavolo)
+	tavolo.imposta_zone([])
+	pannello_destro.visible = not ui_tavolo or tv
+	if ui_tavolo and not tv:
+		_disegna_tavolo_ui()
+		return
 	var at = m.S["attesa"]
 	tut_rec = -1
 	tut_guidato = false
@@ -827,6 +857,238 @@ func _disegna_scelte() -> void:
 			cc.pressed.connect(func(): _carta_grande(Dati.img_carta(c)))
 			fila.add_child(cc)
 		col_scelte.add_child(fila)
+
+# ================================================================== gioco sul tavolo
+
+func _cambia_ui() -> void:
+	ui_tavolo = not ui_tavolo
+	rete.salva(CHIAVE_UI, "tavolo" if ui_tavolo else "pulsanti")
+
+func _disegna_tavolo_ui() -> void:
+	tut_rec = -1
+	tut_guidato = false
+	tut_contenuto = {}
+	guida.visible = false
+	tav_mappa = {}
+	var at = m.S["attesa"]
+	if at == null:
+		return
+	if at["tipo"] == "fine":
+		_fine()
+		return
+	var rt := tavolo.get_global_rect()
+	if rt.size.x < 10:
+		return
+	# l'invito in alto: di chi è il turno e cosa si fa
+	var locale := _locale(at["g"])
+	var pt := UI.pannello(Color(0.1, 0.09, 0.08, 0.88), UI.ORO.darkened(0.3), 10)
+	var vt := VBoxContainer.new()
+	pt.add_child(vt)
+	vt.add_child(UI.testo(at["titolo"], 24, UI.ORO))
+	var aiuto: String = Interazione.SUGGERIMENTI.get(at["tipo"], "") if locale else "%s %s." % [m.nome(at["g"]), "sta decidendo" if m.S["G"][at["g"]]["ia"] else "decide dal suo dispositivo"]
+	if aiuto != "":
+		vt.add_child(UI.paragrafo(aiuto, 620, 18, UI.SABBIA))
+	if locale and at["tipo"] in ["difesa", "postura", "danni"]:
+		var g: int = at["g"]
+		vt.add_child(UI.paragrafo("Minaccia nota: %d. Difesa di base: %d." % [m.minaccia(g), m.difesa_fissa(g)], 620, 17, UI.GRIGIO))
+	strato_tavolo.add_child(pt)
+	pt.position = Vector2(rt.position.x + rt.size.x - 680, rt.position.y + 10)
+	pt.custom_minimum_size.x = 660
+	if not locale:
+		return
+	if _tutorial():
+		_prepara_guida(at)
+	var mp := Interazione.mappa(m, at)
+	if tut_guidato:
+		mp = Interazione.filtra(mp, tut_rec)
+	# ciò che sul tavolo non ha un posto visibile resta come pulsante
+	for k in mp["zone"].keys():
+		if not tavolo.ancore.has(k):
+			for i in mp["zone"][k]:
+				if not mp["pulsanti"].has(i):
+					mp["pulsanti"].append(i)
+			mp["zone"].erase(k)
+	mp["pulsanti"].sort()
+	tav_mappa = mp
+	# zone del tavolo: da toccare, o dove rilasciare ciò che si trascina
+	var zone := {}
+	for k in mp["zone"]:
+		zone[k] = {"k": k, "drop": [], "forte": mp["zone"][k].has(tut_rec)}
+	for x in mp["mano"]:
+		for b in x["bersagli"]:
+			if not zone.has(b):
+				zone[b] = {"k": b, "drop": [], "forte": false, "solo_drop": true}
+			zone[b]["drop"].append(x["drop"])
+	tavolo.imposta_zone(zone.values())
+	# la mano in basso: carte e segnalini da trascinare o toccare
+	if not mp["mano"].is_empty():
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 8)
+		fila.alignment = BoxContainer.ALIGNMENT_CENTER
+		var n: int = mp["mano"].size()
+		var alt: float = clamp((rt.size.x - 360.0) / max(n, 1) / 0.72, 110.0, 200.0)
+		for x in mp["mano"]:
+			var c := Trascinabile.new()
+			c.texture = UI.img(Dati.img(x["img"]))
+			if x.get("gettone", false):
+				c.custom_minimum_size = Vector2(alt * 0.6, alt * 0.6)
+				c.stretch_mode = TextureRect.STRETCH_SCALE
+				c.tondo()
+			elif x.get("tessera", false):
+				c.custom_minimum_size = Vector2(alt * 0.85, alt * 0.52)
+			else:
+				c.custom_minimum_size = Vector2(alt * 0.66, alt)
+			c.tooltip_text = x["titolo"]
+			if x.get("ferma", false) or x["ops"].is_empty():
+				c.self_modulate = Color(0.55, 0.55, 0.55)
+			else:
+				c.dati = {"drop": x["drop"], "bersagli": x["bersagli"], "ops": x["ops"]}
+				var ops: Array = x["ops"]
+				c.toccato.connect(func(): _scegli_fra(ops, get_viewport().get_mouse_position()))
+			var im: String = x["img"]
+			if not x.get("gettone", false):
+				c.mouse_entered.connect(func(): _mostra_anteprima(im))
+				c.mouse_exited.connect(func(): anteprima.visible = false)
+			fila.add_child(c)
+		strato_tavolo.add_child(fila)
+		fila.reset_size()
+		var largo: float = rt.size.x - (330.0 if not mp["pulsanti"].is_empty() else 0.0)
+		fila.position = Vector2(rt.position.x + max(8.0, (largo - fila.size.x) * 0.5), rt.end.y - fila.size.y - 8)
+	# pulsanti rimasti (Fine, Tira, Basta così e le mosse speciali), in basso a destra
+	if not mp["pulsanti"].is_empty():
+		var vb := VBoxContainer.new()
+		vb.add_theme_constant_override("separation", 6)
+		for i in mp["pulsanti"]:
+			var o: Dictionary = at["op"][i]
+			var fine: bool = o["a"].get("k", "") == "fine"
+			var b := UI.bottone(o["t"], func(): _fai(i), 300, 17, UI.ORO if fine or i == tut_rec else UI.SABBIA)
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			b.custom_minimum_size = Vector2(300, 46)
+			vb.add_child(b)
+		strato_tavolo.add_child(vb)
+		vb.reset_size()
+		vb.position = Vector2(rt.end.x - vb.size.x - 10, rt.end.y - vb.size.y - 10)
+	# scelte senza un posto sul tavolo: carte da scegliere al centro
+	if not mp["scelta"].is_empty():
+		_scelta_carte(at, mp["scelta"], rt)
+	if tut_guidato and guida.visible:
+		guida.position = Vector2(rt.position.x + 10, rt.position.y + 10)
+	suggerimento = UI.testo("", 18, UI.SABBIA)
+	suggerimento.visible = false
+	var sp := UI.pannello(Color(0.08, 0.07, 0.06, 0.92), UI.ORO.darkened(0.2), 6)
+	sp.add_child(suggerimento)
+	sp.visible = false
+	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sp.name = "suggerimento"
+	strato_tavolo.add_child(sp)
+
+func _scelta_carte(at: Dictionary, ops: Array, rt: Rect2) -> void:
+	var p := UI.pannello(Color(0.1, 0.09, 0.08, 0.93), UI.ORO.darkened(0.2), 18)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	var flusso := HFlowContainer.new()
+	flusso.add_theme_constant_override("h_separation", 12)
+	flusso.add_theme_constant_override("v_separation", 12)
+	v.add_child(flusso)
+	var con_img := 0
+	for i in ops:
+		if at["op"][i].has("img"):
+			con_img += 1
+	var alt: float = 250.0 if con_img <= 5 else (200.0 if con_img <= 8 else 150.0)
+	var largo := 0.0
+	for i in ops:
+		largo += (alt * 0.72 if at["op"][i].has("img") else 300.0) + 12.0
+	flusso.custom_minimum_size.x = min(rt.size.x - 60, max(largo, 320.0))
+	for i in ops:
+		var o: Dictionary = at["op"][i]
+		var bloccata: bool = tut_guidato and i != tut_rec
+		if o.has("img"):
+			var cv := VBoxContainer.new()
+			var img: String = o["img"]
+			var c := UI.carta(Dati.img(img), alt, func(): _fai(i))
+			c.disabled = bloccata
+			if bloccata:
+				c.modulate = Color(0.5, 0.5, 0.5)
+			c.mouse_entered.connect(func(): _mostra_anteprima(img))
+			c.mouse_exited.connect(func(): anteprima.visible = false)
+			cv.add_child(c)
+			var l := UI.paragrafo(o["t"], c.custom_minimum_size.x, 15, UI.ORO if i == tut_rec else UI.SABBIA)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			cv.add_child(l)
+			flusso.add_child(cv)
+		else:
+			var b := UI.bottone(o["t"], func(): _fai(i), 300, 17, UI.ORO if i == tut_rec else UI.SABBIA)
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			b.custom_minimum_size = Vector2(300, 50)
+			b.disabled = bloccata
+			flusso.add_child(b)
+	strato_tavolo.add_child(p)
+	p.reset_size()
+	p.position = Vector2(rt.position.x + (rt.size.x - p.size.x) * 0.5, rt.position.y + max(120.0, (rt.size.y - p.size.y) * 0.5))
+
+func _scegli_fra(ops: Array, pos: Vector2) -> void:
+	## Una sola mossa: la fa. Più mosse sullo stesso elemento: un piccolo menu accanto al punto toccato.
+	if ops.is_empty():
+		return
+	if ops.size() == 1:
+		_fai(ops[0])
+		return
+	var at: Dictionary = m.S["attesa"]
+	var velo := Control.new()
+	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	velo.mouse_filter = Control.MOUSE_FILTER_STOP
+	strato_tavolo.add_child(velo)
+	velo.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.pressed:
+			velo.queue_free())
+	var p := UI.pannello(Color(0.1, 0.09, 0.08, 0.96), UI.ORO, 10)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	p.add_child(v)
+	for i in ops:
+		var b := UI.bottone(at["op"][i]["t"], func(): velo.queue_free(); _fai(i), 360, 17, UI.ORO if i == tut_rec else UI.SABBIA)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size = Vector2(360, 46)
+		v.add_child(b)
+	velo.add_child(p)
+	p.reset_size()
+	var vs := get_viewport_rect().size
+	p.position = Vector2(clamp(pos.x + 12, 0, vs.x - p.size.x - 8), clamp(pos.y - p.size.y * 0.5, 60, vs.y - p.size.y - 8))
+
+func _zona_premuta(i: int, pos: Vector2) -> void:
+	if tav_mappa.is_empty() or i < 0 or i >= tavolo.zone.size():
+		return
+	var k: String = tavolo.zone[i]["k"]
+	var ops: Array = tav_mappa["zone"].get(k, [])
+	if ops.is_empty():
+		return
+	_scegli_fra(ops, pos + tavolo.get_global_rect().position)
+
+func _zona_sopra(i: int, pos: Vector2) -> void:
+	var sp: Node = strato_tavolo.get_node_or_null("suggerimento")
+	if sp == null:
+		return
+	if i < 0 or tav_mappa.is_empty() or i >= tavolo.zone.size():
+		sp.visible = false
+		return
+	var k: String = tavolo.zone[i]["k"]
+	var testi := []
+	for o in tav_mappa["zone"].get(k, []):
+		testi.append(m.S["attesa"]["op"][o]["t"])
+	if testi.is_empty():
+		testi.append("Rilascia qui ciò che trascini")
+	suggerimento.text = "\n".join(testi)
+	suggerimento.visible = true
+	sp.visible = true
+	sp.reset_size()
+	sp.position = pos + tavolo.get_global_rect().position + Vector2(18, 18)
+
+func _rilascio(dati: Dictionary, i: int, pos: Vector2) -> void:
+	if i < 0 or i >= tavolo.zone.size():
+		return
+	var k: String = tavolo.zone[i]["k"]
+	_scegli_fra(dati["bersagli"].get(k, []), pos + tavolo.get_global_rect().position)
 
 # ================================================================== partita guidata
 
