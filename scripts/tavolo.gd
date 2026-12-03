@@ -54,7 +54,7 @@ func _ready() -> void:
 	var amb := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color(0.085, 0.08, 0.075)
+	e.background_color = Color(0.03, 0.06, 0.04)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color(1.0, 0.97, 0.92)
 	e.ambient_light_energy = 0.5
@@ -72,9 +72,16 @@ func _ready() -> void:
 	mondo.add_child(cam)
 	var piano := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(80, 64)
+	pm.size = Vector2(160, 128)
 	piano.mesh = pm
-	piano.material_override = _colore(Color(0.2, 0.15, 0.11))
+	# panno verde da gioco: fibre fini e leggere macchie, ripetuto ogni 4 unità, senza lucidità
+	var panno := StandardMaterial3D.new()
+	panno.albedo_texture = UI.img(Dati.img("t/panno"))
+	panno.albedo_color = Color(0.85, 0.85, 0.85)
+	panno.roughness = 1.0
+	panno.uv1_scale = Vector3(40, 32, 1)
+	panno.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	piano.material_override = panno
 	piano.position = Vector3(0, -0.02, 3)
 	mondo.add_child(piano)
 	pezzi = Node3D.new()
