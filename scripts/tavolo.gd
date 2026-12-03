@@ -385,104 +385,117 @@ func _fortezza(m: Motore) -> void:
 const PANNELLO_FAZ := {"lorian": "plance/faz_lorian", "kihleed": "plance/faz_kihleed", "ender": "plance/faz_ender", "gnorvic": "plance/faz_gnorvic"}
 
 func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> void:
-	## Il Regno sulle plance originali: la striscia con Province, Carovana e nicchie dei Consiglieri,
-	## sotto la plancia con Popolazione, Tesoro, Esercito e Coda di Costruzione.
+	## Il Regno come nelle foto dell'autore: in alto la striscia (Entroterra nel paesaggio, Carovana,
+	## nicchie di Consiglieri e Missione); le Province appoggiate sulla mensola sotto la striscia;
+	## a destra la plancia del Regno con Popolazione, Tesoro, Esercito e la Coda sul bordo destro.
 	var S: Dictionary = m.S
 	var G: Dictionary = S["G"][g]
 	var F: Dictionary = Dati.FAZIONI[G["fazione"]]
 	var col: Color = F["col"]
 	# striscia superiore
-	var SL := 12.6
+	var SL := 8.0
 	var SA := SL * 567.0 / 2048.0
-	var sx := -6.3
+	var sx := -6.4
 	var sz := -1.1
-	_carta("plance/regno_striscia", o + Vector3(0, 0, sz + SA * 0.5), SL, SA, 0, false, 0.05)
-	_solido(_cubo(Vector3(SL, 0.05, 0.1)), col, o + Vector3(0, 0.0, sz - 0.08), 0.6)
-	var i := 0
-	for p in Dati.PROV:
-		var pp := _su(o, sx, sz, SL, SA, 0.04 + i * 0.083, 0.37, 0.05)
-		_carta("prov/%s_%d" % [p, G["prov"][p]], pp, 0.98, 1.68)
-		if G["postura"] == "lavoro" and G["dove"] == p and mostra_posture:
-			_pedina("lavoro", col.lightened(0.25), pp + Vector3(0, 0.06, 0.3), 0.6)
-		if p == "mil":
-			for f in G["forti"]:
-				_solido(_cubo(Vector3(0.16, 0.16, 0.16)), Color(0.62, 0.66, 0.66), pp + Vector3(-0.32 + (f % 4) * 0.21, 0.12 + (f / 4) * 0.17, 0.55), 0.8)
-			if mostra_posture and G["postura"] == "difesa":
-				_pedina("difesa", col.lightened(0.25), pp + Vector3(0, 0.06, 0.1), 0.6)
-		i += 1
-	# Conoscenze sopra le Province, fuori dalla plancia
-	for c in G["con"].size():
-		var K: Dictionary = Dati.CONOSCENZE[G["con"][c]]
-		var q := 0
-		for d in c:
-			if Dati.CONOSCENZE[G["con"][d]]["p"] == K["p"]:
-				q += 1
-		_carta("t/t%02d" % K["t"], _su(o, sx, sz, SL, SA, 0.04 + Dati.PROV.find(K["p"]) * 0.083, 0.0, 0.03 + q * 0.02) + Vector3(0, 0, -0.55 - q * 0.3), 0.98, 0.59, 0, false, 0.04)
+	_carta("plance/regno_striscia", o + Vector3(sx + SL * 0.5, 0, sz + SA * 0.5), SL, SA, 0, false, 0.05)
+	_solido(_cubo(Vector3(SL, 0.05, 0.1)), col, o + Vector3(sx + SL * 0.5, 0.0, sz - 0.08), 0.6)
+	# Entroterra nei tre spazi del paesaggio (scoperto solo per chi guarda il proprio Regno)
+	var slot := [0.088, 0.215, 0.344]
+	for k in G["entro"].size():
+		var img: String = Dati.img_carta(G["entro"][k]) if mio else "c/retro_impresa"
+		var u: float = slot[k] if k < 3 else 0.344 + (k - 2) * 0.04
+		_carta(img, _su(o, sx, sz, SL, SA, u, 0.37, 0.05 + max(0, k - 2) * 0.03), 0.9, 1.37)
 	# Carovana nel suo scaffale, Rotte nei riquadri
 	if G["car"]["stato"] == "casa":
-		_carta("t/t%02d" % F["car"], _su(o, sx, sz, SL, SA, 0.5, 0.2), 1.3, 0.8, 0, false, 0.05)
+		_carta("t/t%02d" % F["car"], _su(o, sx, sz, SL, SA, 0.49, 0.48), 1.15, 0.72, 0, false, 0.05)
 	else:
 		var pe := _posto_evento(min(G["car"]["round"], S["ultimo"]))
 		_carta("t/t%02d" % F["car"], pe + Vector3(0, 0.06 + g * 0.03, 0), 0.9, 0.56, 0, false, 0.05)
 	for k in G["rotte"].size():
 		var r: String = G["rotte"][k]
-		_carta("co/rotta_pr" if r == "pr" else "t/t%02d" % Dati.ROTTE[r]["t"], _su(o, sx, sz, SL, SA, 0.465 + (k % 2) * 0.07, 0.43 + (k / 2) * 0.17), 0.5, 0.5, 0, false, 0.05)
+		_carta("co/rotta_pr" if r == "pr" else "t/t%02d" % Dati.ROTTE[r]["t"], _su(o, sx, sz, SL, SA, 0.455 + (k % 2) * 0.075, 0.36 + (k / 2) * 0.24), 0.45, 0.45, 0, false, 0.05)
 	if mostra_posture and G["postura"] == "attacco":
-		_pedina("attacco", col.lightened(0.25), _su(o, sx, sz, SL, SA, 0.4, 0.85), 0.6)
-	# Consiglieri nelle nicchie: il Consigliere di fazione nella prima, poi il Consiglio
-	var nic := [0.66, 0.79]
+		_pedina("attacco", col.lightened(0.25), _su(o, sx, sz, SL, SA, 0.49, 0.75), 0.6)
+	# Consiglieri nelle prime due nicchie, la Missione nella terza
+	var nic := [0.635, 0.765]
 	var resto := []
 	for k in G["cons"].size():
 		var c: String = G["cons"][k]
 		if S["solo"] and (Dati.ALLEATI.has(c) or _alleato_fazione(c)):
 			continue
 		if k < 2:
-			_carta(Dati.CONSIGLIERI[c]["img"], _su(o, sx, sz, SL, SA, nic[k], 0.36), 0.95, 1.45)
+			_carta(Dati.CONSIGLIERI[c]["img"], _su(o, sx, sz, SL, SA, nic[k], 0.4), 0.8, 1.22)
 		else:
 			resto.append(c)
-	for k in resto.size():
-		_carta(Dati.CONSIGLIERI[resto[k]]["img"], _su(o, sx, sz, SL, SA, 0.92, 0.36, 0.05 + k * 0.03) + Vector3(k * 0.12, 0, k * 0.1), 0.95, 1.45)
-	# plancia del Regno
-	var RA := 6.4
-	var RL := RA * 1045.0 / 2048.0
-	var rx := -6.3
-	var rz := sz + SA + 0.15
-	_carta("plance/regno", o + Vector3(rx + RL * 0.5, 0, rz + RA * 0.5), RL, RA, 0, false, 0.05)
+	if G["missione"] >= 0:
+		_carta("c/d74_%02d" % G["missione"], _su(o, sx, sz, SL, SA, 0.895, 0.4), 0.8, 1.22, 0, G["missione_fatta"])
+	# Province sulla mensola sotto la striscia
+	var PL := SL / 5.0 - 0.04
+	var PA := PL * 686.0 / 400.0
+	var pz := sz + SA * 0.8
+	var i := 0
+	for p in Dati.PROV:
+		var pp := o + Vector3(sx + 0.02 + PL * 0.5 + i * (PL + 0.04), 0.07, pz + PA * 0.5)
+		_carta("prov/%s_%d" % [p, G["prov"][p]], pp, PL, PA)
+		if G["postura"] == "lavoro" and G["dove"] == p and mostra_posture:
+			_pedina("lavoro", col.lightened(0.25), pp + Vector3(0, 0.06, 0.5), 0.6)
+		if p == "mil":
+			for f in G["forti"]:
+				_solido(_cubo(Vector3(0.18, 0.18, 0.18)), Color(0.62, 0.66, 0.66), pp + Vector3(-0.5 + (f % 5) * 0.24, 0.14 + (f / 5) * 0.19, 0.9), 0.8)
+			if mostra_posture and G["postura"] == "difesa":
+				_pedina("difesa", col.lightened(0.25), pp + Vector3(0, 0.06, 0.2), 0.6)
+		i += 1
+	# Conoscenze davanti alla loro Provincia
+	var cz := pz + PA + 0.15
+	for c in G["con"].size():
+		var K: Dictionary = Dati.CONOSCENZE[G["con"][c]]
+		var q := 0
+		for d in c:
+			if Dati.CONOSCENZE[G["con"][d]]["p"] == K["p"]:
+				q += 1
+		var ci: int = Dati.PROV.find(K["p"])
+		_carta("t/t%02d" % K["t"], o + Vector3(sx + 0.02 + PL * 0.5 + ci * (PL + 0.04), 0.03 + q * 0.02, cz + 0.45 + q * 0.32), 1.4, 0.84, 0, false, 0.04)
+	# Territorio davanti alle Province, con il pannello di fazione a destra
+	var tz := cz + 1.35 + (0.32 * 2 if G["con"].size() > 5 else 0.0)
+	var per_riga := 7
+	for k in G["terr"].size():
+		_carta(Dati.img_pezzo(G["terr"][k]["c"], G["terr"][k]["l"]), o + Vector3(sx + 0.45 + (k % per_riga) * 0.96, 0.03 + (k / per_riga) * 0.04, tz + 0.65 + (k / per_riga) * 0.6), 0.86, 1.31, PI if Dati.capovolta(G["terr"][k]["c"], G["terr"][k]["l"]) else 0.0)
 	if PANNELLO_FAZ.has(G["fazione"]):
-		_carta(PANNELLO_FAZ[G["fazione"]], o + Vector3(5.85, 0, rz + 0.3 + 1.7), 0.85, 3.4, 0, false, 0.05)
+		_carta(PANNELLO_FAZ[G["fazione"]], o + Vector3(sx + SL - 0.5, 0, cz + 1.75), 0.85, 3.4, 0, false, 0.05)
+	for k in resto.size():
+		_carta(Dati.CONSIGLIERI[resto[k]]["img"], o + Vector3(sx + SL - 1.5 - k * 0.2, 0.05 + k * 0.03, cz + 1.1 + k * 0.15), 0.8, 1.22)
+	# plancia del Regno, a destra delle Province
+	var RL := SL * 0.49
+	var RA := RL * 2048.0 / 1045.0
+	var rx := sx + SL
+	var rz := sz + SA * 0.55
+	var kk := RL / 3.26
+	_carta("plance/regno", o + Vector3(rx + RL * 0.5, 0, rz + RA * 0.5), RL, RA, 0, false, 0.05)
 	# Popolazione nei sei cerchi: in piedi se disponibile, stesa se esaurita
 	for k in G["popmax"]:
 		var c2 := _su(o, rx, rz, RL, RA, [0.135, 0.32][k % 2], [0.0625, 0.156, 0.253][k / 2])
-		_pedina("lavoro", col if k < G["pop"] else Color(0.3, 0.29, 0.28), c2, 0.5, k >= G["pop"])
+		_pedina("lavoro", col if k < G["pop"] else Color(0.3, 0.29, 0.28), c2, 0.55, k >= G["pop"])
 	# Tesoro nella cassa
 	var t := _su(o, rx, rz, RL, RA, 0.53, 0.05, 0.04)
-	_pila(_cilindro(0.12, 0.04), UI.ORO, t, G["arg"] / 2, 0.042, 6, 0.27)
-	_pila(_cilindro(0.1, 0.035), Color(0.75, 0.77, 0.8), t + Vector3(1.1, 0, 0), G["arg"] % 2, 0.037)
-	_pila(_cubo(Vector3(0.2, 0.15, 0.17)), Color(0.6, 0.66, 0.66), t + Vector3(0, 0, 0.62), G["mat"], 0.152, 4, 0.25, 0.85)
-	_pila(_cilindro(0.11, 0.08, 10), Color(0.87, 0.76, 0.56), t + Vector3(0, 0, 1.15), G["cibo"], 0.083, 4, 0.25, 0.85)
+	_pila(_cilindro(0.13, 0.04), UI.ORO, t, G["arg"] / 2, 0.042, 6, 0.29)
+	_pila(_cilindro(0.11, 0.035), Color(0.75, 0.77, 0.8), t + Vector3(1.1 * kk, 0, 0), G["arg"] % 2, 0.037)
+	_pila(_cubo(Vector3(0.21, 0.16, 0.18)), Color(0.6, 0.66, 0.66), t + Vector3(0, 0, 0.62 * kk), G["mat"], 0.162, 4, 0.27, 0.85)
+	_pila(_cilindro(0.12, 0.08, 10), Color(0.87, 0.76, 0.56), t + Vector3(0, 0, 1.15 * kk), G["cibo"], 0.083, 4, 0.27, 0.85)
 	for k in G["gemme"]:
-		_solido(_gemma(), Color(0.55, 0.3, 0.8), t + Vector3(1.1 + (k % 2) * 0.26, 0.1, 0.55 + (k / 2) * 0.26), 0.15)
+		_solido(_gemma(), Color(0.55, 0.3, 0.8), t + Vector3((1.1 + (k % 2) * 0.26) * kk, 0.1, (0.55 + (k / 2) * 0.26) * kk), 0.15)
 	for k in G["det"]:
-		_solido(_cilindro(0.1, 0.04, 6), Color(0.72, 0.2, 0.18), t + Vector3(1.1 + (k % 2) * 0.24, 0.02, 1.15 + (k / 2) * 0.22), 0.5)
-	# Esercito nella colonna: una pedina per Unità
-	for k in G["eser"].size():
-		var l: String = G["eser"][k]["l"]
-		var sag := "difesa" if Dati.LATI[l].get("dif", 0) >= 2 else "attacco"
-		var com: bool = Dati.LATI[l].get("com", false)
-		_pedina(sag, col.lightened(0.1) if not com else UI.ORO, _su(o, rx, rz, RL, RA, [0.16, 0.32][k % 2], 0.47 + (k / 2) * 0.085), 0.5 if not com else 0.62)
-	# Coda di Costruzione: le carte sporgono dal bordo destro, la posizione 1 in basso
+		_solido(_cilindro(0.1, 0.04, 6), Color(0.72, 0.2, 0.18), t + Vector3((1.1 + (k % 2) * 0.24) * kk, 0.02, (1.15 + (k / 2) * 0.22) * kk), 0.5)
+	# Esercito: le carte delle Unità coricate e sovrapposte nella colonna
+	var ne: int = G["eser"].size()
+	var passo: float = min(0.063 * RA, 3.9 / max(ne, 1))
+	for k in ne:
+		var x: Dictionary = G["eser"][k]
+		var pz2 := _su(o, rx, rz, RL, RA, 0.235, 0.44, 0.05 + k * 0.025) + Vector3(0, 0, k * passo)
+		_carta(Dati.img_pezzo(x["c"], x["l"]), pz2, 1.27, 0.83, PI * 0.5 + (PI if Dati.capovolta(x["c"], x["l"]) else 0.0), false, 0.03)
+	# Coda di Costruzione: carte coricate sotto le linguette 4, 3, 2, 1 del bordo destro
 	var conta := {}
 	for x in G["coda"]:
 		var c: int = conta.get(x["pos"], 0)
 		conta[x["pos"]] = c + 1
 		var v: float = [0.87, 0.62, 0.37, 0.12][min(x["pos"], 4) - 1]
-		_carta(Dati.img_lato(x["l"]), _su(o, rx, rz, RL, RA, 1.0, v, 0.04 + c * 0.035) + Vector3(0.42 + c * 0.16, 0, c * 0.12), 0.9, 1.37, PI if Dati.capovolta(x["c"], x["l"]) else 0.0)
-	# Territorio
-	var tx := rx + RL + 1.55
-	for k in G["terr"].size():
-		_carta(Dati.img_lato(G["terr"][k]["l"]), o + Vector3(tx + (k % 8) * 0.82, 0.03 + (k / 8) * 0.04, rz + 0.8 + (k / 8) * 0.55), 0.78, 1.19, PI if Dati.capovolta(G["terr"][k]["c"], G["terr"][k]["l"]) else 0.0)
-	# Entroterra: scoperto solo per chi guarda il proprio Regno
-	for k in G["entro"].size():
-		var img: String = Dati.img_carta(G["entro"][k]) if mio else "c/retro_impresa"
-		_carta(img, o + Vector3(tx + (k % 6) * 0.95, 0.03 + (k / 6) * 0.04, rz + 3.6 + (k / 6) * 0.4), 0.9, 1.37)
-
+		_carta(Dati.img_pezzo(x["c"], x["l"]), _su(o, rx, rz, RL, RA, 1.0, v, 0.04 + c * 0.035) + Vector3(0.5 + c * 0.1, 0, -0.2 + c * 0.28), 1.27, 0.83, PI * 0.5 + (PI if Dati.capovolta(x["c"], x["l"]) else 0.0))

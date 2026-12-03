@@ -29,6 +29,15 @@ var codice_stanza := ""
 var url_stanza := ""
 var qr_dati := ""
 var ia_in_corso := false
+## Partita guidata: pannello della Guida e stato della decisione mostrata.
+var guida: PanelContainer
+var guida_aperta := true
+var guida_pag := 0
+var guida_chiave := ""
+var pag_chiave := -1
+var tut_rec := -1
+var tut_guidato := false
+var tut_contenuto := {}
 var scelte := {"n": 3, "posti": [], "epica": false, "difficolta": "normale", "fazione": "apex", "ia_tv": 1, "variante": "base", "dif_coop": "normale", "saga": false}
 const CHIAVE_SAGA := "tgr_saga"
 
@@ -109,6 +118,13 @@ func _costruisci_gioco() -> void:
 	anteprima.visible = false
 	anteprima.z_index = 5
 	strato_gioco.add_child(anteprima)
+	guida = UI.pannello(Color(0.1, 0.09, 0.08, 0.95), UI.ORO, 18)
+	guida.position = Vector2(342, 70)
+	guida.custom_minimum_size = Vector2(660, 0)
+	guida.size = Vector2(660, 0)
+	guida.z_index = 4
+	guida.visible = false
+	strato_gioco.add_child(guida)
 
 # ================================================================== menu
 
@@ -150,6 +166,7 @@ func _menu() -> void:
 	remoti = {}
 	lobby = {}
 	var v := _pagina_menu("The Gilded Realms", "Costruisci il tuo Regno fra le Montagne Incontaminate")
+	v.add_child(UI.bottone("Impara a giocare: partita guidata", func(): _tutorial_intro(0), 560))
 	v.add_child(UI.bottone("Solitario: il Fronte di Guerra", _menu_solitario, 560))
 	v.add_child(UI.bottone("Partita sullo stesso schermo", _menu_locale, 560))
 	v.add_child(UI.bottone("Cooperativo: la Fortezza Alleata", func(): scelte["variante"] = "coop"; _menu_locale(), 560))
@@ -546,8 +563,14 @@ func _pubblica() -> void:
 # ================================================================== partita
 
 func _avvia(cfg: Dictionary) -> void:
-	cfg["seme"] = randi() % 1000000
+	if not cfg.has("seme"):
+		cfg["seme"] = randi() % 1000000
 	m = Motore.nuova(cfg)
+	if cfg.get("tutorial", false):
+		m.S["tut"] = 0
+		m.S["tut_visti"] = []
+		m.S["tut_congedo"] = false
+		guida_aperta = true
 	remoti = {}
 	vista = 0
 	_entra_in_gioco()
@@ -590,7 +613,16 @@ func _fai(i: int) -> void:
 		UI.svuota(col_scelte)
 		col_scelte.add_child(UI.paragrafo("Scelta inviata...", 500, 22))
 		return
+	var tipo: String = m.S["attesa"]["tipo"]
+	var guidata := _tutorial() and tut_guidato and i == tut_rec
 	if m.fai(i):
+		if _tutorial():
+			if guidata:
+				m.S["tut"] = int(m.S.get("tut", 0)) + 1
+			elif int(m.S.get("tut", 0)) >= Tutorial.COPIONE.size():
+				m.S["tut_congedo"] = true
+				if not m.S["tut_visti"].has(tipo):
+					m.S["tut_visti"].append(tipo)
 		_dopo_mossa()
 
 func _dopo_mossa() -> void:
@@ -662,6 +694,8 @@ func _ridisegna() -> void:
 	barra.add_child(UI.bottone("Tavolo", func(): tavolo.inquadra(-1, m.S["G"].size()), 110, 18, UI.SABBIA))
 	barra.add_child(UI.bottone("Regno", func(): _finestra_regno(vista), 110, 18, UI.SABBIA))
 	barra.add_child(UI.bottone("Eventi", _finestra_eventi, 110, 18, UI.SABBIA))
+	if _tutorial():
+		barra.add_child(UI.bottone("Guida", func(): guida_aperta = not guida_aperta; _disegna_scelte(), 110, 18, UI.ORO))
 	barra.add_child(UI.bottone("Diario", _finestra_diario, 110, 18, UI.SABBIA))
 	barra.add_child(UI.bottone("Schermo", func(): rete.schermo_intero(), 110, 18, UI.SABBIA))
 	barra.add_child(UI.bottone("Menu", _chiedi_menu, 110, 18, UI.SABBIA))
@@ -717,6 +751,11 @@ func _scheda_giocatore(g: int, di_turno: bool) -> Control:
 func _disegna_scelte() -> void:
 	UI.svuota(col_scelte)
 	var at = m.S["attesa"]
+	tut_rec = -1
+	tut_guidato = false
+	tut_contenuto = {}
+	if guida != null:
+		guida.visible = false
 	if at == null:
 		return
 	if at["tipo"] == "fine":
@@ -730,6 +769,8 @@ func _disegna_scelte() -> void:
 		col_scelte.add_child(UI.paragrafo("%s %s." % [m.nome(g), come], 520, 22))
 		return
 	var G: Dictionary = m.S["G"][g]
+	if _tutorial():
+		_prepara_guida(at)
 	if at["tipo"] in ["difesa", "postura", "danni"]:
 		var voci := m.minaccia_fissa(g)
 		var parti := []
@@ -742,6 +783,9 @@ func _disegna_scelte() -> void:
 	var op: Array = at["op"]
 	var per_pagina := 14
 	var pagine: int = int(ceil(op.size() / float(per_pagina)))
+	if tut_rec >= 0 and pag_chiave != int(m.S["n"]):
+		pag_chiave = int(m.S["n"])
+		pagina = tut_rec / per_pagina
 	pagina = clamp(pagina, 0, max(pagine - 1, 0))
 	var da := pagina * per_pagina
 	var a: int = min(op.size(), da + per_pagina)
@@ -752,7 +796,16 @@ func _disegna_scelte() -> void:
 	griglia.add_theme_constant_override("v_separation", 6)
 	col_scelte.add_child(griglia)
 	for i in range(da, a):
-		griglia.add_child(_bottone_scelta(op[i], i, 264.0 if due_colonne else 534.0))
+		var b := _bottone_scelta(op[i], i, 264.0 if due_colonne else 534.0)
+		if i == tut_rec:
+			var oro := Color(1.0, 0.83, 0.38)
+			b.add_theme_stylebox_override("normal", UI.riquadro(oro, Color(1, 0.97, 0.88), 4, 10, 12))
+			b.add_theme_stylebox_override("hover", UI.riquadro(oro.lightened(0.15), Color(1, 1, 1), 4, 10, 12))
+		elif tut_guidato:
+			b.disabled = true
+		griglia.add_child(b)
+	if tut_rec >= 0 and not tut_guidato:
+		col_scelte.add_child(UI.paragrafo("In oro la scelta che farebbe l'IA: puoi fare diversamente.", 520, 17, UI.GRIGIO))
 	if pagine > 1:
 		var h := HBoxContainer.new()
 		h.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -774,6 +827,102 @@ func _disegna_scelte() -> void:
 			cc.pressed.connect(func(): _carta_grande(Dati.img_carta(c)))
 			fila.add_child(cc)
 		col_scelte.add_child(fila)
+
+# ================================================================== partita guidata
+
+func _tutorial() -> bool:
+	return m != null and m.S["cfg"].get("tutorial", false) and not ospite and not online and not tv
+
+func _prepara_guida(at: Dictionary) -> void:
+	## Decide cosa dice la Guida per la decisione corrente e quale scelta evidenziare.
+	var n := int(m.S.get("tut", 0))
+	var p := Tutorial.passo(n)
+	var i := Tutorial.indice(p, m)
+	if i >= 0:
+		tut_rec = i
+		tut_guidato = true
+		tut_contenuto = p
+	else:
+		var seme = m.S["seme"]
+		tut_rec = IA.scegli(m)
+		m.S["seme"] = seme
+		if n >= Tutorial.COPIONE.size() and not m.S.get("tut_congedo", false):
+			tut_contenuto = Tutorial.CONGEDO
+		elif Tutorial.AIUTI.has(at["tipo"]) and not m.S.get("tut_visti", []).has(at["tipo"]):
+			tut_contenuto = {"titolo": at["titolo"], "testo": Tutorial.AIUTI[at["tipo"]]}
+	var chiave := "%d-%d" % [int(m.S["n"]), n]
+	if chiave != guida_chiave.get_slice("|", 0):
+		guida_pag = 0
+		guida_chiave = chiave + "|"
+	_disegna_guida()
+
+func _disegna_guida() -> void:
+	UI.svuota(guida)
+	if tut_contenuto.is_empty() or not guida_aperta:
+		guida.visible = false
+		return
+	guida.visible = true
+	guida.size = Vector2(660, 0)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	guida.add_child(v)
+	var pagine: Array = tut_contenuto["testo"]
+	guida_pag = clamp(guida_pag, 0, pagine.size() - 1)
+	var h0 := HBoxContainer.new()
+	var t := UI.testo(tut_contenuto["titolo"], 30, UI.ORO, true)
+	t.clip_text = true
+	t.custom_minimum_size.x = 200
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h0.add_child(t)
+	if pagine.size() > 1:
+		h0.add_child(UI.testo("%d di %d" % [guida_pag + 1, pagine.size()], 18, UI.GRIGIO))
+	v.add_child(h0)
+	v.add_child(UI.paragrafo(pagine[guida_pag], 620, 21))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	if guida_pag > 0:
+		h.add_child(UI.bottone("Indietro", func(): guida_pag -= 1; _disegna_guida(), 140, 18, UI.SABBIA))
+	if guida_pag < pagine.size() - 1:
+		h.add_child(UI.bottone("Avanti", func(): guida_pag += 1; _disegna_guida(), 140, 18, UI.ORO))
+	h.add_child(UI.bottone("Nascondi", func(): guida_aperta = false; _disegna_guida(), 140, 18, UI.SABBIA))
+	if tut_guidato:
+		h.add_child(UI.bottone("Gioca liberamente", _gioca_liberamente, 200, 18, UI.SABBIA))
+	v.add_child(h)
+	if tut_guidato and guida_pag == pagine.size() - 1:
+		v.add_child(UI.paragrafo("Quando sei pronto, premi la scelta in oro a destra.", 620, 17, UI.GRIGIO))
+
+func _gioca_liberamente() -> void:
+	m.S["tut"] = Tutorial.COPIONE.size()
+	m.S["tut_congedo"] = true
+	guida_aperta = false
+	_ridisegna()
+
+func _tutorial_intro(n: int) -> void:
+	var P: Dictionary = Tutorial.INTRO[n]
+	var v := _pagina_menu(P["titolo"], "Partita guidata - pagina %d di %d" % [n + 1, Tutorial.INTRO.size()])
+	var fila := HBoxContainer.new()
+	fila.alignment = BoxContainer.ALIGNMENT_CENTER
+	fila.add_theme_constant_override("separation", 14)
+	for im in P["img"]:
+		var tex := UI.img(Dati.img(im))
+		var alt := 250.0
+		if tex != null and float(tex.get_width()) / tex.get_height() > 2.0:
+			alt = 1180.0 / max(1, P["img"].size()) * tex.get_height() / tex.get_width()
+			alt = min(alt, 250.0)
+		fila.add_child(UI.carta(Dati.img(im), alt, func(): _carta_grande(im)))
+	v.add_child(fila)
+	for r in P["testo"]:
+		v.add_child(UI.paragrafo(r, 1180, 21))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_child(UI.bottone("Indietro", (func(): _tutorial_intro(n - 1)) if n > 0 else _menu, 220, 24, UI.SABBIA))
+	if n < Tutorial.INTRO.size() - 1:
+		h.add_child(UI.bottone("Avanti", func(): _tutorial_intro(n + 1), 220, 24))
+		h.add_child(UI.bottone("Salta e gioca", func(): _avvia(Tutorial.cfg()), 240, 24, UI.SABBIA))
+	else:
+		h.add_child(UI.bottone("Inizia la partita guidata", func(): _avvia(Tutorial.cfg()), 380, 24))
+	v.add_child(h)
 
 func _bottone_scelta(o: Dictionary, i: int, larg: float) -> Button:
 	var fine: bool = o["a"].get("k", "") == "fine"
