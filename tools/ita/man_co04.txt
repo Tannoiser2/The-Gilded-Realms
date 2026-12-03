@@ -1,0 +1,26 @@
+# co/d80_03
+101,23,304,58 T|Invasione
+104,438,224,466 B|Tutti i giocatori
+# co/d80_04
+97,23,304,58 T|Invasione
+102,438,224,466 B|Tutti i giocatori
+# co/d80_05
+40,18,360,64 TwFo|Minaccia Incombente
+110,200,302,223 M|Avamposto Leggero
+28,248,100,268 N|Richiede
+33,283,98,306 Mk|Armi / d'Assedio
+# co/d80_06
+40,18,360,64 TwFo|Minaccia Incombente
+110,200,302,223 M|Avamposto di Guerra
+26,248,100,268 N|Richiede
+29,283,99,306 Mk|Armi / d'Assedio
+# co/d80_07
+41,24,361,56 T|Anno Produttivo
+86,114,314,144 BF|Bonus della Postura:
+96,344,306,371 BF|L'Alleanza ottiene anche:
+242,419,335,451 MwF|Prevedi il / prossimo Anno
+# co/d80_08
+39,24,362,56 T|Anno Produttivo
+84,114,320,144 BF|Bonus della Postura:
+95,344,307,371 BF|L'Alleanza ottiene anche:
+241,419,336,451 MwF|Prevedi il / prossimo Anno

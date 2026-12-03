@@ -1,0 +1,31 @@
+# co/d82_00
+99,14,304,48 T|Invasione
+46,64,356,160 Nw|Solo partita Standard: / se in questa Era sono uscite / 2 Invasioni, ripesca il Finale.
+70,296,334,332 Nw|Aggiungi alla Minaccia:
+96,534,230,570 B|Tutti i giocatori
+# co/d83_00
+60,16,346,96 TwF|Assalto alla / Roccaforte
+# co/d84_00
+60,16,346,96 TwF|Assalto alla / Roccaforte
+# co/d85_00
+92,173,298,203 Bw|Tattica
+70,229,330,260 Bk|Calderoni d'Olio
+68,280,334,348 N|Spingi 1 Sarrukar / adiacente a un Muro.
+28,490,374,592 N|Se è un Assediante Sarrukar: / tira un dado rosso; con 3 o più / Marchi giralo sul lato Guerriero.
+# co/d86_00
+112,195,286,234 Bw|Tattica
+110,262,288,296 Bk|Colpo Caricato
+14,312,384,422 N|Questo Round tutti i tiri delle / Baliste colpiscono il bersaglio / con 2 o più Marchi.
+# co/d87_00
+107,197,305,234 Bw|Aggiunta
+97,263,300,296 Bk|Armaiolo
+76,313,321,380 N|Ottieni l'Aggiunta / Armaiolo.
+46,420,354,452 B|Abilità: +1 ai Tiri di Difesa.
+46,454,354,516 I|(Vale solo per la corsia / dell'Aggiunta)
+60,550,330,580 N|Rimuovi la carta dopo l'uso.
+# co/d87_01
+84,197,305,234 Bw|Aggiunta
+70,263,330,296 Bk|Torre delle Baliste
+32,306,372,380 N|Migliora 1 Mastio e ottieni / l'Aggiunta Balista.
+32,382,372,412 I|(Deve essere nella stessa corsia.)
+60,550,330,580 N|Rimuovi la carta dopo l'uso.

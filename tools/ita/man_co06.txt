@@ -1,0 +1,20 @@
+# co/d81_05
+40,18,360,64 TwFo|Minaccia Incombente
+110,200,302,223 M|Forte Sarrukar
+26,248,100,268 N|Richiede
+29,283,99,306 Mk|Armi / d'Assedio
+# co/d81_06
+40,18,360,64 TwFo|Minaccia Incombente
+110,200,302,223 M|Forte di Pietra
+26,248,100,268 N|Richiede
+29,283,99,306 Mk|Armi / d'Assedio
+# co/d81_07
+40,18,360,64 TwFo|Minaccia Incombente
+110,200,302,223 M|Fortezza Pesante
+26,248,100,268 N|Richiede
+29,283,99,306 Mk|Armi / d'Assedio
+# co/d81_08
+22,16,380,66 TwFo|Saldezza delle Mura
+50,120,345,178 Nw|L'Alleanza perde 2 PR o / degrada 1 Muro a scelta.
+30,262,372,322 NwF|Se l'Evento dell'Anno era stato Previsto, / ignora la penalità e:
+45,335,355,390 Nw|L'Alleanza può invece pagare / 2 PR per migliorare 1 Muro.

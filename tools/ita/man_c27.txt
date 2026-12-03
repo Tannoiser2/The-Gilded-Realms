@@ -1,0 +1,32 @@
+# c/d49_00
+101,356,308,381 Mk|Maresciallo di Guerra
+36,386,363,463 N|All'inizio della partita aggiungi al tuo Esercito un'Unità di "Arcieri Scelti" o di "Balista da Guerra".
+45,563,197,585 N|Arcieri Scelti
+215,563,350,585 N|Balista da Guerra
+# c/d50_00
+145,30,300,57 Bswp22|Balista da Guerra
+92,218,309,246 Mk|Dardi Perforanti
+42,250,352,350 N|Quando attacchi o difendi con la Balista da Guerra puoi ritirare qualsiasi dado delle Unità coinvolte.
+# c/d51_00
+145,30,325,57 Bswp22|Arcieri Scelti
+78,220,321,246 Mk|Pioggia di Frecce
+53,250,338,298 N|In un'Invasione, se difendi con gli / Arcieri Scelti, ottieni:
+# c/d52_00
+145,30,312,57 Bswp22|Inquisitori
+66,220,334,246 Mk|Guerrieri Sapienti
+31,250,367,378 N|Ogni volta che attacchi una Minaccia Incombente con gli Inquisitori e ottieni la Vittoria, ottieni una Conoscenza di livello I a scelta, ignorando i requisiti della Provincia.
+# c/d53_00
+145,30,330,57 Bswp22|Arcieri Esperti
+81,221,321,246 Mk|Pioggia di Frecce
+56,249,338,296 N|In un'Invasione, se difendi con gli / Arcieri Esperti, ottieni:
+# c/d54_00
+145,30,278,57 Bswp22|Saccheggiatori
+137,219,262,246 Mk|Saccheggio
+49,249,349,331 N|Ogni volta che usi i Saccheggiatori in una Campagna, nel Raccolto finale successivo ottieni:
+# c/d55_00
+145,30,296,57 Bswp22|Arcieri
+78,220,321,246 Mk|Pioggia di Frecce
+53,250,338,298 N|In un'Invasione, se difendi con gli / Arcieri, ottieni:
+# c/d56_00
+46,384,344,411 Mk|Costruzione delle Mura
+46,414,354,486 N|Ottieni subito 5 Fortificazioni dalla banca, ignorando il tuo massimo di Fortificazioni.

@@ -1,0 +1,15 @@
+# c/d05_00
+TS|Accademia di Guerra
+82,235,318,256 Mk|Addestramento Militare
+88,262,318,312 N|Quando entra nel tuo / Territorio, ottieni:
+TI|Campo di Grano
+# c/d05_01
+=CAP Agricoltura
+# c/d05_02
+TS|Gilda dei Costruttori
+65,237,330,258 Mk|Costruzione Rapida
+40,264,310,366 N|Quando entra nel tuo Territorio, sposta fino a 3 Edifici dalla Coda al Territorio.
+TI|Campo di Grano
+# c/d05_03
+TS|Cavalleria
+TI|Città

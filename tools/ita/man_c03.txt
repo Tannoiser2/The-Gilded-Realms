@@ -1,0 +1,68 @@
+# c/d05_11
+TS|Miniera di Gemme
+61,233,338,258 Mk|Estrazione di Gemme
+91,261,309,311 N|Quando entra nel tuo / Territorio, ottieni:
+TI|Campo di Grano
+# c/d05_12
+TS|Miniera d'Oro
+87,233,314,258 Mk|Ricerca dell'Oro
+87,261,312,311 N|Quando entra nel tuo / Territorio, ottieni:
+TI|Campo di Grano
+# c/d05_13
+TS|Rotta Commerciale
+88,243,230,268 Mk|Emporio
+28,283,190,353 N|Dopo aver completato una Carovana, ottieni 2 Oro.
+321,348,385,362 Bw|MINACCIA
+TI|Caserma
+# c/d05_14
+TS|Campo di Grano
+TI|Città
+# c/d05_15
+158,28,274,56 Bswp22|Montanari
+111,241,288,263 Mk|Folla di Contadini
+36,268,361,368 N|Prima di tirare i dadi di questa Unità puoi scartare 1 Popolazione per tirare un dado rosso. Se vinci, ottieni 1 Popolazione.
+TI155|Spadaccini
+# c/d05_16
+=CAP Influenza
+# c/d05_17
+TS|Biblioteca
+70,236,305,258 Mk|Intuizioni Avanzate
+40,261,358,371 N|Quando entra nel Territorio, ottieni una Conoscenza di livello I o II a scelta. / (Senza contare i requisiti della Provincia)
+TI|Campo di Grano
+# c/d05_18
+TS|Cava
+TI|Maniero
+# c/d05_19
+TS|Maniero
+TI|Città
+# c/d05_20
+TS|Deposito di Materiali
+110,236,288,256 Mk|Raccolto Abbondante
+92,261,309,311 N|Quando entra nel tuo / Territorio, ottieni:
+TI|Campo di Grano
+# c/d05_21
+=CAP Esercito
+# c/d05_22
+TS|Campo di Grano
+TI155|Picchieri
+# c/d05_23
+TS|Città
+TI155|Picchieri
+# c/d05_24
+TS|Gilda dei Pionieri
+102,236,320,258 Mk|Nuove Frontiere
+120,261,325,284 N|+1 posto nell'Entroterra.
+42,301,357,376 N|Quando entra nel tuo Territorio, ottieni i premi di fino a 2 delle tue Rotte Commerciali.
+TI|Campo di Grano
+# c/d05_25
+TS|Rotta Commerciale
+58,246,255,268 Mk|Reami Uniti
+26,274,190,376 N|Dopo aver completato una Carovana, recuperi 1 Popolazione.
+321,346,385,360 Bw|MINACCIA
+TI|Caserma
+# c/d05_26
+TS|Profeta
+34,236,364,258 Mk|Viaggio al Picco di Antares
+34,261,364,284 N|Quando entra nel tuo Territorio:
+119,343,279,366 N|Prevedi 2 Anni.
+TI|Campo di Grano

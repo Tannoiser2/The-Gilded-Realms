@@ -1,0 +1,42 @@
+# c/d70_00
+=REL2 Agricoltura
+# c/d71_00
+82,26,317,108 TwF|Forze / Sparse
+# c/d72_00
+90,24,310,60 B|Missione
+48,63,343,143 N|Ogni giocatore scarta la sua Missione. Se l'ha compiuta, ottiene il premio.
+60,173,350,206 B|Ottieni un Consigliere
+43,213,350,290 N|Ogni giocatore ottiene un Consigliere o un Comandante a scelta della sua Fazione.
+55,343,345,379 B|Solo partita Epica
+50,383,341,486 N|Aggiungi al mazzo le Imprese scartate e quelle dell'Era II non in gioco, poi mescolalo.
+80,511,320,533 B|Solitario Epico
+52,540,345,563 N|Rimescola tutte le carte del Fronte.
+# c/d73_00
+79,26,362,56 TwF|Terre Inesplorate
+44,173,351,228 BwF|Se avevi Previsto questo Evento / dell'Anno, ottieni 2 Provviste.
+102,273,292,305 TwF|Scelta delle Carte
+216,335,336,363 BwF|a giocatore
+54,413,352,540 NF|Pescate e riunite 2 Imprese a giocatore, poi fate una "Scelta delle Carte". In Solitario: pesca 4 Imprese, tienine 2 e scarta le altre.
+# c/d73_01
+141,26,261,56 B|Massiccia
+96,61,306,98 T|Invasione
+95,224,305,253 B|Aggiungi alla Minaccia:
+=PROM
+# c/d73_02
+77,28,364,58 T|Anno Produttivo
+72,134,327,161 BF|Bonus della Postura:
+137,414,264,443 BF|Ottieni anche:
+223,526,333,564 Mw|Prevedi il / prossimo Anno
+# c/d73_03
+68,26,336,58 T|Decreto Civile
+63,91,338,121 B|Ogni giocatore decide:
+83,131,320,154 IF|Preparativi di Difesa
+150,418,259,461 BwF|Ignora il / massimo
+270,418,376,461 BwF|Ignora il / massimo
+# c/d73_04
+69,26,339,58 TwF|Mercato delle Gemme
+32,91,364,151 BwF|Scarta monete per ottenere Gemme / (una volta per partita, a giocatore):
+54,166,341,214 BwF|Non usabile durante la / Cerimonia dei Serpens.
+49,241,124,291 BwF|Anno / 7
+166,241,244,291 BwF|Anno / 8 - 9
+282,241,359,291 BwF|Anno / 10 - 12

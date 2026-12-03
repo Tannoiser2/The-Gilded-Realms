@@ -1,0 +1,32 @@
+# c/d29_00
+34,380,364,408 Mk|Esempio del Clan
+110,413,302,438 N|Ottieni subito:
+165,498,237,518 B|OPPURE
+# c/d29_01
+42,380,360,408 Mk|Cacciatrice del Clan
+110,413,302,438 N|Ottieni subito:
+165,498,237,518 B|OPPURE
+# c/d29_02
+63,380,340,408 Mk|Unificatore del Clan
+110,413,302,438 N|Ottieni subito:
+165,498,237,518 B|OPPURE
+# c/d29_03
+64,376,334,403 Mk|Occupazione Rapida
+29,410,369,563 N|Ogni volta che rubi un'Impresa dall'Entroterra di un avversario con Garrick Blackthorn, se decidi di Costruirla mettila subito nel Territorio invece che in Coda.
+# c/d29_04
+81,301,321,326 Mk|Tattiche d'Imboscata
+36,329,359,376 N|L'azione Silvicoltura ti dà anche / 1 gettone Determinazione.
+26,461,371,591 N|Dopo la tua prossima Vittoria contro una Minaccia Incombente, mettila nel Territorio. Puoi scartarla per soddisfare un requisito (non Chiave di Volta) per migliorare una Provincia.
+# c/d29_05
+107,351,292,376 Mk|Araldo del Clan
+30,381,367,431 N|Puoi mettere qui la tua Postura di Lavoro / per ottenere 1 Autorità.
+52,514,352,591 N|Una volta per partita risolvi il Banchetto della Vittoria ignorandone i requisiti.
+# c/d29_06
+56,319,343,346 Mk|Druido del Cerchio
+46,349,350,421 N|Una volta per partita puoi scartare 1 Autorità per Prevedere due Eventi dell'Anno.
+38,474,350,549 N|Una volta per partita puoi scartare 2 Autorità per ottenere una Conoscenza di livello I o II.
+# c/d29_07
+114,316,284,341 Mk|Mercante di Pellicce
+61,356,226,381 N|Ottieni subito:
+34,408,364,461 N|Ogni volta che completi una Carovana / ottieni subito 1 Autorità.
+119,534,364,586 N|Il tuo Entroterra può / tenere 2 Imprese in più.

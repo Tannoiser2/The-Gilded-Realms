@@ -1,0 +1,23 @@
+# c/d65_04
+61,28,331,58 TwF|Trattato Carovaniero
+126,356,351,468 BwF|Risolvendo una Carovana senza danni, scartane tutte le Risorse per ottenere:
+64,486,151,508 IF|Alleanza
+214,486,350,508 IF|Accordo Commerciale
+# c/d65_05
+77,28,367,58 TwF|Espansione del Reame
+117,236,304,283 Mk|Entroterra / Esteso
+62,458,337,543 BwF|Entroterra Esteso ora dà 3 posti / nell'Entroterra invece di 1.
+# c/d65_06
+76,26,371,56 TwF|Costruzione Opulenta
+56,98,343,160 BwF|Nuova azione "Costruzione Extra" / per tutti i giocatori:
+# c/d65_07
+119,23,284,63 TwF|Carestia
+86,453,314,538 BwF|Ogni Stento ora vale / 2 Minaccia / invece di 1.
+# c/d66_00
+=REL2 Influenza
+# c/d67_00
+=REL2 Esercito
+# c/d68_00
+=REL2 Risorse
+# c/d69_00
+=REL2 Borgo

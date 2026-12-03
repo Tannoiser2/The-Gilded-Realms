@@ -1,0 +1,79 @@
+# c/d00_00
+0 B|Ultimo Evento dell'Anno
+1 N|Dopo il Raccolto finale segui / i passi qui sotto.
+2 M|Tutte le carte avanzano / nel Territorio
+85,275,305,295 M|Fase Azioni bonus
+3 Mw|Fase Azioni
+4 M|Puoi convertire
+75,505,360,580 T|Conta i / Punti Vittoria
+# c/d01_00
+90,24,310,60 B|Missione
+1 N|Ogni giocatore scarta la sua Missione. Se l'ha compiuta, ottiene il premio.
+60,175,350,208 B|Ottieni un Consigliere
+3 N|Ogni giocatore ottiene un Consigliere o un Comandante a scelta della sua Fazione.
+55,343,345,379 B|Solo partita Epica
+5+6 N|Aggiungi al mazzo le Imprese scartate e quelle dell'Era II non in gioco, poi mescolalo.
+80,512,320,534 B|Solitario Epico
+52,540,345,564 N|Rimescola tutte le carte del Fronte.
+# c/d02_00
+40,25,370,60 B|Ottieni un Consigliere
+1+2 N|Ogni giocatore ottiene un Consigliere o un Comandante a scelta della sua Fazione.
+90,293,320,328 B|Ottieni un Alleato
+4 N|Solo in Solitario. / Ottieni un Consigliere o un Comandante a scelta fra i tuoi Alleati.
+# c/d03_00
+0 T|Invasione
+95,298,305,326 B|Aggiungi alla Minaccia:
+2 N|Promemoria per:
+158,530,272,568 Mk|Parata della / Vittoria
+# c/d03_01
+150,26,250,56 B|Minore
+92,60,310,100 T|Invasione
+110,484,300,512 N|Promemoria per:
+158,530,272,568 Mk|Parata della / Vittoria
+# c/d03_02
+150,26,250,56 B|Minore
+92,60,310,100 T|Invasione
+110,484,300,512 N|Promemoria per:
+158,530,272,568 Mk|Parata della / Vittoria
+# c/d03_03
+0 T|Anno Produttivo
+1 BF|Bonus della Postura:
+2 Mw|Prevedi il / prossimo Anno
+# c/d03_04
+0 T|Anno Produttivo
+1 BF|Bonus della Postura:
+2 Mw|Prevedi il / prossimo Anno
+# c/d03_05
+0 T|Decreto Civile
+1 B|Ogni giocatore decide:
+71,168,163,193 I|Esplora
+241,168,326,193 I|Raccogli
+4 B|Ottieni:
+221,228,346,258 B|Esaurisci
+5 B|e ottieni:
+# c/d03_06
+0 T|Decreto Civile
+1 B|Ogni giocatore decide:
+2 I|Raccogli
+3 I|Tassa
+4 B|Esaurisci
+5 B|Esaurisci
+47,376,192,406 B|e ottieni:
+212,376,352,406 B|e ottieni:
+# c/d03_07
+0 T|Minaccia Incombente
+40,185,88,198 Bw|MINACCIA
+1 T|Avamposto
+28,376,106,396 N|Richiede
+38,411,106,433 Mk|Armi / d'Assedio
+# c/d03_08
+49,28,349,60 T|Minaccia Incombente
+39,184,89,198 Bw|MINACCIA
+1 T|Campo di Guerra
+29,376,104,396 N|Richiede
+39,411,106,433 Mk|Armi / d'Assedio
+# c/d04_00
+TS|Artigiano dei Serpens
+0 T|Jolly
+36,261,292,366 N|Vale come qualsiasi Edificio richiesto per migliorare una Provincia. Per usarlo come Chiave di Volta scarta anche una Gemma.
+TI|Cavalleria dei Serpens

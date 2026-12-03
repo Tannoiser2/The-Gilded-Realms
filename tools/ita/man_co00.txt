@@ -1,0 +1,64 @@
+# co/add_armature
+51,278,261,366 TwF|Tiro di / Difesa
+# co/add_armi
+68,278,248,366 TwF|Tiro / d'Attacco
+# co/d08_00
+182,28,355,56 Bswp22|Portabandiera
+64,243,338,268 Mk|Tattiche Coordinate
+51,271,346,321 N|Se la tua Campagna con questa Unità / comprende Spadaccini, ottieni:
+TI|Città
+# co/d08_01
+TS|Caserma Fortificata
+78,234,321,258 Mk|Addestramento Intensivo
+35,261,365,358 N|Quando migliori la Provincia Esercito con questa carta, puoi anche esaurire 1 Popolazione per ottenere 1 Fortificazione e 2 Determinazione.
+TI|Campo di Grano
+# co/d08_02
+TS|Città Fortificata
+78,234,322,258 Mk|Difese Preparate
+60,261,338,334 N|Quando migliori la Provincia Borgo con questa carta, ottieni anche 2 Fortificazioni.
+TI|Campo di Grano
+# co/d08_03
+182,28,360,56 Bswp22|Scudi di Ferro
+59,243,339,268 Mk|Difesa Coordinata
+59,271,339,321 N|Se la tua Difesa con questa Unità / comprende Picchieri, ottieni:
+TI|Città
+# co/d08_04
+155,28,348,56 Bswp22|Cavalleria Leggera
+76,243,324,268 Mk|Colpisci e Fuggi
+31,270,366,373 N|Se hai la Conoscenza Cavalleria Avanzata, quando conduci una Campagna con la Cavalleria Leggera mettila in Coda in posizione 2 invece che 3.
+TI|Città
+# co/d08_05
+TS|Signore dei Mercenari
+57,236,337,261 Mk|Reclutatore dell'Entroterra
+30,268,367,370 N|In qualsiasi momento della fase Eventi puoi scartare Unità dal tuo Entroterra e ottenerne la Difesa per questo Round.
+TI|Città
+# co/d08_06
+TS|Frutteti
+68,236,326,261 Mk|Raccolto dell'Entroterra
+30,268,368,370 N|Nella fase Azioni puoi scartare quanti Campi di Grano vuoi dalla mano o dall'Entroterra e ottenere 1 Provvista per ognuno.
+TI|Città
+# co/d08_07
+TS|Esattore Reale
+80,236,314,261 Mk|Tassa dell'Entroterra
+32,268,366,370 N|Nella fase Azioni puoi scartare quante carte Città vuoi dalla mano o dall'Entroterra e ottenere 1 Oro per ognuna.
+TI|Città
+# co/d08_08
+TS|Convoglio Mercantile
+61,234,331,258 Mk|Preparativi di Viaggio
+38,258,363,381 N|Finché è nel Territorio, nella fase Azioni puoi scartare questa carta e Commerciare usando 2 Materiali e 2 Provviste della banca.
+TI|Città
+# co/d08_09
+TS|Vigneti
+100,234,294,258 Mk|Viticoltura
+52,258,344,381 N|Quando migliori la Provincia Agricoltura con questa carta, mettici sopra 2 Provviste: servono solo per Commerciare.
+TI|Città
+# co/d10_00
+TS|Mercato delle Spezie
+103,234,293,256 Mk|Sete e Spezie
+41,258,360,381 N|Finché è nel Territorio, una volta per partita nella fase Azioni puoi Commerciare usando 2 Materiali e 2 Provviste della banca.
+TI|Città
+# co/d13_00
+155,28,272,56 Bswp22|Montanari
+112,241,289,264 Mk|Folla di Contadini
+37,268,361,368 N|Prima di tirare i dadi di questa Unità puoi esaurire 1 Popolazione per tirare un dado rosso. Se vinci, recuperi 1 Popolazione.
+180,28,336,56 Bswrp24|Spadaccini

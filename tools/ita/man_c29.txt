@@ -1,0 +1,44 @@
+# c/d61_04
+76,371,321,398 Mk|Guardiano del Reame
+28,401,369,501 N|Quando una Campagna con Drayth ottiene la "Vittoria" sul Fronte, il Fronte arretra di 1 in più.
+# c/d62_00
+0 T|Decreto Civile
+1 B|Ogni giocatore decide:
+36,158,133,181 Iw|Esplora
+170,158,234,181 Iw|Tassa
+285,158,359,181 Iw|Scruta
+50,233,114,253 Nw|Ottieni:
+276,400,369,430 Mw|Prevedi il / prossimo Anno
+# c/d62_01
+0 T|Decreto Civile
+1 B|Ogni giocatore decide:
+36,158,133,181 Iw|Raccogli
+170,158,234,181 Iw|Tassa
+285,158,359,181 Iw|Scruta
+276,400,369,430 Mw|Prevedi il / prossimo Anno
+# c/d62_02
+0 T|Decreto Civile
+1 B|Ogni giocatore decide:
+46,150,157,203 IwF|Investi nella / Cultura
+222,150,348,203 IwF|Investi / nell'Economia
+52,221,161,318 BF|Aggiungi / al premio / Missione:
+38,466,178,513 NwF|(Vale anche / se già compiuta)
+242,425,339,453 BF|Commercio
+209,458,371,550 NwF|Con Materiali della banca. Torna 2 Anni dopo invece di 1.
+# c/d62_03
+96,26,306,61 T|Invasione
+95,224,305,253 B|Aggiungi alla Minaccia:
+=PROM
+# c/d62_04
+150,26,250,56 B|Minore
+92,60,310,100 T|Invasione
+=PROM
+# c/d62_05
+150,26,250,56 B|Minore
+92,60,310,100 T|Invasione
+=PROM
+# c/d62_06
+39,26,359,58 T|Anno Produttivo
+72,134,329,161 BF|Bonus della Postura:
+136,413,259,441 BF|Ottieni anche:
+225,529,333,564 Mw|Prevedi il / prossimo Anno

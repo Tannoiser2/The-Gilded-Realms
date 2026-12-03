@@ -1,0 +1,32 @@
+# c/d05_03
+158,28,268,56 Bswp24|Cavalleria
+TI|Città
+# c/d05_04
+TS140|Castello
+2 Mk|Costruisci il Castello
+TI140|Città
+# c/d05_05
+TS140|Nucleo
+TI140|Campo di Grano
+# c/d05_06
+TS140|Nucleo
+7 Mk|Compagnia Riunita
+8+9 N|Se la usi per migliorare la Provincia Borgo, recuperi 1 Popolazione.
+TI140|Sala della Gilda
+# c/d05_07
+TS|Rotta Commerciale
+3 Mk|Voci Lontane
+51,286,228,356 N|Dopo aver completato una Carovana, Prevedi un Evento dell'Anno.
+TI|Caserma
+# c/d05_08
+TS|Rotta Commerciale
+87,244,304,264 Mk|Commercio d'Armi
+50,274,245,371 N|Dopo aver completato una Carovana, ottieni 1 Fortificazione e 1 Determinazione.
+TI|Caserma
+# c/d05_09
+TS140|Fondamenta
+7 Mk|Espandi la Metropoli
+TI140|Metropoli
+# c/d05_10
+TS140|Fondamenta
+TI140|Città

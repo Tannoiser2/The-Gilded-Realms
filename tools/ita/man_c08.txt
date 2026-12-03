@@ -1,0 +1,32 @@
+# c/d18_00
+81,28,365,60 T|Anno Produttivo
+1 BF|Bonus della Postura:
+4 Mw|Prevedi il / prossimo Anno
+# c/d18_01
+37,28,362,60 T|Anno Produttivo
+1 BF|Bonus della Postura:
+2 Mw|Prevedi il / prossimo Anno
+# c/d18_02
+76,26,356,54 T|Festa dei Serpens
+1 I|Contribuisci alla / Festa.
+46,173,353,236 B|Tutte le volte che vuole, / ogni giocatore può:
+5 B|Esaurire
+6 B|per ottenere
+# c/d18_03
+139,23,264,56 B|Massiccia
+99,60,304,98 T|Invasione
+95,298,305,326 B|Aggiungi alla Minaccia:
+=PROM
+# c/d18_04
+151,26,246,56 B|Pesante
+96,61,306,98 T|Invasione
+95,298,305,326 B|Aggiungi alla Minaccia:
+=PROM
+# c/d18_05
+0 T|Invasione
+95,298,305,326 B|Aggiungi alla Minaccia:
+=PROM
+# c/d18_06
+=LT Fortezza
+# c/d18_07
+=LT Roccaforte

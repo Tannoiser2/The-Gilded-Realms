@@ -1,0 +1,32 @@
+# c/d39_02
+76,313,321,340 Bw|Signore della Guerra Reyghar
+106,381,291,408 Mk|Signore dei Servi
+39,410,359,508 N|Una volta per Round puoi esaurire 1 Popolazione per ottenere 3 Materiali, 1 Oro e 1 Gemma nella fase Costruzione o Azioni.
+# c/d39_03
+105,306,318,330 Bw|Horam lo Sconsiderato
+95,378,304,406 Mk|Nessuna Resa
+30,408,364,508 N|Prima di ogni tuo tiro di attacco o difesa puoi esaurire 1 Popolazione per aumentare il risultato di 2 Marchi.
+# c/d39_04
+126,336,271,361 Mk|Esploratrice
+35,366,360,468 N|La tua Postura di Lavoro dà 1 Provvista o 2 Imprese in più nel Raccolto finale se è sulla Provincia Agricoltura.
+86,490,181,510 Bw|Agricoltura
+118,543,363,590 N|Il tuo Entroterra può / tenere 2 Imprese in più.
+# c/d39_05
+86,366,309,391 Mk|Sciamana Tribale
+49,396,346,496 N|Nel Raccolto finale, per ogni Stento tira un dado verde: con la stella recuperi 1 Popolazione.
+# c/d39_06
+136,259,251,284 Bw|Capo Skariff
+94,328,301,354 Mk|Unire i Clan
+38,356,358,431 N|Una volta per partita, quando Commerci, metti 4 Provviste della banca nel deposito della Carovana.
+34,486,361,586 N|Quando risolvi questa Carovana ottieni tutte le Provviste rimaste nel deposito e recuperi 2 Popolazione. Nessun altro effetto.
+# c/d39_07
+102,373,292,399 Mk|Guardiano dei Cinghiali
+32,403,364,504 N|Una volta per partita, nella fase Costruzione, puoi scartare 2 Provviste per aggiungere al tuo Esercito due Imprese "Cinghiali".
+# c/d39_08
+128,30,222,58 Bswp22|Cinghiali
+116,221,281,246 Mk|Bonus dell'Orda
+31,249,363,346 N|Quando tira in attacco o difesa con altri Cinghiali o con Horam lo Sconsiderato, aggiungi 1 Marchio al risultato.
+# c/d39_09
+128,30,222,58 Bswp22|Cinghiali
+116,221,281,246 Mk|Bonus dell'Orda
+31,249,363,346 N|Quando tira in attacco o difesa con altri Cinghiali o con Horam lo Sconsiderato, aggiungi 1 Marchio al risultato.

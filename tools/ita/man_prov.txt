@@ -1,0 +1,111 @@
+# prov/agr_0
+128,82,284,114 Bw|Agricoltura
+338,68,400,106 BwFp28|PV
+# prov/agr_1
+150,80,298,116 Bw|Agricoltura
+338,68,400,106 BwFp28|PV
+# prov/agr_2
+150,80,298,116 Bw|Agricoltura
+338,68,400,106 BwFp28|PV
+# prov/agr_3
+150,80,298,116 Bw|Agricoltura
+338,68,400,106 BwFp28|PV
+92,578,308,611 Bwo|Grande Arboreto
+# prov/agr_4
+150,80,298,116 Bw|Agricoltura
+338,68,400,106 BwFp28|PV
+92,578,308,611 Bwo|Grande Arboreto
+# prov/agr_5
+150,80,298,116 Bw|Agricoltura
+338,68,400,106 BwFp28|PV
+92,621,308,654 Bwo|Grande Arboreto
+# prov/cit_0
+128,82,284,114 Bw|Borgo
+338,68,400,106 BwFp28|PV
+# prov/cit_1
+150,80,298,116 Bw|Borgo
+338,68,400,106 BwFp28|PV
+# prov/cit_2
+150,80,298,116 Bw|Borgo
+338,68,400,106 BwFp28|PV
+# prov/cit_3
+150,80,298,116 Bw|Borgo
+338,68,400,106 BwFp28|PV
+92,578,308,611 Bwo|Grande Metropoli
+# prov/cit_4
+150,80,298,116 Bw|Borgo
+338,68,400,106 BwFp28|PV
+92,578,308,611 Bwo|Grande Metropoli
+# prov/cit_5
+150,80,298,116 Bw|Borgo
+338,68,400,106 BwFp28|PV
+92,621,308,654 Bwo|Grande Metropoli
+# prov/inf_0
+128,82,284,114 Bw|Influenza
+338,68,400,106 BwFp28|PV
+104,116,300,146 Bkp21|Contadino - 0
+# prov/inf_1
+150,80,298,116 Bw|Influenza
+338,68,400,106 BwFp28|PV
+104,116,300,146 Bkp21|Scudiero - 1
+# prov/inf_2
+150,80,298,116 Bw|Influenza
+338,68,400,106 BwFp28|PV
+104,116,300,146 Bkp21|Marchese - 2
+# prov/inf_3
+150,80,298,116 Bw|Influenza
+338,68,400,106 BwFp28|PV
+104,116,300,146 Bkp21|Duca - 3
+92,578,308,611 Bwo|Quartiere del Re
+# prov/inf_4
+150,80,298,116 Bw|Influenza
+338,68,400,106 BwFp28|PV
+104,116,300,146 Bkp21|Signore del Dominio - 4
+92,578,308,611 Bwo|Quartiere del Re
+# prov/inf_5
+150,80,298,116 Bw|Influenza
+338,68,400,106 BwFp28|PV
+104,116,300,146 Bkp21|Re e Regina - 5
+92,621,308,654 Bwo|Quartiere del Re
+# prov/mil_0
+128,82,284,114 Bw|Esercito
+338,68,400,106 BwFp28|PV
+# prov/mil_1
+150,80,298,116 Bw|Esercito
+338,68,400,106 BwFp28|PV
+# prov/mil_2
+150,80,298,116 Bw|Esercito
+338,68,400,106 BwFp28|PV
+# prov/mil_3
+150,80,298,116 Bw|Esercito
+338,68,400,106 BwFp28|PV
+92,578,308,611 Bwo|Grande Fortezza
+# prov/mil_4
+150,80,298,116 Bw|Esercito
+338,68,400,106 BwFp28|PV
+92,578,308,611 Bwo|Grande Fortezza
+# prov/mil_5
+150,80,298,116 Bw|Esercito
+338,68,400,106 BwFp28|PV
+92,621,308,654 Bwo|Grande Fortezza
+# prov/ris_0
+128,82,284,114 Bw|Risorse
+338,68,400,106 BwFp28|PV
+# prov/ris_1
+150,80,298,116 Bw|Risorse
+338,68,400,106 BwFp28|PV
+# prov/ris_2
+150,80,298,116 Bw|Risorse
+338,68,400,106 BwFp28|PV
+# prov/ris_3
+150,80,298,116 Bw|Risorse
+338,68,400,106 BwFp28|PV
+92,578,308,611 Bwo|Bastione di Pietra
+# prov/ris_4
+150,80,298,116 Bw|Risorse
+338,68,400,106 BwFp28|PV
+92,578,308,611 Bwo|Bastione di Pietra
+# prov/ris_5
+150,80,298,116 Bw|Risorse
+338,68,400,106 BwFp28|PV
+92,621,308,654 Bwo|Bastione di Pietra

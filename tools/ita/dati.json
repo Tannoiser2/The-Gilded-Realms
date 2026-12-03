@@ -1,0 +1,3877 @@
+{
+ "addon": {
+  "armature": {
+   "d": "+1 Marchio ai tiri per Difendere la Fortezza in questa corsia.",
+   "img": "co/add_armature",
+   "n": "Armaiolo",
+   "pv": 1
+  },
+  "armi": {
+   "d": "+1 Marchio alle Campagne sul Fronte in questa corsia.",
+   "img": "co/add_armi",
+   "n": "Fabbro d'Armi",
+   "pv": 1
+  },
+  "balista": {
+   "d": "In ogni Assalto tira un dado rosso: con 3 o più distrugge una Catapulta o rende Guerriero un Assediante.",
+   "img": "co/add_balista",
+   "n": "Balista",
+   "pv": 1
+  },
+  "camera": {
+   "d": "3 PV a fine partita.",
+   "img": "co/add_camera",
+   "n": "Camera Reale",
+   "pv": 3
+  }
+ },
+ "bes": {
+  "cinghiali": {
+   "d": "Se la difesa è Danneggiata o Distrutta: -1 PR e chi ha risorse nella Carovana ne scarta 2.",
+   "img": "co/bes_cinghiali",
+   "n": "Cinghiali da Guerra"
+  },
+  "orda": {
+   "d": "Se difendi con le Unità e il risultato è Danneggiato o Distrutto, quelle Unità tornano in posizione 3 della Coda.",
+   "img": "co/bes_orda",
+   "n": "Orda"
+  },
+  "torre": {
+   "d": "In questa corsia serve sempre il tiro per Difendere la Fortezza.",
+   "img": "co/bes_torre",
+   "n": "Torre d'Assedio"
+  }
+ },
+ "carte": [
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 0,
+   "img": "c/d05_14",
+   "l": [
+    "campo",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 1,
+   "img": "c/d05_38",
+   "l": [
+    "mulino",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 2,
+   "img": "c/d05_07",
+   "l": [
+    "rotta_v",
+    "caserma"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 3,
+   "img": "c/d05_08",
+   "l": [
+    "rotta_a",
+    "caserma"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 4,
+   "img": "c/d05_13",
+   "l": [
+    "rotta_e",
+    "caserma"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 5,
+   "img": "c/d05_25",
+   "l": [
+    "rotta_u",
+    "caserma"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 6,
+   "img": "c/d05_34",
+   "l": [
+    "spadaccini",
+    "picchieri"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 7,
+   "img": "c/d05_15",
+   "l": [
+    "montanari",
+    "spadaccini"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 8,
+   "img": "c/d05_35",
+   "l": [
+    "spadaccini",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 9,
+   "img": "c/d05_23",
+   "l": [
+    "citta",
+    "picchieri"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 10,
+   "img": "c/d05_22",
+   "l": [
+    "campo",
+    "picchieri"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 11,
+   "img": "c/d05_33",
+   "l": [
+    "spadaccini",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 12,
+   "img": "c/d05_03",
+   "l": [
+    "cavalleria",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 13,
+   "img": "c/d05_27",
+   "l": [
+    "cava",
+    "caserma"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 14,
+   "img": "c/d05_18",
+   "l": [
+    "cava",
+    "maniero"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 15,
+   "img": "c/d05_19",
+   "l": [
+    "maniero",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 16,
+   "img": "c/d05_12",
+   "l": [
+    "min_oro",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 17,
+   "img": "c/d05_11",
+   "l": [
+    "min_gemme",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 18,
+   "img": "c/d05_02",
+   "l": [
+    "costruttori",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 19,
+   "img": "c/d05_28",
+   "l": [
+    "razzia",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 20,
+   "img": "c/d05_20",
+   "l": [
+    "deposito",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 21,
+   "img": "c/d05_26",
+   "l": [
+    "profeta",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 22,
+   "img": "c/d05_00",
+   "l": [
+    "accademia",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 23,
+   "img": "c/d05_37",
+   "l": [
+    "cacciatore",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 24,
+   "img": "c/d05_24",
+   "l": [
+    "pionieri",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 25,
+   "img": "c/d05_17",
+   "l": [
+    "biblioteca",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 26,
+   "img": "c/d05_32",
+   "l": [
+    "tempio",
+    "maniero"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 27,
+   "img": "c/d05_04",
+   "l": [
+    "chateau",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 28,
+   "img": "c/d05_10",
+   "l": [
+    "fond",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 29,
+   "img": "c/d05_30",
+   "l": [
+    "fond_r",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 30,
+   "img": "c/d05_09",
+   "l": [
+    "fond",
+    "metropoli"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 31,
+   "img": "c/d05_05",
+   "l": [
+    "nucleo",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 32,
+   "img": "c/d05_06",
+   "l": [
+    "nucleo",
+    "gilda"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 33,
+   "img": "c/d05_29",
+   "l": [
+    "nucleo_r",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 34,
+   "img": "co/d08_00",
+   "l": [
+    "portabandiera",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 35,
+   "img": "co/d08_01",
+   "l": [
+    "caserma_f",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 36,
+   "img": "co/d08_02",
+   "l": [
+    "citta_f",
+    "campo"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 37,
+   "img": "co/d08_03",
+   "l": [
+    "scudi",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 38,
+   "img": "co/d08_04",
+   "l": [
+    "cav_leggera",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 39,
+   "img": "co/d08_05",
+   "l": [
+    "signore_merc",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 40,
+   "img": "co/d08_06",
+   "l": [
+    "frutteti",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 41,
+   "img": "co/d08_07",
+   "l": [
+    "esattore",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 42,
+   "img": "co/d08_08",
+   "l": [
+    "convoglio",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 43,
+   "img": "co/d08_09",
+   "l": [
+    "vigneti",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    true
+   ],
+   "i": 44,
+   "img": "co/d10_00",
+   "l": [
+    "spezie",
+    "citta"
+   ]
+  },
+  {
+   "cap": [
+    false,
+    false
+   ],
+   "i": 45,
+   "img": "c/d05_01",
+   "l": [
+    "chiave_agr",
+    ""
+   ]
+  },
+  {
+   "cap": [
+    false,
+    false
+   ],
+   "i": 46,
+   "img": "c/d05_16",
+   "l": [
+    "chiave_inf",
+    ""
+   ]
+  },
+  {
+   "cap": [
+    false,
+    false
+   ],
+   "i": 47,
+   "img": "c/d05_21",
+   "l": [
+    "chiave_mil",
+    ""
+   ]
+  },
+  {
+   "cap": [
+    false,
+    false
+   ],
+   "i": 48,
+   "img": "c/d05_31",
+   "l": [
+    "chiave_ris",
+    ""
+   ]
+  },
+  {
+   "cap": [
+    false,
+    false
+   ],
+   "i": 49,
+   "img": "c/d05_36",
+   "l": [
+    "chiave_cit",
+    ""
+   ]
+  }
+ ],
+ "con": {
+  "assedio": {
+   "c": 2,
+   "d": "2 Determinazione subito. Le Campagne possono colpire le Minacce Incombenti.",
+   "l": 1,
+   "n": "Armi d'Assedio",
+   "p": "mil",
+   "t": 23
+  },
+  "birrificio": {
+   "c": 5,
+   "d": "Prima di un tiro: 1 Provvista per +2 Marchi. Vale 1 Gemma.",
+   "l": 3,
+   "n": "Birrificio",
+   "p": "agr",
+   "t": 43
+  },
+  "case": {
+   "c": 4,
+   "d": "Fase Azioni: 1 Provvista e 1 Materiale per recuperare 1 Popolazione.",
+   "l": 2,
+   "n": "Case a Schiera",
+   "p": "ris",
+   "t": 31
+  },
+  "cavalleria": {
+   "c": 3,
+   "d": "La Cavalleria tira un dado rosso invece che blu.",
+   "l": 2,
+   "n": "Cavalleria Avanzata",
+   "p": "mil",
+   "t": 38
+  },
+  "caverne": {
+   "c": 5,
+   "d": "Postura Lavoro sulle Caverne: 1 Gemma e 1 Oro. Vale 1 Gemma.",
+   "l": 3,
+   "n": "Caverne",
+   "p": "ris",
+   "t": 45
+  },
+  "coltivazione": {
+   "c": 3,
+   "d": "Fase Azioni: 3 Provviste per recuperare 2 Popolazione.",
+   "l": 2,
+   "n": "Coltivazione",
+   "p": "agr",
+   "t": 34
+  },
+  "conquistatore": {
+   "c": 5,
+   "d": "Costruire un'Impresa conquistata non richiede Popolazione. Vale 1 Gemma.",
+   "l": 3,
+   "n": "Conquistatore",
+   "p": "mil",
+   "t": 46
+  },
+  "contadini": {
+   "c": 4,
+   "d": "Esaurisci 1 Popolazione: un Campo di Grano vale doppio in un miglioramento.",
+   "l": 1,
+   "n": "Contadini",
+   "p": "agr",
+   "t": 29
+  },
+  "diplomazia": {
+   "c": 5,
+   "d": "Nelle Invasioni ogni Oro scartato risolve 4 Danni. Vale 1 Gemma.",
+   "l": 3,
+   "n": "Diplomazia",
+   "p": "inf",
+   "t": 47
+  },
+  "entroterra": {
+   "c": 2,
+   "d": "Un posto in più nell'Entroterra.",
+   "l": 1,
+   "n": "Entroterra Esteso",
+   "p": "agr",
+   "t": 30
+  },
+  "forti": {
+   "c": 3,
+   "d": "Ogni Fortificazione scartata dà 3 Difesa invece di 2.",
+   "l": 2,
+   "n": "Forti Rinforzati",
+   "p": "ris",
+   "t": 40
+  },
+  "gemme": {
+   "c": 5,
+   "d": "Ogni Carovana completata: 1 Oro e 1 Gemma in più. Vale 1 Gemma.",
+   "l": 3,
+   "n": "Commercio di Gemme",
+   "p": "cit",
+   "t": 44
+  },
+  "gru": {
+   "c": 5,
+   "d": "Postura Lavoro sulle Risorse: 1 Materiale in più.",
+   "l": 1,
+   "n": "Gru",
+   "p": "ris",
+   "t": 27
+  },
+  "jolly": {
+   "c": 5,
+   "d": "Prendi un Jolly dei Serpens e costruiscilo subito.",
+   "l": 2,
+   "n": "Costruire un Jolly",
+   "p": "inf",
+   "t": 37
+  },
+  "merci": {
+   "c": 2,
+   "d": "Comprare Merci costa 1 Oro e 1 Argento invece di 2 Oro.",
+   "l": 1,
+   "n": "Comprare Merci",
+   "p": "cit",
+   "t": 28
+  },
+  "milizia": {
+   "c": 4,
+   "d": "Ogni Popolazione dà 1 Difesa nelle Invasioni.",
+   "l": 2,
+   "n": "Milizia",
+   "p": "agr",
+   "t": 36
+  },
+  "muratura": {
+   "c": 4,
+   "d": "Accelerando gli Edifici ottieni un Avanzamento in più.",
+   "l": 2,
+   "n": "Arte Muraria",
+   "p": "cit",
+   "t": 33
+  },
+  "parata": {
+   "c": 3,
+   "d": "Dopo un'Invasione senza Danni recuperi 1 Popolazione.",
+   "l": 1,
+   "n": "Parata della Vittoria",
+   "p": "cit",
+   "t": 26
+  },
+  "picchieri": {
+   "c": 4,
+   "d": "I Picchieri difendono 4 invece di 2 nelle Invasioni.",
+   "l": 2,
+   "n": "Picchieri Avanzati",
+   "p": "cit",
+   "t": 35
+  },
+  "prevedere": {
+   "c": 4,
+   "d": "Prevedi subito 3 Eventi dell'Anno.",
+   "l": 1,
+   "n": "Prevedere il Futuro",
+   "p": "inf",
+   "t": 41
+  },
+  "recluta": {
+   "c": 4,
+   "d": "Ottieni un Consigliere del Consiglio o il Comandante.",
+   "l": 2,
+   "n": "Reclutare un Consigliere",
+   "p": "inf",
+   "t": 39
+  },
+  "tiro_att": {
+   "c": 4,
+   "d": "+1 Marchio a ogni tiro d'attacco.",
+   "l": 2,
+   "n": "Tiro d'Attacco",
+   "p": "mil",
+   "t": 32
+  },
+  "tiro_dif": {
+   "c": 3,
+   "d": "+1 Marchio a ogni tiro di difesa.",
+   "l": 1,
+   "n": "Tiro di Difesa",
+   "p": "mil",
+   "t": 25
+  },
+  "torri": {
+   "c": 3,
+   "d": "2 Fortificazioni subito e 2 posti in più.",
+   "l": 1,
+   "n": "Torri di Guardia",
+   "p": "ris",
+   "t": 24
+  },
+  "universita": {
+   "c": 4,
+   "d": "Da livello II a III basta 1 Conoscenza del tipo invece di 2.",
+   "l": 1,
+   "n": "Università",
+   "p": "inf",
+   "t": 42
+  }
+ },
+ "cons": {
+  "abigail": {
+   "d": "Fino a 3 volte: Prevedi l'Evento di quest'anno. Entroterra +2.",
+   "img": "c/d58_00",
+   "n": "Abigail"
+  },
+  "apex_1": {
+   "d": "Quando la ottieni: Arcieri Esperti o Inquisitori nell'Esercito.",
+   "img": "c/d48_00",
+   "n": "Avelina Pyre"
+  },
+  "apex_2": {
+   "d": "Quando lo ottieni: Arcieri Scelti o Balista da Guerra nell'Esercito.",
+   "img": "c/d49_00",
+   "n": "Marcus Pyre"
+  },
+  "apex_s": {
+   "d": "A inizio partita: Arcieri o Saccheggiatori nell'Esercito.",
+   "img": "c/d47_00",
+   "n": "Leon Pyre"
+  },
+  "balista_al": {
+   "com": true,
+   "d": "Unità: nei suoi tiri puoi ritirare qualsiasi dado.",
+   "img": "c/d50_00",
+   "n": "Balista da Guerra (Alleata)"
+  },
+  "benedict": {
+   "d": "3 Oro subito. Lavoro sul Borgo: 1 Oro in più.",
+   "img": "c/d34_05",
+   "n": "Benedict Grandfield"
+  },
+  "berserker_al": {
+   "com": true,
+   "d": "Unità: se usi Determinazione tira un dado rosso.",
+   "img": "c/d29_10",
+   "n": "Berserker dei Boschi (Alleato)"
+  },
+  "calantha": {
+   "d": "Aggiunge i Cultisti all'Esercito.",
+   "img": "c/d42_05",
+   "n": "Calantha"
+  },
+  "ceria": {
+   "d": "Recupera 1 Popolazione; 4 Provviste solo per accelerare le Unità.",
+   "img": "c/d59_00",
+   "n": "Ceria"
+  },
+  "dhaidos": {
+   "d": "Lavoro sull'Agricoltura: 1 Provvista in più. Entroterra +2.",
+   "img": "c/d39_04",
+   "n": "Dhaidos"
+  },
+  "drayth": {
+   "alleato": true,
+   "com": true,
+   "d": "Unità: una Vittoria sul Fronte con Drayth lo fa arretrare di 1 in più.",
+   "img": "c/d61_04",
+   "n": "Drayth"
+  },
+  "eadwulf": {
+   "d": "2 Materiali subito. Ogni Carovana completata: 1 Autorità. Entroterra +2.",
+   "img": "c/d29_07",
+   "n": "Eadwulf"
+  },
+  "ember_1": {
+   "d": "Prevedi 2 Eventi con Veli del Caos (1 Determinazione quando cadono); potenziane uno.",
+   "img": "c/d42_01",
+   "n": "Lilith Mortem"
+  },
+  "ember_2": {
+   "d": "Prevedi 2 Eventi con Veli dell'Enigma; potenziane uno.",
+   "img": "c/d42_02",
+   "n": "Sidius Duskborn"
+  },
+  "ember_s": {
+   "d": "Prevedi 2 Eventi e mettici un Velo d'Oscurità; uno diventa Potenziato.",
+   "img": "c/d42_00",
+   "n": "Sarieth"
+  },
+  "ender_1": {
+   "d": "Quando la ottieni: 2 Autorità, oppure 3 Oro e 1 Gemma.",
+   "img": "c/d29_01",
+   "n": "Lyria Ender"
+  },
+  "ender_2": {
+   "d": "Quando lo ottieni: 3 Autorità, oppure 3 Oro, 1 Gemma e 1 Autorità.",
+   "img": "c/d29_02",
+   "n": "Branoc Ender"
+  },
+  "ender_s": {
+   "d": "A inizio partita: 2 Autorità, oppure 2 Oro e 1 Autorità.",
+   "img": "c/d29_00",
+   "n": "Valrik Ender"
+  },
+  "garrick": {
+   "com": true,
+   "d": "Unità: le Imprese conquistate e costruite vanno subito nel Territorio.",
+   "img": "c/d29_03",
+   "n": "Garrick Blackthorn (Comandante)"
+  },
+  "gideon": {
+   "com": true,
+   "d": "Unità: in difesa da una Campagna +1 Marchio ogni 2 Fortuna.",
+   "img": "c/d34_03",
+   "n": "Gideon Reinhart (Comandante)"
+  },
+  "gnor_1": {
+   "d": "Una volta per Round: esaurisci 1 Popolazione per 3 Materiali e 1 Oro.",
+   "img": "c/d39_01",
+   "n": "Marrak Horn"
+  },
+  "gnor_2": {
+   "d": "Una volta per Round: esaurisci 1 Popolazione per 3 Materiali, 1 Oro e 1 Gemma.",
+   "img": "c/d39_02",
+   "n": "Signore Reyghar"
+  },
+  "gnor_s": {
+   "d": "Una volta per Round: esaurisci 1 Popolazione per 2 Materiali e 1 Oro.",
+   "img": "c/d39_00",
+   "n": "Kelu Thralkut"
+  },
+  "grendil": {
+   "d": "Una volta: 1 Autorità per Prevedere 2 Eventi. Una volta: 2 Autorità per una Conoscenza I o II.",
+   "img": "c/d29_06",
+   "n": "Grendil Willowshade"
+  },
+  "hadrian": {
+   "d": "5 Fortificazioni subito, oltre il massimo.",
+   "img": "c/d56_00",
+   "n": "Hadrian"
+  },
+  "horam": {
+   "com": true,
+   "d": "Unità: esaurisci 1 Popolazione prima di un tiro per +2 Marchi.",
+   "img": "c/d39_03",
+   "n": "Horam lo Sconsiderato (Comandante)"
+  },
+  "idris": {
+   "com": true,
+   "d": "Unità: in difesa da una Campagna tira un dado rosso.",
+   "img": "c/d25_03",
+   "n": "Idris Kassab (Comandante)"
+  },
+  "kaelarian": {
+   "alleato": true,
+   "d": "2 Fortificazioni subito. Dopo un'Invasione senza Danni il Fronte arretra di 2.",
+   "img": "c/d61_01",
+   "n": "Kaelarian"
+  },
+  "kassim": {
+   "d": "A ogni Raccolto peschi una carta Mercato in più.",
+   "img": "c/d25_04",
+   "n": "Kassim Hassan"
+  },
+  "kih_1": {
+   "d": "Carte Mercato: effetti fino al livello I.",
+   "img": "c/d25_01",
+   "n": "Mariuss Manis"
+  },
+  "kih_2": {
+   "d": "Carte Mercato: effetti fino al livello II.",
+   "img": "c/d25_02",
+   "n": "Labrencis Kihleed"
+  },
+  "kih_s": {
+   "d": "Carte Mercato: effetto di livello S oppure 1 Argento.",
+   "img": "c/d25_00",
+   "n": "Khalida"
+  },
+  "larkspur": {
+   "d": "Il Deposito costa 4 Oro invece di 5.",
+   "img": "c/d34_06",
+   "n": "Larkspur"
+  },
+  "lor_1": {
+   "d": "5 Oro subito. Atto I: -2 Fortuna per il Cavaliere Dorato.",
+   "img": "c/d34_01",
+   "n": "Aelius Lorian"
+  },
+  "lor_2": {
+   "d": "5 Oro subito. Atto II: -4 Fortuna per il Grande Progetto.",
+   "img": "c/d34_02",
+   "n": "Lirelle Lorian"
+  },
+  "lor_s": {
+   "d": "Parti con 1 Fortuna del Caveau. Atto S: -2 Fortuna per costruire un'Impresa.",
+   "img": "c/d34_00",
+   "n": "Elara Lorian"
+  },
+  "madred": {
+   "d": "Una volta, in Costruzione: pesca 3 Imprese e costruiscine una. Entroterra +3.",
+   "img": "c/d25_06",
+   "n": "Madred Faridon"
+  },
+  "mallor": {
+   "d": "Una volta: prendi il premio di Pareggio di una Minaccia Incombente e ignorane la Minaccia.",
+   "img": "c/d42_04",
+   "n": "Mirage Mallor"
+  },
+  "malveren": {
+   "d": "Il tuo Rango è il più alto. Una volta: 3 Oro per una Conoscenza di livello III.",
+   "img": "c/d42_06",
+   "n": "Malveren"
+  },
+  "maximilian": {
+   "d": "Una volta: -1 Fortuna per 5 Materiali. Entroterra +2.",
+   "img": "c/d34_07",
+   "n": "Maximilian"
+  },
+  "myrrha": {
+   "alleato": true,
+   "d": "Alla 2ª, 4ª, 6ª, 8ª e 10ª Conoscenza il Fronte arretra di 1.",
+   "img": "c/d61_00",
+   "n": "Myrrha"
+  },
+  "polrie": {
+   "d": "Al Raccolto: un dado verde per ogni Stento; con 3 Marchi recuperi 1 Popolazione.",
+   "img": "c/d39_05",
+   "n": "Polrie Arbeit"
+  },
+  "reiner": {
+   "d": "Una volta: scarta 2 Unità per 4 Campi di Grano in un miglioramento.",
+   "img": "c/d57_00",
+   "n": "Reiner"
+  },
+  "roderick": {
+   "d": "Postura Lavoro su Roderick: 1 Autorità e 1 Argento. Un Banchetto gratis per partita.",
+   "img": "c/d29_05",
+   "n": "Roderick"
+  },
+  "rydian": {
+   "alleato": true,
+   "d": "1 Provvista e 1 Materiale subito. Ogni Carovana completata: 1 Oro e il Fronte arretra di 1.",
+   "img": "c/d61_02",
+   "n": "Rydian"
+  },
+  "scarbrik": {
+   "d": "Una volta, in Costruzione: 2 Provviste per due Cinghiali nell'Esercito.",
+   "img": "c/d39_07",
+   "n": "Scarbrik"
+  },
+  "serafina": {
+   "d": "2 Provviste subito. Carovana: dado rosso +1 Marchio per ogni Provvista.",
+   "img": "c/d34_04",
+   "n": "Serafina"
+  },
+  "silvana": {
+   "d": "A ogni Raccolto accumula 1 Provvista e 1 Materiale; li prendi una volta sola.",
+   "img": "c/d42_07",
+   "n": "Silvana Sangrey"
+  },
+  "skariff": {
+   "d": "Una volta: Carovana con 4 Provviste della Banca; al ritorno le tieni e recuperi 2 Popolazione.",
+   "img": "c/d39_06",
+   "n": "Capo Skariff"
+  },
+  "spettro": {
+   "com": true,
+   "d": "Unità: +2 Marchi in attacco se c'è un Velo sull'Evento dell'anno.",
+   "img": "c/d42_03",
+   "n": "Spettro (Comandante)"
+  },
+  "tahirah": {
+   "d": "Subito 2 Oro, 2 Provviste, 2 Materiali e 1 Gemma. -1 PV.",
+   "img": "c/d25_07",
+   "n": "Tahirah"
+  },
+  "therosid": {
+   "alleato": true,
+   "d": "2 Determinazione subito e il Fronte arretra di 1. Negli Assalti Diretti puoi tirare 2 dadi blu.",
+   "img": "c/d61_03",
+   "n": "Therosid"
+  },
+  "thora": {
+   "d": "La Silvicoltura dà anche 1 Determinazione. Dopo una Vittoria su una Minaccia: Avamposto Catturato.",
+   "img": "c/d29_04",
+   "n": "Thora Ashenblade"
+  },
+  "valoria": {
+   "d": "1 Gemma e 1 Oro subito. Ogni Carovana completata: 1 Argento per Gemma.",
+   "img": "c/d25_05",
+   "n": "Valoria"
+  },
+  "velor": {
+   "com": true,
+   "d": "Unità: -1 ai suoi tiri, raddoppia i premi delle Minacce Incombenti.",
+   "img": "c/d60_00",
+   "n": "Velor Ulric (Comandante)"
+  }
+ },
+ "coop": {
+  "co_avamposto_g": {
+   "doppia": false,
+   "img": "co/d80_06",
+   "m": "ye1",
+   "min": 4,
+   "n": "Minaccia Incombente: Avamposto di Guerra",
+   "ok": 8,
+   "p": 4,
+   "rp": {
+    "cibo": 2
+   },
+   "rs": {
+    "arg": 2,
+    "det": 1
+   },
+   "rv": {
+    "gemme": 1,
+    "pr": 1
+   },
+   "sar": {
+    "ass": [
+     "",
+     "",
+     "r",
+     "r"
+    ],
+    "bers": 4,
+    "bers2": 2,
+    "sete": [
+     3
+    ]
+   },
+   "tipo": "minaccia",
+   "v": 5
+  },
+  "co_avamposto_l": {
+   "doppia": false,
+   "img": "co/d80_05",
+   "m": "ye1",
+   "min": 3,
+   "n": "Minaccia Incombente: Avamposto Leggero",
+   "ok": 7,
+   "p": 3,
+   "rp": {
+    "mat": 2
+   },
+   "rs": {
+    "arg": 2,
+    "det": 1
+   },
+   "rv": {
+    "gemme": 1,
+    "pr": 1
+   },
+   "sar": {
+    "ass": [
+     "g",
+     "",
+     "r",
+     ""
+    ],
+    "bers": 3,
+    "bers2": 0,
+    "sete": []
+   },
+   "tipo": "minaccia",
+   "v": 4
+  },
+  "co_dec_a": {
+   "img": "co/d80_00",
+   "m": "ye1",
+   "n": "Decreto Civile",
+   "op": [
+    "tassa",
+    "raccogli"
+   ],
+   "sar": {
+    "ass": [
+     "r",
+     "",
+     "",
+     "g"
+    ],
+    "bers": 4,
+    "bers2": 3,
+    "sete": [
+     1
+    ]
+   },
+   "tipo": "decreto"
+  },
+  "co_dec_b": {
+   "img": "co/d80_01",
+   "m": "ye1",
+   "n": "Decreto Civile",
+   "op": [
+    "esplora",
+    "raccogli"
+   ],
+   "sar": {
+    "ass": [
+     "",
+     "g",
+     "g",
+     ""
+    ],
+    "bers": 1,
+    "bers2": 2,
+    "sete": []
+   },
+   "tipo": "decreto"
+  },
+  "co_fin_ass_a": {
+   "img": "co/d83_00",
+   "m": "fin",
+   "n": "Finale: Assalto alla Fortezza",
+   "sar": {
+    "ass": [
+     "r",
+     "r",
+     "",
+     ""
+    ],
+    "bers": 3,
+    "bers2": 0,
+    "sete": [
+     1,
+     2
+    ]
+   },
+   "tipo": "assalto"
+  },
+  "co_fin_ass_b": {
+   "img": "co/d84_00",
+   "m": "fin",
+   "n": "Finale: Assalto alla Fortezza",
+   "sar": {
+    "ass": [
+     "",
+     "",
+     "r",
+     "r"
+    ],
+    "bers": 2,
+    "bers2": 0,
+    "sete": [
+     3,
+     4
+    ]
+   },
+   "tipo": "assalto"
+  },
+  "co_fin_inv": {
+   "dadi": 4,
+   "fin_inv": true,
+   "img": "co/d82_00",
+   "m": "fin",
+   "n": "Finale: Invasione",
+   "tipo": "inv"
+  },
+  "co_forte_p": {
+   "doppia": true,
+   "img": "co/d81_06",
+   "m": "ye2",
+   "min": 5,
+   "n": "Minaccia Incombente: Forte di Pietra",
+   "ok": 12,
+   "p": 7,
+   "rp": {
+    "arg": 4,
+    "mat": 3
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2,
+    "pr": 2
+   },
+   "sar": {
+    "ass": [
+     "r",
+     "",
+     "r",
+     ""
+    ],
+    "bers": 3,
+    "bers2": 0,
+    "sete": []
+   },
+   "tipo": "minaccia",
+   "v": 9
+  },
+  "co_forte_s": {
+   "doppia": true,
+   "img": "co/d81_05",
+   "m": "ye2",
+   "min": 4,
+   "n": "Minaccia Incombente: Forte Sarrukar",
+   "ok": 11,
+   "p": 6,
+   "rp": {
+    "arg": 4,
+    "cibo": 2
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2,
+    "pr": 2
+   },
+   "sar": {
+    "ass": [
+     "r",
+     "g",
+     "",
+     "r"
+    ],
+    "bers": 1,
+    "bers2": 2,
+    "sete": [
+     4
+    ]
+   },
+   "tipo": "minaccia",
+   "v": 8
+  },
+  "co_fortezza": {
+   "doppia": true,
+   "img": "co/d81_07",
+   "m": "ye2",
+   "min": 6,
+   "n": "Minaccia Incombente: Fortezza Pesante",
+   "ok": 13,
+   "p": 8,
+   "rp": {
+    "cibo": 2,
+    "mat": 3
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2,
+    "pr": 2
+   },
+   "sar": {
+    "ass": [
+     "",
+     "r",
+     "",
+     "r"
+    ],
+    "bers": 2,
+    "bers2": 0,
+    "sete": []
+   },
+   "tipo": "minaccia",
+   "v": 10
+  },
+  "co_integrita": {
+   "img": "co/d81_08",
+   "m": "ye2",
+   "n": "Integrità delle Mura",
+   "sar": {
+    "ass": [
+     "r",
+     "",
+     "g",
+     "r"
+    ],
+    "bers": 4,
+    "bers2": 3,
+    "sete": [
+     1
+    ]
+   },
+   "tipo": "integrita"
+  },
+  "co_inv1": {
+   "dadi": 2,
+   "img": "co/d80_02",
+   "m": "ye1",
+   "n": "Invasione",
+   "sar": {
+    "cat": [
+     4
+    ]
+   },
+   "tipo": "inv"
+  },
+  "co_inv2": {
+   "dadi": 2,
+   "img": "co/d81_00",
+   "m": "ye2",
+   "n": "Invasione",
+   "sar": {
+    "cat": [
+     1,
+     3
+    ]
+   },
+   "tipo": "inv"
+  },
+  "co_inv_a": {
+   "dadi": 0,
+   "img": "co/d80_03",
+   "m": "ye1",
+   "n": "Invasione",
+   "sar": {
+    "cat": [
+     1,
+     2
+    ]
+   },
+   "tipo": "inv"
+  },
+  "co_inv_b": {
+   "dadi": 0,
+   "img": "co/d80_04",
+   "m": "ye1",
+   "n": "Invasione",
+   "sar": {
+    "cat": [
+     3
+    ]
+   },
+   "tipo": "inv"
+  },
+  "co_pesante": {
+   "dadi": 3,
+   "img": "co/d81_01",
+   "m": "ye2",
+   "n": "Invasione",
+   "sar": {
+    "cat": [
+     2,
+     4
+    ]
+   },
+   "tipo": "inv"
+  },
+  "co_prod_a": {
+   "img": "co/d80_07",
+   "m": "ye1",
+   "n": "Anno Produttivo",
+   "sar": {
+    "ass": [
+     "",
+     "r",
+     "",
+     "r"
+    ],
+    "bers": 2,
+    "bers2": 0,
+    "sete": [
+     4
+    ]
+   },
+   "tipo": "prod"
+  },
+  "co_prod_b": {
+   "img": "co/d80_08",
+   "m": "ye1",
+   "n": "Anno Produttivo",
+   "sar": {
+    "ass": [
+     "r",
+     "r",
+     "",
+     ""
+    ],
+    "bers": 1,
+    "bers2": 3,
+    "sete": [
+     2
+    ]
+   },
+   "tipo": "prod"
+  },
+  "co_prod_c": {
+   "img": "co/d81_03",
+   "m": "ye2",
+   "n": "Anno Produttivo",
+   "sar": {
+    "ass": [
+     "",
+     "r",
+     "r",
+     "g"
+    ],
+    "bers": 2,
+    "bers2": 0,
+    "sete": [
+     3
+    ]
+   },
+   "tipo": "prod"
+  },
+  "co_prod_d": {
+   "img": "co/d81_04",
+   "m": "ye2",
+   "n": "Anno Produttivo",
+   "sar": {
+    "ass": [
+     "g",
+     "r",
+     "r",
+     ""
+    ],
+    "bers": 3,
+    "bers2": 0,
+    "sete": [
+     2
+    ]
+   },
+   "tipo": "prod"
+  }
+ },
+ "eg": {
+  "eg_avamposto": {
+   "doppia": false,
+   "img": "c/d64_04",
+   "m": "op1",
+   "min": 4,
+   "n": "Minaccia Incombente: Avamposto",
+   "ok": 8,
+   "p": 4,
+   "rp": {
+    "cibo": 2
+   },
+   "rs": {
+    "arg": 2,
+    "det": 1
+   },
+   "rv": {
+    "gemme": 1
+   },
+   "tipo": "minaccia",
+   "v": 5
+  },
+  "eg_campo": {
+   "doppia": false,
+   "img": "c/d64_03",
+   "m": "op1",
+   "min": 3,
+   "n": "Minaccia Incombente: Accampamento",
+   "ok": 7,
+   "p": 3,
+   "rp": {
+    "mat": 2
+   },
+   "rs": {
+    "arg": 2,
+    "det": 1
+   },
+   "rv": {
+    "gemme": 1
+   },
+   "tipo": "minaccia",
+   "v": 4
+  },
+  "eg_carestia": {
+   "img": "c/d65_07",
+   "m": "op2",
+   "n": "Carestia",
+   "opp": "carestia",
+   "tipo": "opp"
+  },
+  "eg_dec_a": {
+   "img": "c/d62_00",
+   "m": "ye1",
+   "n": "Decreto Civile",
+   "op": [
+    "esplora",
+    "tassa",
+    "scruta"
+   ],
+   "tipo": "decreto"
+  },
+  "eg_dec_b": {
+   "img": "c/d62_01",
+   "m": "ye1",
+   "n": "Decreto Civile",
+   "op": [
+    "raccogli",
+    "tassa",
+    "scruta"
+   ],
+   "tipo": "decreto"
+  },
+  "eg_dec_c": {
+   "img": "c/d62_02",
+   "m": "ye1",
+   "n": "Decreto Civile",
+   "op": [
+    "cultura",
+    "economia"
+   ],
+   "tipo": "decreto"
+  },
+  "eg_dec_d": {
+   "img": "c/d73_03",
+   "m": "ye2",
+   "n": "Decreto Civile",
+   "op": [
+    "difesa1",
+    "difesa2",
+    "difesa3"
+   ],
+   "tipo": "decreto"
+  },
+  "eg_domanda": {
+   "img": "c/d64_06",
+   "m": "op1",
+   "n": "Domanda di Provviste",
+   "opp": "domanda",
+   "tipo": "opp"
+  },
+  "eg_esa_con": {
+   "img": "c/d64_01",
+   "m": "op1",
+   "n": "Esaltati: Conoscenza",
+   "opp": "esa_con",
+   "tipo": "opp"
+  },
+  "eg_esa_inn": {
+   "img": "c/d64_00",
+   "m": "op1",
+   "n": "Esaltati: Innovazione",
+   "opp": "esa_inn",
+   "tipo": "opp"
+  },
+  "eg_esa_pro": {
+   "img": "c/d64_02",
+   "m": "op1",
+   "n": "Esaltati: Prosperità",
+   "opp": "esa_pro",
+   "tipo": "opp"
+  },
+  "eg_espansione": {
+   "ep": true,
+   "img": "c/d65_05",
+   "m": "op2",
+   "n": "Espansione del Regno",
+   "opp": "espansione",
+   "tipo": "opp"
+  },
+  "eg_fin_inv": {
+   "dadi": 4,
+   "fin_inv": true,
+   "img": "c/d77_00",
+   "m": "fin",
+   "n": "Finale: Invasione Massiccia",
+   "tipo": "inv"
+  },
+  "eg_fin_terremoto": {
+   "img": "c/d79_00",
+   "m": "fin",
+   "n": "Finale: Terremoto",
+   "tipo": "terremoto"
+  },
+  "eg_fin_trib": {
+   "img": "c/d78_00",
+   "m": "fin",
+   "n": "Finale: Tributo Imperiale",
+   "tipo": "tributo_f"
+  },
+  "eg_fortezza": {
+   "doppia": true,
+   "img": "c/d65_00",
+   "m": "op2",
+   "min": 4,
+   "n": "Minaccia Incombente: Fortezza",
+   "ok": 11,
+   "p": 6,
+   "rp": {
+    "cibo": 2,
+    "mat": 3
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2
+   },
+   "tipo": "minaccia",
+   "v": 8
+  },
+  "eg_forza": {
+   "img": "c/d64_05",
+   "m": "op1",
+   "n": "Prova di Forza",
+   "opp": "forza",
+   "tipo": "opp"
+  },
+  "eg_gemme": {
+   "img": "c/d65_03",
+   "m": "op2",
+   "n": "Mercato delle Gemme",
+   "opp": "gemme",
+   "tipo": "opp"
+  },
+  "eg_gemme_ye": {
+   "img": "c/d73_04",
+   "m": "ye2",
+   "n": "Mercato delle Gemme",
+   "opp": "gemme",
+   "tipo": "opp"
+  },
+  "eg_ignote": {
+   "img": "c/d62_07",
+   "m": "ye1",
+   "n": "Terre Inesplorate",
+   "tipo": "ignote"
+  },
+  "eg_ignote2": {
+   "ep": true,
+   "img": "c/d73_00",
+   "m": "ye2",
+   "n": "Terre Inesplorate",
+   "tipo": "ignote"
+  },
+  "eg_inv1": {
+   "dadi": 2,
+   "img": "c/d62_03",
+   "m": "ye1",
+   "n": "Invasione",
+   "tipo": "inv"
+  },
+  "eg_inv2": {
+   "dadi": 2,
+   "img": "c/d73_07",
+   "m": "ye2",
+   "n": "Invasione",
+   "tipo": "inv"
+  },
+  "eg_massiccia": {
+   "dadi": 4,
+   "ep": true,
+   "img": "c/d73_01",
+   "m": "ye2",
+   "n": "Invasione Massiccia",
+   "tipo": "inv"
+  },
+  "eg_min_a": {
+   "dadi": 0,
+   "img": "c/d62_04",
+   "m": "ye1",
+   "n": "Invasione Minore",
+   "tipo": "inv"
+  },
+  "eg_min_b": {
+   "dadi": 0,
+   "img": "c/d62_05",
+   "m": "ye1",
+   "n": "Invasione Minore",
+   "tipo": "inv"
+  },
+  "eg_opulenza": {
+   "ep": true,
+   "img": "c/d65_06",
+   "m": "op2",
+   "n": "Costruzione Opulenta",
+   "opp": "opulenza",
+   "tipo": "opp"
+  },
+  "eg_pesante": {
+   "dadi": 3,
+   "img": "c/d73_05",
+   "m": "ye2",
+   "n": "Invasione Pesante",
+   "tipo": "inv"
+  },
+  "eg_prod_a": {
+   "img": "c/d62_06",
+   "m": "ye1",
+   "n": "Anno Produttivo",
+   "tipo": "prod"
+  },
+  "eg_prod_b": {
+   "img": "c/d62_08",
+   "m": "ye1",
+   "n": "Anno Produttivo",
+   "tipo": "prod"
+  },
+  "eg_prod_c": {
+   "ep": true,
+   "img": "c/d73_02",
+   "m": "ye2",
+   "n": "Anno Produttivo",
+   "tipo": "prod"
+  },
+  "eg_roccaforte": {
+   "doppia": true,
+   "img": "c/d65_01",
+   "m": "op2",
+   "min": 5,
+   "n": "Minaccia Incombente: Roccaforte",
+   "ok": 12,
+   "p": 7,
+   "rp": {
+    "cibo": 3,
+    "mat": 2
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2
+   },
+   "tipo": "minaccia",
+   "v": 9
+  },
+  "eg_signore": {
+   "doppia": true,
+   "ep": true,
+   "img": "c/d65_02",
+   "m": "op2",
+   "min": 6,
+   "n": "Minaccia Incombente: Signore della Guerra",
+   "ok": 13,
+   "p": 8,
+   "rp": {
+    "arg": 10
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2
+   },
+   "tipo": "minaccia",
+   "v": 10
+  },
+  "eg_trattato1": {
+   "ic": [
+    "citta",
+    "maniero"
+   ],
+   "img": "c/d64_08",
+   "m": "op1",
+   "n": "Trattato Carovaniero",
+   "opp": "trattato",
+   "tipo": "opp"
+  },
+  "eg_trattato2": {
+   "ic": [
+    "cava",
+    "caserma"
+   ],
+   "img": "c/d64_07",
+   "m": "op1",
+   "n": "Trattato Carovaniero",
+   "opp": "trattato",
+   "tipo": "opp"
+  },
+  "eg_trattato3": {
+   "ic": [
+    "campo"
+   ],
+   "img": "c/d65_04",
+   "m": "op2",
+   "n": "Trattato Carovaniero",
+   "opp": "trattato",
+   "tipo": "opp"
+  },
+  "eg_tributo": {
+   "img": "c/d73_06",
+   "m": "ye2",
+   "n": "Tributo Imperiale",
+   "tipo": "tributo"
+  }
+ },
+ "eventi": {
+  "avamposto": {
+   "doppia": false,
+   "eta": 1,
+   "img": "c/d03_07",
+   "min": 4,
+   "n": "Minaccia Incombente: Avamposto",
+   "p": 3,
+   "rp": {
+    "arg": 4,
+    "mat": 1
+   },
+   "rs": {
+    "arg": 2,
+    "det": 1
+   },
+   "rv": {
+    "gemme": 1
+   },
+   "tipo": "minaccia",
+   "v": 4
+  },
+  "campo_guerra": {
+   "doppia": false,
+   "eta": 1,
+   "img": "c/d03_08",
+   "min": 5,
+   "n": "Minaccia Incombente: Campo di Guerra",
+   "p": 3,
+   "rp": {
+    "arg": 4,
+    "cibo": 1
+   },
+   "rs": {
+    "arg": 2,
+    "det": 1
+   },
+   "rv": {
+    "gemme": 1
+   },
+   "tipo": "minaccia",
+   "v": 5
+  },
+  "decreto_a": {
+   "eta": 1,
+   "img": "c/d03_05",
+   "n": "Decreto Civile",
+   "op": [
+    "esplora",
+    "raccogli"
+   ],
+   "tipo": "decreto"
+  },
+  "decreto_b": {
+   "eta": 1,
+   "img": "c/d03_06",
+   "n": "Decreto Civile",
+   "op": [
+    "raccogli",
+    "tassa"
+   ],
+   "tipo": "decreto"
+  },
+  "festa": {
+   "ep": true,
+   "eta": 2,
+   "img": "c/d18_02",
+   "n": "Festa dei Serpens",
+   "tipo": "festa"
+  },
+  "fortezza": {
+   "doppia": true,
+   "eta": 2,
+   "img": "c/d18_06",
+   "min": 6,
+   "n": "Minaccia Incombente: Fortezza",
+   "p": 6,
+   "rp": {
+    "arg": 4,
+    "cibo": 1,
+    "mat": 2
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2
+   },
+   "tipo": "minaccia",
+   "v": 8
+  },
+  "inv1": {
+   "dadi": 2,
+   "eta": 1,
+   "img": "c/d03_00",
+   "n": "Invasione",
+   "tipo": "inv"
+  },
+  "inv2": {
+   "dadi": 2,
+   "eta": 2,
+   "img": "c/d18_05",
+   "n": "Invasione",
+   "tipo": "inv"
+  },
+  "inv_massiccia": {
+   "dadi": 4,
+   "ep": true,
+   "eta": 2,
+   "img": "c/d18_03",
+   "n": "Invasione Massiccia",
+   "tipo": "inv"
+  },
+  "inv_min_a": {
+   "dadi": 0,
+   "eta": 1,
+   "img": "c/d03_01",
+   "n": "Invasione Minore",
+   "tipo": "inv"
+  },
+  "inv_min_b": {
+   "dadi": 0,
+   "eta": 1,
+   "img": "c/d03_02",
+   "n": "Invasione Minore",
+   "tipo": "inv"
+  },
+  "inv_pesante": {
+   "dadi": 3,
+   "eta": 2,
+   "img": "c/d18_04",
+   "n": "Invasione Pesante",
+   "tipo": "inv"
+  },
+  "prod_a": {
+   "eta": 1,
+   "img": "c/d03_03",
+   "n": "Anno Produttivo",
+   "tipo": "prod"
+  },
+  "prod_b": {
+   "eta": 1,
+   "img": "c/d03_04",
+   "n": "Anno Produttivo",
+   "tipo": "prod"
+  },
+  "prod_c": {
+   "ep": true,
+   "eta": 2,
+   "img": "c/d18_00",
+   "n": "Anno Produttivo",
+   "tipo": "prod"
+  },
+  "prod_d": {
+   "eta": 2,
+   "img": "c/d18_01",
+   "n": "Anno Produttivo",
+   "tipo": "prod"
+  },
+  "roccaforte": {
+   "doppia": true,
+   "eta": 2,
+   "img": "c/d18_07",
+   "min": 7,
+   "n": "Minaccia Incombente: Roccaforte",
+   "p": 7,
+   "rp": {
+    "cibo": 2,
+    "mat": 3
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2
+   },
+   "tipo": "minaccia",
+   "v": 9
+  },
+  "signore": {
+   "doppia": true,
+   "ep": true,
+   "eta": 2,
+   "img": "c/d18_08",
+   "min": 8,
+   "n": "Minaccia Incombente: Signore della Guerra",
+   "p": 8,
+   "rp": {
+    "arg": 10
+   },
+   "rs": {
+    "arg": 4,
+    "det": 2
+   },
+   "rv": {
+    "gemme": 2
+   },
+   "tipo": "minaccia",
+   "v": 10
+  }
+ },
+ "fazioni": {
+  "apex": {
+   "base": [
+    "apex_s",
+    "apex_1",
+    "apex_2"
+   ],
+   "car": 85,
+   "col": "(0.2, 0.55, 0.3, 1.0)",
+   "com": "velor",
+   "consiglio": [
+    "hadrian",
+    "abigail",
+    "ceria",
+    "reiner"
+   ],
+   "d": "Guerrieri di tradizione: unità speciali a ogni grado del Consigliere.",
+   "n": "Apex Pyre",
+   "pop": 57,
+   "rep": 9
+  },
+  "emberfall": {
+   "base": [
+    "ember_s",
+    "ember_1",
+    "ember_2"
+   ],
+   "car": 83,
+   "col": "(0.62, 0.18, 0.2, 1.0)",
+   "com": "spettro",
+   "consiglio": [
+    "silvana",
+    "calantha",
+    "malveren",
+    "mallor"
+   ],
+   "d": "Signori dell'ombra: Veli sugli Eventi dell'Anno per prevederli e sfruttarli.",
+   "n": "Emberfall",
+   "pop": 55,
+   "rep": 1
+  },
+  "ender": {
+   "base": [
+    "ender_s",
+    "ender_1",
+    "ender_2"
+   ],
+   "car": 80,
+   "col": "(0.85, 0.7, 0.2, 1.0)",
+   "com": "garrick",
+   "consiglio": [
+    "roderick",
+    "eadwulf",
+    "grendil",
+    "thora"
+   ],
+   "d": "Clan dei boschi: l'Autorità paga banchetti, reclute e legname.",
+   "n": "Clan Ender",
+   "pop": 53,
+   "rep": 3
+  },
+  "gnorvic": {
+   "base": [
+    "gnor_s",
+    "gnor_1",
+    "gnor_2"
+   ],
+   "car": 84,
+   "col": "(0.5, 0.42, 0.3, 1.0)",
+   "com": "horam",
+   "consiglio": [
+    "dhaidos",
+    "skariff",
+    "scarbrik",
+    "polrie"
+   ],
+   "d": "Minatori spietati: esauriscono la Popolazione per Materiali e Oro.",
+   "n": "Clan Gnorvic",
+   "pop": 56,
+   "rep": 2
+  },
+  "kihleed": {
+   "base": [
+    "kih_s",
+    "kih_1",
+    "kih_2"
+   ],
+   "car": 82,
+   "col": "(0.2, 0.42, 0.75, 1.0)",
+   "com": "idris",
+   "consiglio": [
+    "kassim",
+    "valoria",
+    "tahirah",
+    "madred"
+   ],
+   "d": "Mercanti: una carta Mercato a ogni Raccolto.",
+   "n": "Gilda Kihleed",
+   "pop": 54,
+   "rep": 7
+  },
+  "lorian": {
+   "base": [
+    "lor_s",
+    "lor_1",
+    "lor_2"
+   ],
+   "car": 77,
+   "col": "(0.25, 0.4, 0.7, 1.0)",
+   "com": "gideon",
+   "consiglio": [
+    "benedict",
+    "serafina",
+    "larkspur",
+    "maximilian"
+   ],
+   "d": "Custodi del Caveau: depositano Oro per accumulare Fortuna.",
+   "n": "Casa Lorian",
+   "pop": 52,
+   "rep": 10
+  }
+ },
+ "fronte": [
+  {
+   "d": "Fronte +1. Vittoria di Pirro: puoi rimuovere una Minaccia Incombente (senza premio).",
+   "img": "c/d23_00",
+   "mov": 1,
+   "n": "I Sarrukar Avanzano!",
+   "x": "pirro"
+  },
+  {
+   "d": "Va in posizione 3 della Coda; quando arriva nel Territorio il Fronte arretra di 2.",
+   "img": "c/d23_01",
+   "mov": 0,
+   "n": "Aiuto dei Serpens",
+   "x": "aiuto"
+  },
+  {
+   "d": "Il Fronte arretra di 1.",
+   "img": "c/d23_02",
+   "mov": -1,
+   "n": "Vittoria dei Serpens!"
+  },
+  {
+   "d": "Fronte +2. Sfida: +2 Marchi se questa carta provoca l'Ultima Resistenza.",
+   "img": "c/d23_03",
+   "mov": 2,
+   "n": "Minaccia Inflessibile",
+   "x": "sfida"
+  },
+  {
+   "d": "Nessun effetto.",
+   "img": "c/d23_04",
+   "mov": 0,
+   "n": "Stallo sul Fronte"
+  },
+  {
+   "d": "Fronte +1. Sfida: +2 Marchi se questa carta provoca l'Ultima Resistenza.",
+   "img": "c/d23_05",
+   "mov": 1,
+   "n": "I Sarrukar Avanzano!",
+   "x": "sfida"
+  },
+  {
+   "d": "Fronte +1. I Predoni vanno in posizione 4 della Coda: nel Territorio fanno avanzare il Fronte di 2.",
+   "img": "c/d23_06",
+   "mov": 1,
+   "n": "Predoni",
+   "x": "predoni"
+  },
+  {
+   "ass": 2,
+   "d": "Fronte +2. Assalto Diretto: 2 dadi rossi; se perdi Fronte +2.",
+   "img": "c/d23_07",
+   "mov": 2,
+   "n": "Assalto Spietato!",
+   "x": "sfida"
+  },
+  {
+   "ass": 2,
+   "d": "Fronte +1. Assalto Diretto: 2 dadi rossi; se perdi Fronte +2.",
+   "img": "c/d23_08",
+   "mov": 1,
+   "n": "I Sarrukar Avanzano!"
+  },
+  {
+   "ass": 2,
+   "d": "Fronte +1. Assalto Diretto: 2 dadi rossi; se perdi Fronte +2.",
+   "img": "c/d23_09",
+   "mov": 1,
+   "n": "I Sarrukar Avanzano!"
+  },
+  {
+   "ass": 1,
+   "d": "Fronte +2. Assalto Diretto: 2 dadi rossi; se perdi Fronte +1.",
+   "img": "c/d23_10",
+   "mov": 2,
+   "n": "Minaccia Inflessibile"
+  },
+  {
+   "ass": 1,
+   "d": "Fronte +2. Assalto Diretto: 2 dadi rossi; se perdi Fronte +1.",
+   "img": "c/d23_11",
+   "mov": 2,
+   "n": "Minaccia Inflessibile"
+  }
+ ],
+ "lati": {
+  "accademia": {
+   "d": "Quando entra nel Territorio: 2 Determinazione e 1 Fortificazione.",
+   "k": "ed",
+   "n": "Accademia di Guerra",
+   "pro": true,
+   "t": 2
+  },
+  "aiuto": {
+   "d": "Quando arriva nel Territorio: il Fronte arretra di 2.",
+   "fronte": -2,
+   "img": "c/d23_01",
+   "k": "un",
+   "n": "Aiuto dei Serpens",
+   "t": 3
+  },
+  "arcieri": {
+   "d": "Se difendono in un'Invasione: tira un dado verde, +1 Difesa per Marchio.",
+   "dado": "verde",
+   "dif": 1,
+   "img": "c/d55_00",
+   "k": "un",
+   "n": "Arcieri",
+   "t": 3
+  },
+  "arcieri2": {
+   "d": "Se difendono in un'Invasione: tira un dado verde, +1 Difesa per Marchio.",
+   "dado": "verde",
+   "dif": 2,
+   "img": "c/d53_00",
+   "k": "un",
+   "n": "Arcieri Esperti",
+   "t": 3
+  },
+  "arcieri3": {
+   "d": "Se difendono in un'Invasione: tira un dado verde, +1 Difesa per Marchio.",
+   "dado": "verde",
+   "dif": 3,
+   "img": "c/d51_00",
+   "k": "un",
+   "n": "Arcieri Scelti",
+   "t": 3
+  },
+  "artigiano": {
+   "d": "Vale un requisito qualsiasi; come Chiave di Volta costa 1 Gemma.",
+   "ic": "jolly",
+   "k": "ed",
+   "n": "Artigiano dei Serpens",
+   "t": 4
+  },
+  "avamposto_c": {
+   "d": "Vale una Città o una Caserma. Se resta nel Territorio vale 1 Gemma.",
+   "ic": "jolly_cc",
+   "img": "c/d29_04",
+   "k": "ed",
+   "n": "Avamposto Catturato",
+   "pro": true,
+   "t": 1
+  },
+  "balista": {
+   "d": "Nei tiri con la Balista puoi ritirare qualsiasi dado.",
+   "dado": "blu",
+   "dif": 1,
+   "img": "c/d50_00",
+   "k": "un",
+   "n": "Balista da Guerra",
+   "t": 3
+  },
+  "balista_al": {
+   "com": true,
+   "d": "Nei tiri con la Balista puoi ritirare qualsiasi dado.",
+   "dado": "blu",
+   "dif": 1,
+   "img": "c/d50_00",
+   "k": "un",
+   "n": "Balista da Guerra",
+   "t": 3
+  },
+  "berserker": {
+   "d": "Se usi Determinazione tirano un dado rosso.",
+   "dado": "verde",
+   "dif": 1,
+   "img": "c/d29_10",
+   "k": "un",
+   "n": "Berserker dei Boschi",
+   "t": 3
+  },
+  "berserker_al": {
+   "com": true,
+   "d": "Se usi Determinazione tira un dado rosso.",
+   "dado": "verde",
+   "dif": 1,
+   "img": "c/d29_10",
+   "k": "un",
+   "n": "Berserker dei Boschi",
+   "t": 3
+  },
+  "biblioteca": {
+   "d": "Quando entra nel Territorio: una Conoscenza di livello I o II a scelta, gratis, senza requisiti.",
+   "img": "co/d27_00",
+   "k": "ed",
+   "n": "Biblioteca",
+   "pro": true,
+   "t": 4
+  },
+  "cacciatore": {
+   "d": "Quando entra nel Territorio: 1 Oro per ogni Impresa nel tuo Entroterra (2 se è Prosperità o Chiave di Volta).",
+   "img": "co/d24_00",
+   "k": "ed",
+   "n": "Cacciatore di Tesori",
+   "pro": true,
+   "t": 3
+  },
+  "campo": {
+   "ic": "campo",
+   "k": "ed",
+   "n": "Campo di Grano",
+   "t": 2
+  },
+  "carta_trattato": {
+   "d": "Vale un requisito per un miglioramento.",
+   "ic": "trattato",
+   "k": "ed",
+   "n": "Trattato Carovaniero",
+   "t": 1
+  },
+  "caserma": {
+   "ic": "caserma",
+   "k": "ed",
+   "n": "Caserma",
+   "t": 4
+  },
+  "caserma_f": {
+   "d": "Se la usi per migliorare l'Esercito puoi esaurire 1 Popolazione per 1 Fortificazione e 2 Determinazione.",
+   "ic": "caserma",
+   "img": "co/d08_01",
+   "k": "ed",
+   "n": "Caserma Fortificata",
+   "t": 4
+  },
+  "cav_dorato": {
+   "d": "Migliora di un grado un altro dado del tiro.",
+   "dado": "blu",
+   "dif": 3,
+   "img": "c/d34_10",
+   "k": "un",
+   "n": "Cavaliere Dorato",
+   "t": 3
+  },
+  "cav_leggera": {
+   "d": "Con Cavalleria Avanzata, dopo una Campagna torna in posizione 2 invece di 3.",
+   "dado": "blu",
+   "dif": 1,
+   "img": "co/d08_04",
+   "k": "un",
+   "n": "Cavalleria Leggera",
+   "t": 2
+  },
+  "cav_serpens": {
+   "dado": "blu",
+   "dif": 3,
+   "k": "un",
+   "n": "Cavalleria dei Serpens",
+   "t": 3
+  },
+  "cava": {
+   "ic": "cava",
+   "k": "ed",
+   "n": "Cava",
+   "t": 4
+  },
+  "cavalleria": {
+   "dado": "blu",
+   "dif": 3,
+   "k": "un",
+   "n": "Cavalleria",
+   "t": 3
+  },
+  "chateau": {
+   "bonus": {
+    "arg": 6
+   },
+   "d": "Vale un secondo Maniero se scarti 3 Oro.",
+   "ic": "maniero",
+   "k": "ed",
+   "n": "Castello",
+   "t": 4
+  },
+  "chiave_agr": {
+   "chiave": true,
+   "ic": "chiave_agr",
+   "k": "ed",
+   "n": "Chiave di Volta: Agricoltura",
+   "t": 4
+  },
+  "chiave_cit": {
+   "chiave": true,
+   "ic": "chiave_cit",
+   "k": "ed",
+   "n": "Chiave di Volta: Borgo",
+   "t": 4
+  },
+  "chiave_inf": {
+   "chiave": true,
+   "ic": "chiave_inf",
+   "k": "ed",
+   "n": "Chiave di Volta: Influenza",
+   "t": 4
+  },
+  "chiave_mil": {
+   "chiave": true,
+   "ic": "chiave_mil",
+   "k": "ed",
+   "n": "Chiave di Volta: Esercito",
+   "t": 4
+  },
+  "chiave_ris": {
+   "chiave": true,
+   "ic": "chiave_ris",
+   "k": "ed",
+   "n": "Chiave di Volta: Risorse",
+   "t": 4
+  },
+  "cinghiali": {
+   "d": "+1 Marchio se tirano con altri Cinghiali o con Horam.",
+   "dado": "verde",
+   "dif": 1,
+   "img": "c/d39_08",
+   "k": "un",
+   "n": "Cinghiali",
+   "t": 3
+  },
+  "citta": {
+   "ic": "citta",
+   "k": "ed",
+   "n": "Città",
+   "t": 3
+  },
+  "citta_f": {
+   "d": "Se la usi per migliorare il Borgo ottieni 2 Fortificazioni.",
+   "ic": "citta",
+   "img": "co/d08_02",
+   "k": "ed",
+   "n": "Città Fortificata",
+   "t": 4
+  },
+  "convoglio": {
+   "d": "Fase Azioni: scartalo per una Carovana con 2 Materiali e 2 Provviste della Banca.",
+   "img": "co/d08_08",
+   "k": "ed",
+   "n": "Convoglio Mercantile",
+   "pro": true,
+   "t": 4
+  },
+  "costruttori": {
+   "d": "Quando entra nel Territorio: sposta fino a 3 Edifici dalla Coda al Territorio.",
+   "k": "ed",
+   "n": "Gilda dei Costruttori",
+   "pro": true,
+   "t": 1
+  },
+  "cultisti": {
+   "d": "In Invasione difendono quanto i tuoi Stenti e vanno in posizione 3.",
+   "dado": "verde",
+   "dif": 0,
+   "img": "c/d42_11",
+   "k": "un",
+   "n": "Cultisti",
+   "t": 3
+  },
+  "deposito": {
+   "d": "Quando entra nel Territorio: 3 Materiali.",
+   "k": "ed",
+   "n": "Deposito di Materiali",
+   "pro": true,
+   "t": 3
+  },
+  "drayth": {
+   "com": true,
+   "d": "Una Vittoria sul Fronte con Drayth lo fa arretrare di 1 in più.",
+   "dado": "blu",
+   "dif": 1,
+   "img": "c/d61_04",
+   "k": "un",
+   "n": "Drayth",
+   "t": 3
+  },
+  "esattore": {
+   "d": "Fase Azioni: scarta Città dalla mano o dall'Entroterra, 1 Oro ciascuna.",
+   "img": "co/d08_07",
+   "k": "ed",
+   "n": "Esattore Reale",
+   "pro": true,
+   "t": 4
+  },
+  "fond": {
+   "ic": "fond",
+   "k": "ed",
+   "n": "Fondamenta",
+   "t": 3
+  },
+  "fond_r": {
+   "bonus": {
+    "mat": 2
+   },
+   "d": "Vale una seconda Fondamenta se scarti 2 Materiali.",
+   "ic": "fond",
+   "k": "ed",
+   "n": "Fondamenta Rinforzate",
+   "t": 3
+  },
+  "frutteti": {
+   "d": "Fase Azioni: scarta Campi di Grano dalla mano o dall'Entroterra, 1 Provvista ciascuno.",
+   "img": "co/d08_06",
+   "k": "ed",
+   "n": "Frutteti",
+   "pro": true,
+   "t": 4
+  },
+  "garrick": {
+   "com": true,
+   "d": "Le Imprese conquistate e costruite vanno subito nel Territorio.",
+   "dado": "blu",
+   "dif": 1,
+   "img": "c/d29_03",
+   "k": "un",
+   "n": "Garrick Blackthorn",
+   "t": 3
+  },
+  "gideon": {
+   "com": true,
+   "d": "In difesa da una Campagna: +1 Marchio ogni 2 Fortuna del Caveau.",
+   "dado": "verde",
+   "dif": 2,
+   "img": "c/d34_03",
+   "k": "un",
+   "n": "Gideon Reinhart",
+   "t": 3
+  },
+  "gilda": {
+   "d": "Usata per migliorare il Borgo: recupera 1 Popolazione.",
+   "ic": "citta",
+   "k": "ed",
+   "n": "Sala della Gilda",
+   "t": 4
+  },
+  "horam": {
+   "com": true,
+   "d": "Prima di un tiro puoi esaurire 1 Popolazione per +2 Marchi.",
+   "dado": "rosso",
+   "dif": 1,
+   "img": "c/d39_03",
+   "k": "un",
+   "n": "Horam lo Sconsiderato",
+   "t": 3
+  },
+  "idris": {
+   "com": true,
+   "d": "Quando difende da una Campagna tira un dado rosso.",
+   "dado": "verde",
+   "dif": 2,
+   "img": "c/d25_03",
+   "k": "un",
+   "n": "Idris Kassab",
+   "t": 3
+  },
+  "inquisitori": {
+   "d": "Vittoria su una Minaccia Incombente: una Conoscenza di livello I gratis.",
+   "dado": "blu",
+   "dif": 1,
+   "img": "c/d52_00",
+   "k": "un",
+   "n": "Inquisitori",
+   "t": 3
+  },
+  "maniero": {
+   "ic": "maniero",
+   "k": "ed",
+   "n": "Maniero",
+   "t": 4
+  },
+  "metropoli": {
+   "bonus": {
+    "mat": 2
+   },
+   "d": "Vale una seconda Città se scarti 2 Materiali.",
+   "ic": "citta",
+   "k": "ed",
+   "n": "Metropoli",
+   "t": 3
+  },
+  "min_gemme": {
+   "d": "Quando entra nel Territorio: 2 Oro e 1 Gemma.",
+   "k": "ed",
+   "n": "Miniera di Gemme",
+   "pro": true,
+   "t": 4
+  },
+  "min_oro": {
+   "d": "Quando entra nel Territorio: 4 Oro.",
+   "k": "ed",
+   "n": "Miniera d'Oro",
+   "pro": true,
+   "t": 4
+  },
+  "minaccia_vinta": {
+   "d": "+2 Difesa nelle Invasioni.",
+   "k": "ed",
+   "n": "Minaccia sconfitta",
+   "t": 1
+  },
+  "montanari": {
+   "d": "Prima del tiro puoi esaurire 1 Popolazione per tirare un dado rosso; se vinci la recuperi.",
+   "dado": "verde",
+   "dif": 1,
+   "k": "un",
+   "n": "Montanari",
+   "t": 3
+  },
+  "mulino": {
+   "bonus": {
+    "mat": 2
+   },
+   "d": "Vale un secondo Campo di Grano se scarti 2 Materiali.",
+   "ic": "campo",
+   "k": "ed",
+   "n": "Mulino ad Acqua",
+   "t": 2
+  },
+  "nucleo": {
+   "ic": "nucleo",
+   "k": "ed",
+   "n": "Nucleo",
+   "t": 4
+  },
+  "nucleo_r": {
+   "bonus": {
+    "mat": 2
+   },
+   "d": "Vale un secondo Nucleo se scarti 2 Materiali.",
+   "ic": "nucleo",
+   "k": "ed",
+   "n": "Nucleo Rinforzato",
+   "t": 4
+  },
+  "picchieri": {
+   "dado": "verde",
+   "dif": 2,
+   "k": "un",
+   "n": "Picchieri",
+   "t": 3
+  },
+  "picchieri_b": {
+   "d": "Come i Picchieri.",
+   "dado": "verde",
+   "dif": 2,
+   "img": "c/d29_10",
+   "k": "un",
+   "n": "Picchieri dei Boschi",
+   "t": 3
+  },
+  "pionieri": {
+   "d": "Un posto in più nell'Entroterra. Quando entra: premi di 2 tue Rotte Commerciali.",
+   "k": "ed",
+   "n": "Gilda dei Pionieri",
+   "pro": true,
+   "t": 3
+  },
+  "portabandiera": {
+   "d": "+1 Marchio alle tue Campagne con degli Spadaccini.",
+   "dado": "blu",
+   "dif": 1,
+   "img": "co/d08_00",
+   "k": "un",
+   "n": "Portabandiera",
+   "t": 3
+  },
+  "predoni": {
+   "d": "Quando arrivano nel Territorio: il Fronte avanza di 2. Una Campagna con 4+ li scaccia.",
+   "fronte": 2,
+   "img": "c/d23_06",
+   "k": "ed",
+   "n": "Predoni",
+   "t": 4
+  },
+  "profeta": {
+   "d": "Quando entra nel Territorio: Prevedi 2 Eventi dell'Anno.",
+   "k": "ed",
+   "n": "Profeta",
+   "pro": true,
+   "t": 3
+  },
+  "progetto": {
+   "d": "Vale due requisiti qualsiasi (non Chiavi di Volta) per un miglioramento.",
+   "ic": "jolly2",
+   "img": "c/d34_09",
+   "k": "ed",
+   "n": "Grande Progetto",
+   "t": 4
+  },
+  "razzia": {
+   "d": "Quando entra nel Territorio: sposta fino a 3 Unità dalla Coda all'Esercito.",
+   "k": "ed",
+   "n": "Avamposto di Razzia",
+   "pro": true,
+   "t": 1
+  },
+  "rotta_a": {
+   "d": "Dopo ogni Carovana completata: 1 Fortificazione e 1 Determinazione.",
+   "k": "ed",
+   "n": "Rotta: Commercio d'Armi",
+   "pro": true,
+   "t": 4
+  },
+  "rotta_e": {
+   "d": "Dopo ogni Carovana completata: 2 Oro. Minaccia +2.",
+   "k": "ed",
+   "min": 2,
+   "n": "Rotta: Emporio",
+   "pro": true,
+   "t": 4
+  },
+  "rotta_u": {
+   "d": "Dopo ogni Carovana completata: recupera 1 Popolazione. Minaccia +3.",
+   "k": "ed",
+   "min": 3,
+   "n": "Rotta: Reami Uniti",
+   "pro": true,
+   "t": 4
+  },
+  "rotta_v": {
+   "d": "Dopo ogni Carovana completata: Prevedi un Evento dell'Anno.",
+   "k": "ed",
+   "n": "Rotta: Voci Lontane",
+   "pro": true,
+   "t": 4
+  },
+  "saccheggiatori": {
+   "d": "Se vanno in Campagna: +1 Materiale al Raccolto.",
+   "dado": "blu",
+   "dif": 1,
+   "img": "c/d54_00",
+   "k": "un",
+   "n": "Saccheggiatori",
+   "t": 3
+  },
+  "scudi": {
+   "d": "+1 Marchio in difesa se con loro difendono dei Picchieri.",
+   "dado": "verde",
+   "dif": 2,
+   "img": "co/d08_03",
+   "k": "un",
+   "n": "Scudi di Ferro",
+   "t": 3
+  },
+  "signore_merc": {
+   "d": "In un'Invasione puoi scartare Unità dalla mano o dall'Entroterra e ottenere la loro Difesa.",
+   "img": "co/d08_05",
+   "k": "ed",
+   "n": "Signore dei Mercenari",
+   "pro": true,
+   "t": 4
+  },
+  "spadaccini": {
+   "dado": "blu",
+   "dif": 1,
+   "k": "un",
+   "n": "Spadaccini",
+   "t": 3
+  },
+  "spettro": {
+   "com": true,
+   "d": "+2 Marchi in attacco se c'è un Velo sull'Evento di quest'anno.",
+   "dado": "blu",
+   "dif": 0,
+   "img": "c/d42_03",
+   "k": "un",
+   "n": "Spettro",
+   "t": 3
+  },
+  "spezie": {
+   "d": "Una volta per partita, nella fase Azioni: Carovana con 2 Materiali e 2 Provviste della Banca.",
+   "img": "co/d10_00",
+   "k": "ed",
+   "n": "Mercato delle Spezie",
+   "pro": true,
+   "t": 3
+  },
+  "tempio": {
+   "d": "Quando entra nel Territorio: recupera 1 Popolazione e 1 Oro.",
+   "k": "ed",
+   "n": "Tempio dei Serpens",
+   "pro": true,
+   "t": 4
+  },
+  "velor": {
+   "com": true,
+   "d": "-1 a tutti i suoi tiri. Raddoppia i premi delle Minacce Incombenti (non le Gemme).",
+   "dado": "rosso",
+   "dif": 1,
+   "img": "c/d60_00",
+   "k": "un",
+   "n": "Velor Ulric",
+   "t": 3
+  },
+  "vigneti": {
+   "d": "Se lo usi per migliorare l'Agricoltura metti 2 Provviste su questa carta, solo per le Carovane.",
+   "ic": "campo",
+   "img": "co/d08_09",
+   "k": "ed",
+   "n": "Vigneti",
+   "t": 4
+  }
+ },
+ "mercato": {
+  "commissione": {
+   "img": "c/d25_12",
+   "liv": [
+    {
+     "c": {
+      "arg": 6
+     },
+     "x": "costruzione"
+    },
+    {
+     "c": {
+      "arg": 4
+     },
+     "x": "costruzione"
+    },
+    {
+     "c": {
+      "arg": 2
+     },
+     "x": "costruzione"
+    }
+   ],
+   "n": "Commissione"
+  },
+  "idee": {
+   "img": "c/d25_13",
+   "liv": [
+    {
+     "l": 1,
+     "x": "conoscenza"
+    },
+    {
+     "l": 2,
+     "x": "conoscenza"
+    },
+    {
+     "l": 3,
+     "x": "conoscenza"
+    }
+   ],
+   "n": "Scambio di Idee"
+  },
+  "manodopera": {
+   "img": "c/d25_15",
+   "liv": [
+    {
+     "c": {
+      "arg": 3
+     },
+     "p": {
+      "pop": 1
+     }
+    },
+    {
+     "c": {
+      "arg": 1
+     },
+     "p": {
+      "pop": 1
+     }
+    },
+    {
+     "p": {
+      "pop": 1
+     }
+    }
+   ],
+   "n": "Assumere Manodopera"
+  },
+  "mercato": {
+   "img": "c/d25_17",
+   "liv": [
+    {
+     "p": {
+      "carte": 1
+     }
+    },
+    {
+     "p": {
+      "carte": 2
+     }
+    },
+    {
+     "p": {
+      "carte": 3
+     }
+    }
+   ],
+   "n": "Mercato Aperto"
+  },
+  "mercenari": {
+   "img": "c/d25_16",
+   "liv": [
+    {
+     "c": {
+      "arg": 3
+     },
+     "p": {
+      "det": 2
+     }
+    },
+    {
+     "c": {
+      "arg": 1
+     },
+     "p": {
+      "det": 2
+     }
+    },
+    {
+     "p": {
+      "det": 2
+     }
+    }
+   ],
+   "n": "Assoldare Mercenari"
+  },
+  "occasione_cibo": {
+   "img": "c/d25_19",
+   "liv": [
+    {
+     "c": {
+      "mat": 1
+     },
+     "p": {
+      "arg": 2,
+      "cibo": 1
+     }
+    },
+    {
+     "c": {
+      "mat": 2
+     },
+     "p": {
+      "arg": 4,
+      "cibo": 2
+     }
+    },
+    {
+     "c": {
+      "mat": 3
+     },
+     "p": {
+      "arg": 6,
+      "cibo": 2,
+      "gemme": 1
+     }
+    }
+   ],
+   "n": "Occasione (da Materiali)"
+  },
+  "occasione_mat": {
+   "img": "c/d25_20",
+   "liv": [
+    {
+     "c": {
+      "cibo": 1
+     },
+     "p": {
+      "arg": 2,
+      "mat": 1
+     }
+    },
+    {
+     "c": {
+      "cibo": 2
+     },
+     "p": {
+      "arg": 4,
+      "mat": 2
+     }
+    },
+    {
+     "c": {
+      "cibo": 3
+     },
+     "p": {
+      "arg": 6,
+      "gemme": 1,
+      "mat": 3
+     }
+    }
+   ],
+   "n": "Occasione (da Provviste)"
+  },
+  "ordine_cibo": {
+   "img": "c/d25_11",
+   "liv": [
+    {
+     "c": {
+      "arg": 3
+     },
+     "p": {
+      "cibo": 2
+     }
+    },
+    {
+     "c": {
+      "arg": 4
+     },
+     "p": {
+      "cibo": 3
+     }
+    },
+    {
+     "c": {
+      "arg": 5
+     },
+     "p": {
+      "cibo": 4
+     }
+    }
+   ],
+   "n": "Ordine all'Ingrosso (Provviste)"
+  },
+  "ordine_mat": {
+   "img": "c/d25_10",
+   "liv": [
+    {
+     "c": {
+      "arg": 3
+     },
+     "p": {
+      "mat": 2
+     }
+    },
+    {
+     "c": {
+      "arg": 4
+     },
+     "p": {
+      "mat": 3
+     }
+    },
+    {
+     "c": {
+      "arg": 5
+     },
+     "p": {
+      "mat": 4
+     }
+    }
+   ],
+   "n": "Ordine all'Ingrosso (Materiali)"
+  },
+  "scommesse": {
+   "img": "c/d25_09",
+   "liv": [
+    {
+     "c": {
+      "arg": 2
+     },
+     "dado": "verde",
+     "x": "scommessa"
+    },
+    {
+     "c": {
+      "arg": 2
+     },
+     "dado": "blu",
+     "x": "scommessa"
+    },
+    {
+     "c": {
+      "arg": 2
+     },
+     "dado": "rosso",
+     "x": "scommessa"
+    }
+   ],
+   "n": "Giro di Scommesse"
+  },
+  "tagliatori": {
+   "img": "c/d25_14",
+   "liv": [
+    {
+     "c": {
+      "arg": 2
+     },
+     "p": {
+      "gemme": 1
+     }
+    },
+    {
+     "p": {
+      "gemme": 1
+     }
+    },
+    {
+     "p": {
+      "arg": 2,
+      "gemme": 1
+     }
+    }
+   ],
+   "n": "Tagliatori di Gemme"
+  },
+  "voci": {
+   "img": "c/d25_18",
+   "liv": [
+    {
+     "p": {
+      "vista": 1
+     }
+    },
+    {
+     "p": {
+      "vista": 2
+     }
+    },
+    {
+     "p": {
+      "vista": 3
+     }
+    }
+   ],
+   "n": "Voci"
+  }
+ },
+ "missioni": [
+  {
+   "d": "Agricoltura almeno III e la Conoscenza Contadini.",
+   "dote": {
+    "arg": 8,
+    "mat": 2
+   },
+   "n": "Regno Agrario",
+   "prov": [
+    "agr"
+   ],
+   "req": {
+    "con": [
+     "contadini"
+    ],
+    "prov": {
+     "agr": 3
+    }
+   }
+  },
+  {
+   "d": "Risorse almeno I e la Conoscenza Arte Muraria.",
+   "dote": {
+    "arg": 4,
+    "mat": 4
+   },
+   "n": "Regno degli Architetti",
+   "prov": [
+    "cit"
+   ],
+   "req": {
+    "con": [
+     "muratura"
+    ],
+    "prov": {
+     "ris": 1
+    }
+   }
+  },
+  {
+   "d": "La Conoscenza Tiro d'Attacco e 2 Campagne in un Round.",
+   "dote": {
+    "arg": 8,
+    "cibo": 2,
+    "det": 2,
+    "forti": 1,
+    "mat": 2
+   },
+   "n": "Regno Temprato",
+   "prov": [
+    "mil"
+   ],
+   "req": {
+    "campagne": 2,
+    "con": [
+     "tiro_att"
+    ]
+   }
+  },
+  {
+   "d": "Borgo almeno III.",
+   "dote": {
+    "arg": 6,
+    "mat": 4
+   },
+   "n": "Città Operosa",
+   "prov": [
+    "cit"
+   ],
+   "req": {
+    "prov": {
+     "cit": 3
+    }
+   }
+  },
+  {
+   "d": "Risorse almeno I, Parata della Vittoria e 3 Fortificazioni.",
+   "dote": {
+    "arg": 6,
+    "cibo": 2,
+    "det": 1,
+    "gemme": 1,
+    "mat": 4
+   },
+   "n": "Regno Indomito",
+   "prov": [
+    "mil"
+   ],
+   "req": {
+    "con": [
+     "parata"
+    ],
+    "forti": 3,
+    "prov": {
+     "ris": 1
+    }
+   }
+  },
+  {
+   "d": "Torri di Guardia, Forti Rinforzati e 5 Fortificazioni.",
+   "dote": {
+    "arg": 8,
+    "det": 1,
+    "mat": 2
+   },
+   "n": "Colonia Fortificata",
+   "prov": [
+    "ris"
+   ],
+   "req": {
+    "con": [
+     "torri",
+     "forti"
+    ],
+    "forti": 5
+   }
+  },
+  {
+   "d": "La Conoscenza Reclutare un Consigliere.",
+   "dote": {
+    "arg": 10,
+    "mat": 2
+   },
+   "n": "Machiavellico",
+   "prov": [
+    "inf"
+   ],
+   "req": {
+    "con": [
+     "recluta"
+    ]
+   }
+  },
+  {
+   "d": "Esercito almeno I e la Conoscenza Milizia.",
+   "dote": {
+    "arg": 4,
+    "cibo": 2,
+    "mat": 2
+   },
+   "n": "Forza dei Contadini",
+   "prov": [
+    "agr"
+   ],
+   "req": {
+    "con": [
+     "milizia"
+    ],
+    "prov": {
+     "mil": 1
+    }
+   }
+  },
+  {
+   "cavaliere": true,
+   "d": "3 Campagne in un Round. Parti con una Cavalleria dei Serpens invece dell'Artigiano.",
+   "dote": {
+    "arg": 4
+   },
+   "n": "Impero Virtuoso",
+   "prov": [
+    "inf",
+    "mil"
+   ],
+   "req": {
+    "campagne": 3
+   }
+  },
+  {
+   "d": "Le Conoscenze Prevedere il Futuro e Coltivazione.",
+   "dote": {
+    "arg": 8,
+    "cibo": 1,
+    "mat": 3
+   },
+   "n": "Bosco del Veggente",
+   "prov": [
+    "agr"
+   ],
+   "req": {
+    "con": [
+     "prevedere",
+     "coltivazione"
+    ]
+   }
+  },
+  {
+   "d": "La Conoscenza Gru e 3 Costruzioni Extra in un Round.",
+   "dote": {
+    "arg": 8,
+    "mat": 3
+   },
+   "n": "Società in Espansione",
+   "prov": [
+    "ris"
+   ],
+   "req": {
+    "con": [
+     "gru"
+    ],
+    "extra": 3
+   }
+  },
+  {
+   "d": "Le Conoscenze Case a Schiera ed Entroterra Esteso.",
+   "dote": {
+    "arg": 8,
+    "mat": 2
+   },
+   "n": "Società dei Tagliapietre",
+   "prov": [
+    "ris"
+   ],
+   "req": {
+    "con": [
+     "case",
+     "entroterra"
+    ]
+   }
+  },
+  {
+   "d": "Risorse almeno II, Borgo almeno I e 2 gettoni Rotta.",
+   "dote": {
+    "arg": 6,
+    "mat": 3
+   },
+   "n": "Colonia Commerciale",
+   "prov": [
+    "ris"
+   ],
+   "req": {
+    "prov": {
+     "cit": 1,
+     "ris": 2
+    },
+    "rotte": 2
+   }
+  },
+  {
+   "d": "Agricoltura almeno II e la Conoscenza Comprare Merci.",
+   "dote": {
+    "arg": 16
+   },
+   "n": "Colonia Facoltosa",
+   "prov": [
+    "cit"
+   ],
+   "req": {
+    "con": [
+     "merci"
+    ],
+    "prov": {
+     "agr": 2
+    }
+   }
+  },
+  {
+   "d": "Agricoltura almeno I e 3 carte Prosperità nel Territorio.",
+   "dote": {
+    "carte": 3,
+    "con": "entroterra",
+    "mat": 4
+   },
+   "n": "Regno di Frontiera",
+   "prov": [
+    "ris"
+   ],
+   "req": {
+    "prospere": 3,
+    "prov": {
+     "agr": 1
+    }
+   }
+  },
+  {
+   "cav_coda": true,
+   "d": "3 Cavallerie nell'Esercito, Agricoltura almeno II e Cavalleria Avanzata.",
+   "dote": {
+    "arg": 2,
+    "gemme": 1,
+    "mat": 2,
+    "stenti": 1
+   },
+   "n": "Colonia dei Cavalieri",
+   "prov": [
+    "agr"
+   ],
+   "req": {
+    "cavalli": 3,
+    "con": [
+     "cavalleria"
+    ],
+    "prov": {
+     "agr": 2
+    }
+   }
+  },
+  {
+   "d": "La Conoscenza Caverne.",
+   "dote": {
+    "arg": 8,
+    "mat": 4,
+    "stenti": 2
+   },
+   "n": "Maestro di Cava",
+   "prov": [
+    "ris",
+    "mil"
+   ],
+   "req": {
+    "con": [
+     "caverne"
+    ]
+   }
+  },
+  {
+   "d": "Borgo almeno I e la Conoscenza Diplomazia.",
+   "dote": {
+    "arg": 8,
+    "gemme": 1,
+    "mat": 4
+   },
+   "n": "Corte Imperiale",
+   "prov": [
+    "inf"
+   ],
+   "req": {
+    "con": [
+     "diplomazia"
+    ],
+    "prov": {
+     "cit": 1
+    }
+   }
+  },
+  {
+   "d": "Agricoltura e Risorse almeno I.",
+   "dote": {
+    "cibo": 4,
+    "mat": 4,
+    "rotta": true
+   },
+   "n": "Regno dei Commerci Fortificati",
+   "prov": [
+    "mil"
+   ],
+   "req": {
+    "prov": {
+     "agr": 1,
+     "ris": 1
+    }
+   }
+  }
+ ],
+ "premi": {
+  "abbondanza": {
+   "c": 2,
+   "d": "Negli Anni Produttivi ottieni entrambi i bonus in Postura di Lavoro o di Difesa.",
+   "img": "c/d24_01",
+   "n": "Anno d'Abbondanza"
+  },
+  "acciaio": {
+   "c": 3,
+   "d": "Gli Spadaccini tirano un dado rosso invece che blu.",
+   "img": "c/d24_11",
+   "n": "Acciaio Affilato"
+  },
+  "alleati": {
+   "c": 5,
+   "d": "Quando ottieni un Alleato ne ottieni un altro da qualsiasi fazione.",
+   "img": "c/d24_15",
+   "n": "Convocare Alleati"
+  },
+  "avamposti": {
+   "c": 1,
+   "d": "Parti con 2 Fortificazioni in più, anche oltre il massimo.",
+   "img": "c/d24_14",
+   "n": "Avamposti Avanzati"
+  },
+  "campi": {
+   "c": 1,
+   "d": "Parti con 3 Determinazione in più.",
+   "img": "c/d24_17",
+   "n": "Campi d'Addestramento"
+  },
+  "decreto": {
+   "c": 3,
+   "d": "A inizio partita Prevedi i primi 3 Eventi e riordinali come vuoi.",
+   "img": "c/d24_08",
+   "n": "Decreto del Sovrano"
+  },
+  "editto": {
+   "c": 1,
+   "d": "Nei Decreti Civili puoi scegliere entrambe le opzioni.",
+   "img": "c/d24_03",
+   "n": "Editto Imperiale"
+  },
+  "fertili": {
+   "c": 6,
+   "d": "I primi tre livelli dell'Agricoltura richiedono solo 3 Campi di Grano.",
+   "img": "c/d24_02",
+   "n": "Terre Fertili"
+  },
+  "materiali": {
+   "c": 3,
+   "d": "Carovana: +1 Marchio per ogni Materiale venduto.",
+   "img": "c/d24_12",
+   "n": "Materiali Superiori"
+  },
+  "provviste": {
+   "c": 2,
+   "d": "Carovana: +1 Marchio per ogni Provvista venduta.",
+   "img": "c/d24_13",
+   "n": "Provviste Superiori"
+  },
+  "rinforzi": {
+   "c": 4,
+   "d": "Parti con una Cavalleria dei Serpens in più in posizione 3.",
+   "img": "c/d24_04",
+   "n": "Rinforzi"
+  },
+  "scorte": {
+   "c": 2,
+   "d": "Parti con 1 Oro, 1 Provvista e 1 Materiale in più.",
+   "img": "c/d24_16",
+   "n": "Scorte in Eccesso"
+  },
+  "tattiche": {
+   "c": 3,
+   "d": "Nei tiri di combattimento i simboli Ritira valgono 2 Marchi.",
+   "img": "c/d24_09",
+   "n": "Tattiche Militari"
+  },
+  "tesoro": {
+   "c": 1,
+   "d": "Parti con 2 Oro in più.",
+   "img": "c/d24_10",
+   "n": "Bonus del Tesoro"
+  },
+  "visione": {
+   "c": 2,
+   "d": "A inizio partita Prevedi il 6° e l'ultimo Evento dell'Anno.",
+   "img": "c/d24_00",
+   "n": "Visione Profetica"
+  },
+  "volume1": {
+   "c": 3,
+   "d": "Parti con una Conoscenza di livello I a scelta.",
+   "img": "c/d24_05",
+   "n": "Conoscenza: Volume I"
+  },
+  "volume2": {
+   "c": 4,
+   "d": "Parti con una Conoscenza di livello II a scelta.",
+   "img": "c/d24_06",
+   "n": "Conoscenza: Volume II"
+  },
+  "volume3": {
+   "c": 5,
+   "d": "Parti con una Conoscenza di livello III a scelta.",
+   "img": "c/d24_07",
+   "n": "Conoscenza: Volume III"
+  }
+ },
+ "req": [
+  {
+   "a": "armature",
+   "c": 4,
+   "img": "co/d87_00",
+   "n": "Armaiolo",
+   "x": "addon"
+  },
+  {
+   "a": "balista",
+   "c": 8,
+   "img": "co/d87_01",
+   "n": "Torre della Balista",
+   "x": "rocca_addon"
+  },
+  {
+   "c": 8,
+   "img": "co/d87_02",
+   "n": "Grande Ingegneria",
+   "n2": 2,
+   "x": "rocche"
+  },
+  {
+   "a": "camera",
+   "c": 8,
+   "img": "co/d87_03",
+   "n": "Torre Reale",
+   "x": "rocca_addon"
+  },
+  {
+   "c": 4,
+   "img": "co/d87_04",
+   "n": "Progresso Strutturale",
+   "n2": 1,
+   "x": "rocca"
+  },
+  {
+   "c": 8,
+   "img": "co/d87_05",
+   "n": "Rocca Svettante",
+   "n2": 2,
+   "x": "rocca"
+  },
+  {
+   "c": 5,
+   "img": "co/d87_06",
+   "n": "Rocca del Tesoro",
+   "x": "rocca_oro"
+  },
+  {
+   "a": "armi",
+   "c": 4,
+   "img": "co/d87_07",
+   "n": "Fabbro d'Armi",
+   "x": "addon"
+  },
+  {
+   "c": 4,
+   "img": "co/d88_00",
+   "n": "Frecce Infuocate",
+   "x": "respingi"
+  },
+  {
+   "c": 2,
+   "img": "co/d86_00",
+   "n": "Tiro Caricato",
+   "x": "caricato"
+  },
+  {
+   "c": 3,
+   "img": "co/d85_00",
+   "n": "Calderoni d'Olio",
+   "x": "respingi_muro"
+  },
+  {
+   "c": 7,
+   "img": "co/d87_11",
+   "n": "Perimetro Rinforzato",
+   "n2": 2,
+   "x": "muri"
+  },
+  {
+   "c": 0,
+   "img": "co/d87_12",
+   "n": "Patronato Imperiale",
+   "x": "patronato"
+  },
+  {
+   "c": 7,
+   "img": "co/d87_13",
+   "n": "Doppio Avanzamento",
+   "n2": 2,
+   "x": "muro"
+  },
+  {
+   "c": 9,
+   "img": "co/d87_14",
+   "n": "Grande Costruzione",
+   "x": "muro3"
+  },
+  {
+   "c": 5,
+   "img": "co/d87_15",
+   "n": "Arte della Fortificazione",
+   "x": "muro_forti"
+  },
+  {
+   "c": 4,
+   "img": "co/d87_16",
+   "n": "Avanzamento delle Mura",
+   "n2": 1,
+   "x": "muro"
+  }
+ ],
+ "rotte": {
+  "forte": {
+   "min": 0,
+   "n": "1 Fortificazione e 1 Determinazione",
+   "t": 22
+  },
+  "gemma": {
+   "min": 4,
+   "n": "1 Gemma (Minaccia +4)",
+   "t": 21
+  },
+  "oro": {
+   "min": 2,
+   "n": "2 Oro (Minaccia +2)",
+   "t": 19
+  },
+  "pop": {
+   "min": 3,
+   "n": "Recupera 1 Popolazione (Minaccia +3)",
+   "t": 20
+  },
+  "pr": {
+   "coop": true,
+   "min": 0,
+   "n": "1 Punto Regno all'Alleanza",
+   "t": 18
+  },
+  "vista": {
+   "min": 0,
+   "n": "Prevedi il prossimo Evento",
+   "t": 18
+  }
+ }
+}

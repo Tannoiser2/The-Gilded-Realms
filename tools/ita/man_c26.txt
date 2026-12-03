@@ -1,0 +1,36 @@
+# c/d42_14
+54,26,346,56 Tw|Velo: Enigma
+64,76,336,126 N|Solo chi gioca Emberfall può / Prevedere questo Evento dell'Anno.
+76,149,336,199 N|In Solitario ignora l'"Assalto / Diretto" in questo Round.
+# c/d42_15
+95,23,314,88 Tw|Veli / Potenziati
+80,138,317,186 I|(Gira un Velo per indicare / che è Potenziato.)
+30,200,364,296 N|Ogni volta che si rivela un Evento dell'Anno sotto un Velo Potenziato, l'Evento ti dà un effetto in più:
+97,328,232,350 N|Invasione: ottieni
+35,381,352,458 N|Minaccia Incombente: ottieni tante Gemme quante ne mostra il premio di Vittoria della Minaccia.
+49,478,337,575 N|Altri: ottieni tanto Argento quanta è la Minaccia indicata sul tabellone accanto all'Evento rivelato.
+# c/d43_00
+63,358,348,383 Mk|Realtà Velate
+28,391,373,466 N|Prevedi due Eventi dell'Anno qualsiasi e metti su ognuno una carta "Velo: Enigma", Potenziato coperto.
+40,493,360,570 N|Poi gira un "Velo" qualsiasi sul tabellone centrale: diventa Potenziato scoperto.
+# c/d44_00
+89,358,319,383 Mk|Abbraccia il Caos
+29,391,359,466 N|Prevedi due Eventi dell'Anno qualsiasi e metti su ognuno una carta "Velo: Caos", Potenziato coperto.
+42,493,359,570 N|Poi gira un "Velo" qualsiasi sul tabellone centrale: diventa Potenziato scoperto.
+# c/d45_00
+64,358,346,383 Mk|Abbraccia l'Oscurità
+28,389,374,464 N|Prevedi due Eventi dell'Anno qualsiasi e metti su ognuno una carta "Velo: Oscurità", Potenziato coperto.
+41,494,361,571 N|Poi gira un "Velo" qualsiasi sul tabellone centrale: diventa Potenziato scoperto.
+# c/d46_00
+87,358,304,386 Mk|Affari Oscuri
+30,389,364,516 N|Una volta per partita, nella fase Azioni, metti il segnalino Emberfall su una Minaccia Incombente scoperta: prendi tutte le Risorse del suo premio di Pareggio e ignora la sua Minaccia.
+# c/d47_00
+140,356,260,381 Mk|Capitano
+46,386,353,461 N|All'inizio della partita aggiungi al tuo Esercito un'Unità di "Arcieri" o di "Saccheggiatori".
+70,561,170,586 N|Arcieri
+220,561,345,586 N|Saccheggiatori
+# c/d48_00
+116,356,282,381 Mk|Governatrice
+36,386,362,461 N|All'inizio della partita aggiungi al tuo Esercito un'Unità di "Arcieri Esperti" o di "Inquisitori".
+40,561,200,586 N|Arcieri Esperti
+225,561,340,586 N|Inquisitori

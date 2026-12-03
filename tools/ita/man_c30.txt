@@ -1,0 +1,28 @@
+# c/d62_07
+44,26,361,56 T|Terre Inesplorate
+44,173,351,228 BwF|Se avevi Previsto questo Evento / dell'Anno, ottieni 2 Provviste.
+103,273,291,305 T|Scelta delle Carte
+216,335,336,363 BwF|a giocatore
+54,413,351,540 NF|Pescate e riunite 2 Imprese a giocatore, poi fate una "Scelta delle Carte". In Solitario: pesca 4 Imprese, tienine 2 e scarta le altre.
+# c/d62_08
+39,28,360,60 T|Anno Produttivo
+72,133,327,163 BF|Bonus della Postura:
+137,413,264,443 BF|Ottieni anche:
+223,528,333,563 Mw|Prevedi il / prossimo Anno
+# c/d63_00
+40,23,370,60 B|Ottieni un Consigliere
+40,70,352,143 N|Ogni giocatore ottiene un Consigliere o un Comandante a scelta della sua Fazione.
+90,293,320,328 B|Ottieni un Alleato
+4 N|Solo in Solitario. / Ottieni un Consigliere o un Comandante a scelta fra i tuoi Alleati.
+# c/d64_00
+34,26,369,58 Tw|Esaltati: Innovazione
+# c/d64_01
+31,26,371,56 Tw|Esaltati: Conoscenza
+46,498,226,564 BwF|Ogni Conoscenza / di livello III
+# c/d64_02
+35,26,364,56 Tw|Esaltati: Prosperità
+92,506,247,564 BwF|Ogni Prosperità / nel Territorio
+# c/d64_03
+=LTE Campo di Guerra
+# c/d64_04
+=LTE Avamposto

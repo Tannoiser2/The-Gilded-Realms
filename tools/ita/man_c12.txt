@@ -1,0 +1,102 @@
+# c/d23_06
+116,28,274,66 B|Predoni
+31,226,371,273 N|Metti questa carta in Coda, posizione 4. / Quando entra nel Territorio, scartala e subisci:
+231,446,321,493 N|Scarta i / Predoni
+# c/d23_07
+97,33,292,111 B|Assalto / Spietato!
+27,316,180,338 B|Assalto Diretto
+25,343,225,388 N|(Difficoltà Normale: / ignora i primi 2 Round).
+242,361,342,388 B|Sfida
+222,416,364,463 N|Se fa scattare l'Ultima / Resistenza, ottieni:
+225,538,357,561 B|Tiro di Difesa
+# c/d23_08
+96,33,293,106 B|I Sarrukar / avanzano!
+73,311,321,348 B|Assalto Diretto
+70,351,326,398 N|(Difficoltà Normale: / ignora i primi due Round).
+# c/d23_09
+96,33,293,106 B|I Sarrukar / avanzano!
+74,311,322,348 B|Assalto Diretto
+70,351,326,398 N|(Difficoltà Normale: / ignora i primi due Round).
+# c/d23_10
+90,31,300,114 B|Minaccia / Implacabile
+74,311,321,348 B|Assalto Diretto
+70,351,326,398 N|(Difficoltà Normale: / ignora i primi due Round).
+# c/d23_11
+90,31,300,114 B|Minaccia / Implacabile
+74,311,322,348 B|Assalto Diretto
+70,351,326,398 N|(Difficoltà Normale: / ignora i primi due Round).
+# c/d24_00
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Visione Profetica
+70,316,330,389 N|All'inizio della partita / Prevedi il 6° e l'ultimo / Evento dell'Anno.
+# c/d24_01
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Anno d'Abbondanza
+39,311,357,386 N|Negli Anni Produttivi ottieni entrambi i bonus in Postura di Lavoro o di Difesa.
+# c/d24_02
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Terre Fertili
+45,311,355,388 N|I primi tre livelli della Provincia Agricoltura richiedono solo 3 Campi di Grano.
+# c/d24_03
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Editto Imperiale
+36,311,360,358 N|Nell'Evento Decreto Civile puoi / scegliere entrambe le opzioni.
+# c/d24_04
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Rinforzi
+40,326,360,374 N|Parti con una Cavalleria dei Serpens / in più in Coda, posizione 3.
+# c/d24_05
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Conoscenza: Volume I
+50,312,350,390 N|Parti con una Conoscenza / di livello I a scelta / (senza requisiti di Provincia).
+# c/d24_06
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Conoscenza: Volume II
+50,312,350,390 N|Parti con una Conoscenza / di livello II a scelta / (senza requisiti di Provincia).
+# c/d24_07
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Conoscenza: Volume III
+50,312,350,390 N|Parti con una Conoscenza / di livello III a scelta / (senza requisiti di Provincia).
+# c/d24_08
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Decreto del Sovrano
+40,316,360,392 N|All'inizio della partita Prevedi i primi 3 Eventi dell'Anno e riordinali come vuoi.
+# c/d24_09
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Tattiche Militari
+50,311,350,384 N|Nei tiri di combattimento il simbolo Ritira può valere invece 2 Marchi.
+276,474,304,493 N|o
+# c/d24_10
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Bonus del Tesoro
+40,308,360,356 N|Il tuo Tesoro iniziale / riceve 2 Oro in più.
+# c/d24_11
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Acciaio Affilato
+40,312,360,358 N|Gli Spadaccini tirano ora un / dado rosso invece che blu.
+# c/d24_12
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Materiali Superiori
+30,306,370,378 N|Quando tiri per la Carovana, aggiungi 1 Marchio al risultato per ogni Materiale venduto.
+# c/d24_13
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Provviste Superiori
+30,306,370,378 N|Quando tiri per la Carovana, aggiungi 1 Marchio al risultato per ogni Provvista venduta.
+# c/d24_14
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Avamposti Avanzati
+30,306,370,378 N|Dopo aver ricevuto il Tesoro iniziale, ottieni 2 Materiali nelle Fortificazioni.
+70,410,330,458 N|Questo bonus può superare / il massimo.
+# c/d24_15
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Convocare Alleati
+44,316,356,364 N|Quando ottieni un Alleato, ne ottieni / un altro da QUALSIASI fazione.
+70,392,330,442 N|Usa questa carta come posto / Alleato se serve.
+# c/d24_16
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Scorte in Eccesso
+44,306,356,354 N|Il tuo Tesoro iniziale riceve 1 Oro, / 1 Provvista e 1 Materiale in più.
+# c/d24_17
+143,204,253,231 Bw|Ricompensa
+40,264,360,296 B|Campi d'Addestramento
+44,316,356,364 N|Il tuo Tesoro iniziale riceve / 3 Determinazione in più.

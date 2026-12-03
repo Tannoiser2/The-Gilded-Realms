@@ -1,0 +1,27 @@
+# c/d40_00
+86,366,306,391 Mk|Sciamana Tribale
+51,396,346,496 N|Nel Raccolto finale, per ogni Stento tira un dado verde: con la stella recuperi 1 Popolazione.
+# c/d41_00
+128,32,222,60 Bswp22|Cinghiali
+# c/d42_00
+63,358,346,383 Mk|Abbraccia l'Oscurità
+28,391,376,466 N|Prevedi due Eventi dell'Anno qualsiasi e metti su ognuno una carta "Velo: Oscurità", Potenziato coperto.
+40,493,360,570 N|Poi gira un "Velo" qualsiasi sul tabellone centrale: diventa Potenziato scoperto.
+# c/d42_01
+87,358,321,383 Mk|Abbraccia il Caos
+29,391,359,466 N|Prevedi due Eventi dell'Anno qualsiasi e metti su ognuno una carta "Velo: Caos", Potenziato coperto.
+42,493,359,570 N|Poi gira un "Velo" qualsiasi sul tabellone centrale: diventa Potenziato scoperto.
+# c/d42_02
+61,356,348,383 Mk|Realtà Velate
+21,389,376,464 N|Prevedi due Eventi dell'Anno qualsiasi e metti su ognuno una carta "Velo: Enigma", Potenziato coperto.
+41,494,361,571 N|Poi gira un "Velo" qualsiasi sul tabellone centrale: diventa Potenziato scoperto.
+# c/d42_03
+132,316,272,341 Bw|Spettro
+92,388,307,414 Mk|Assassino Oscuro
+42,418,357,494 N|Se sull'Evento dell'Anno in corso c'è un "Velo", il tiro d'attacco dello Spettro ottiene:
+# c/d42_04
+86,358,303,384 Mk|Affari Oscuri
+28,388,360,518 N|Una volta per partita, nella fase Azioni, metti il segnalino Emberfall su una Minaccia Incombente scoperta: prendi tutte le Risorse del suo premio di Pareggio e ignora la sua Minaccia.
+# c/d42_05
+44,343,361,368 Mk|La Magistra Velata
+96,374,299,424 N|Aggiungi i "Cultisti" / al tuo Esercito.

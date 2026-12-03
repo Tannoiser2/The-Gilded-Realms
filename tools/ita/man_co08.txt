@@ -1,0 +1,39 @@
+# co/d87_02
+86,198,306,236 Bw|Roccaforte
+40,260,360,298 Bk|Grande Ingegneria
+26,330,376,372 N|Migliora 2 Mastii una volta.
+# co/d87_03
+84,197,305,234 Bw|Aggiunta
+40,260,360,296 Bk|Torre Reale
+30,302,372,372 N|Migliora 1 Mastio e ottieni / l'Aggiunta Camera Reale.
+30,374,372,406 I|(Deve essere nella stessa corsia.)
+60,552,330,582 N|Rimuovi la carta dopo l'uso.
+# co/d87_04
+86,198,306,236 Bw|Roccaforte
+20,260,380,298 Bk|Progresso Strutturale
+26,330,376,372 N|Migliora 1 Mastio.
+# co/d87_05
+86,198,306,236 Bw|Roccaforte
+40,260,360,298 Bk|Mastio Svettante
+26,330,376,372 N|Migliora 1 Mastio due volte.
+# co/d87_06
+86,198,306,236 Bw|Roccaforte
+40,260,360,298 Bk|Mastio del Tesoro
+30,314,372,386 N|Migliora 1 Mastio e / ottieni 3 Oro.
+30,386,372,422 I|(Ripartiti tra i giocatori.)
+# co/d87_07
+84,197,305,234 Bw|Aggiunta
+60,261,340,296 Bk|Fabbro d'Armi
+60,306,340,372 N|Ottieni l'Aggiunta / Fabbro d'Armi.
+46,420,354,452 B|Abilità: +1 ai Tiri d'Attacco.
+46,454,354,516 I|(Vale solo per la corsia / dell'Aggiunta)
+60,552,330,582 N|Rimuovi la carta dopo l'uso.
+# co/d87_08
+112,195,290,234 Bw|Tattica
+90,261,310,296 Bk|Frecce Incendiarie
+60,310,340,348 N|Spingi 1 Sarrukar.
+22,484,382,584 N|Se è un'Unità d'Assalto: / tira un dado rosso; con 3 o più / Marchi distruggila.
+# co/d87_09
+112,195,290,234 Bw|Tattica
+90,261,310,296 Bk|Colpo Caricato
+24,312,378,418 N|Questo Round tutti i tiri delle / Baliste distruggono il bersaglio / con 2 o più Marchi.

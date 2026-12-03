@@ -1,0 +1,33 @@
+# co/d87_10
+86,166,306,206 Bw|Tattica
+70,231,330,264 Bk|Calderoni d'Olio
+60,278,342,348 N|Spingi 1 Sarrukar / adiacente a un Muro.
+22,486,382,586 N|Se è un'Unità d'Assalto: / tira un dado rosso; con 3 o più / Marchi distruggila.
+# co/d87_11
+86,198,306,236 Bw|Muro
+40,260,360,298 Bk|Perimetro Rinforzato
+26,330,376,372 N|Migliora 2 Muri una volta.
+# co/d87_12
+86,198,306,236 Bw|Speciale
+30,260,370,298 Bk|Patrocinio Imperiale
+30,316,372,386 N|L'Alleanza ottiene 2 PR / per giocatore.
+60,516,340,575 I|(Costo: ogni giocatore / scarta 1 Gemma.)
+# co/d87_13
+86,198,306,236 Bw|Muro
+20,260,380,298 Bk|Doppio Avanzamento
+26,330,376,372 N|Migliora 1 Muro due volte.
+# co/d87_14
+86,198,306,236 Bw|Muro
+40,252,362,290 Bk|Grande Costruzione
+40,306,362,338 N|Migliora 3 Muri.
+40,340,362,374 I|(Anche lo stesso Muro.)
+24,518,376,578 I|(Costo: riduci i PR di 9 e ogni / giocatore esaurisce 1 Popolazione.)
+# co/d87_15
+86,198,306,236 Bw|Muro
+40,259,362,296 Bk|Arte della Fortificazione
+32,316,372,386 N|Migliora 1 Muro e ottieni / 3 Fortificazioni.
+32,386,372,422 I|(Ripartite tra i giocatori.)
+# co/d87_16
+86,198,306,236 Bw|Muro
+40,259,362,296 Bk|Avanzamento del Muro
+40,330,362,370 N|Migliora 1 Muro.

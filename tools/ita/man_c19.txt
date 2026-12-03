@@ -1,0 +1,29 @@
+# c/d29_08
+51,26,351,51 Mk|Abilità del Clan Ender
+73,58,328,83 Mk|Banchetto della Vittoria
+38,88,358,206 N|Ogni volta che vinci un attacco o completi una Carovana senza danni, puoi scartare Autorità quante vuoi e recuperare altrettanta Popolazione.
+54,240,348,266 Mk|Reclutare Boschivi
+28,271,368,413 N|Nella fase Azioni, fino a tre volte per partita, puoi esaurire 1 Popolazione e scartare 2 Autorità per aggiungere al tuo Esercito un'Unità di Berserker dei Boschi o di Lancieri dei Boschi.
+131,443,271,470 Mk|Silvicoltura
+33,475,364,566 N|Tutte le volte che vuoi, nella fase Costruzione o Azioni, puoi scartare 1 Autorità per ottenere 1 Materiale e 1 Argento.
+# c/d29_09
+92,30,312,88 Mk|Inizio con il / Clan Ender
+29,96,369,173 N|Metti il Pannello di Comando fra la Provincia Esercito e il Tracciato del Regno.
+142,341,297,368 Mk|Autorità
+35,373,364,578 N|A ogni Raccolto finale ottieni 1 Autorità. Puoi tenere fino a 6 gettoni Autorità in fondo al Pannello di Comando e spenderli per vari effetti, come Banchetto della Vittoria, Reclutare Boschivi o Silvicoltura.
+# c/d29_10
+=BERS
+# c/d29_11
+=BERS
+# c/d29_12
+=BERS
+# c/d30_00
+107,351,292,376 Mk|Araldo del Clan
+30,381,369,431 N|Puoi mettere qui la tua Postura di Lavoro / per ottenere 1 Autorità e 1 Argento.
+55,511,352,586 N|Una volta per partita risolvi il Banchetto della Vittoria ignorandone i requisiti.
+# c/d31_00
+83,301,318,326 Mk|Tattiche d'Imboscata
+36,331,360,376 N|L'azione Silvicoltura ti dà anche / 1 gettone Determinazione.
+26,464,373,591 N|Dopo la tua prossima Vittoria contro una Minaccia Incombente, mettila nel Territorio. Puoi scartarla per soddisfare un requisito (non Chiave di Volta) per migliorare una Provincia.
+# c/d32_00
+=BERS

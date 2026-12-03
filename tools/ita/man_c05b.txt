@@ -1,0 +1,51 @@
+# c/d05_27
+TS|Cava
+TI|Caserma
+# c/d05_28
+TS|Avamposto di Razzia
+62,236,267,258 Mk|Ripresa Rapida
+32,263,307,366 N|Quando entra nel tuo Territorio, sposta fino a 3 Unità dalla Coda al tuo Esercito.
+TI|Campo di Grano
+# c/d05_29
+TS140|Nucleo Rinforzato
+38,240,363,266 Mk|Costruisci il Rinforzo
+TI140|Città
+# c/d05_30
+TS140|Fondamenta Rinforzate
+39,243,364,265 Mk|Costruisci il Rinforzo
+TI140|Città
+# c/d05_31
+=CAP Risorse
+# c/d05_32
+TS|Tempio dei Serpens
+100,236,299,256 Mk|Terra Sacra
+44,261,357,311 N|Quando entra nel tuo Territorio, recuperi 1 Popolazione e ottieni:
+TI|Maniero
+# c/d05_33
+180,28,336,56 Bswp24|Spadaccini
+TI|Campo di Grano
+# c/d05_34
+180,28,336,56 Bswp24|Spadaccini
+TI155|Picchieri
+# c/d05_35
+180,28,336,56 Bswp24|Spadaccini
+TI|Città
+# c/d05_36
+=CAP Borgo
+# c/d05_37
+TS|Cacciatore di Tesori
+63,236,335,256 Mk|Spedizione Ambiziosa
+91,261,308,311 N|Quando entra nel tuo / Territorio, ottieni:
+TI|Campo di Grano
+# c/d05_38
+TS|Mulino ad Acqua
+49,243,332,265 Mk|Costruisci il Mulino
+TI|Città
+# c/d06_00
+=REL Risorse
+# c/d07_00
+=REL Influenza
+# c/d08_00
+=REL Esercito
+# c/d09_00
+=REL Agricoltura

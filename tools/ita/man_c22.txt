@@ -1,0 +1,30 @@
+# c/d34_15
+322,163,385,196 BF|PV
+316,344,373,358 Bw|MINACCIA
+# c/d34_16
+322,163,385,196 BF|PV
+316,344,373,358 Bw|MINACCIA
+# c/d35_00
+118,371,278,396 Mk|Tesoriera
+40,408,356,433 N|Parti con 1 Fortuna del Caveau.
+78,460,286,483 N|Puoi usare l'Atto:
+56,508,343,578 I|Consiglio: vedi la carta 'Inizio con Casa Lorian' per la preparazione.
+# c/d36_00
+104,358,296,383 Mk|Conio di Monete
+56,390,342,440 N|Puoi Depositare Oro scartando / 4 Oro invece di 5.
+# c/d37_00
+182,28,370,55 Bswp22|Cavaliere Dorato
+51,219,354,246 Mk|Presenza Ispiratrice
+39,251,356,328 N|Il dado di un'Unità migliora di un grado quando attacca o difende con il Cavaliere Dorato.
+# c/d38_00
+92,31,304,91 Mk|Inizio con la / Gilda Kihleed
+32,94,367,146 N|Metti il Pannello Mercato fra i tuoi / due pannelli del Tracciato del Regno.
+32,276,367,376 N|Mescola le tue carte Mercato e mettile coperte nello spazio in cima al Pannello di Comando. Poi rivela una carta Mercato.
+94,408,304,433 Mk|Carte Mercato
+47,444,352,518 N|A ogni Raccolto finale rivela una carta Mercato (dalla cima del mazzo Mercato).
+# c/d39_00
+78,381,318,408 Mk|Servo da Lavoro
+40,409,360,508 N|Una volta per Round puoi esaurire 1 Popolazione per ottenere 2 Materiali e 1 Oro nella fase Costruzione o Azioni.
+# c/d39_01
+89,381,339,408 Mk|Padrone dei Servi
+39,409,362,508 N|Una volta per Round puoi esaurire 1 Popolazione per ottenere 3 Materiali e 1 Oro nella fase Costruzione o Azioni.

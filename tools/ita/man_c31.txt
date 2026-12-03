@@ -1,0 +1,29 @@
+# c/d64_05
+31,26,371,58 TwF|Prova di Forza
+28,393,371,548 N|La prima volta che un giocatore vince una Campagna, ottiene questa carta nel suo Entroterra. / Vincendo una Campagna contro chi la possiede, la si ruba oltre al premio scelto.
+# c/d64_06
+59,28,342,58 TwF|Domanda di Provviste
+37,443,367,568 BwF|Risolvendo la Carovana, un giocatore può scartarne 2 Provviste per ottenere 2 Oro e 1 Argento.
+# c/d64_07
+61,26,356,58 TwF|Trattato Carovaniero
+128,358,348,466 BwF|Risolvendo una Carovana senza danni, scartane tutte le Risorse per ottenere:
+63,486,153,508 IF|Alleanza
+218,486,350,508 IF|Accordo Commerciale
+# c/d64_08
+62,26,329,58 TwF|Trattato Carovaniero
+126,358,349,466 BwF|Risolvendo una Carovana senza danni, scartane tutte le Risorse per ottenere:
+62,486,152,508 IF|Alleanza
+217,486,352,508 IF|Accordo Commerciale
+# c/d65_00
+=LT Fortezza
+# c/d65_01
+=LT Roccaforte
+# c/d65_02
+=LTS Signore della Guerra
+# c/d65_03
+69,26,339,58 TwF|Mercato delle Gemme
+32,91,364,151 BwF|Scarta monete per ottenere Gemme / (una volta per partita, a giocatore):
+54,166,341,214 BwF|Non usabile durante la / Cerimonia dei Serpens.
+49,241,124,291 BwF|Anno / 7
+166,241,244,291 BwF|Anno / 8 - 9
+282,241,359,291 BwF|Anno / 10 - 12

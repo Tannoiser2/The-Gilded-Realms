@@ -1,0 +1,33 @@
+# c/d76_00
+=Q
+116,33,266,66 Bw|Risorse
+26,90,74,108 Nw|Ottieni:
+60,240,340,273 B|Colonia Commerciale
+48,283,351,353 N|La tua Provincia Risorse è almeno di livello II e la tua Provincia Borgo almeno di livello I.
+36,373,160,398 Bw|Risorse
+208,373,326,398 Bw|Borgo
+28,420,259,468 N|Hai almeno due gettoni / Rotta Commerciale.
+# c/d77_00
+140,26,260,56 B|Massiccia
+97,60,304,98 T|Invasione
+87,118,312,143 B|Solo partita Normale:
+50,148,347,206 Nw|Se in quest'Era ci sono state 2 Invasioni, / ripesca la carta Finale.
+95,354,305,385 B|Aggiungi alla Minaccia:
+# c/d78_00
+36,26,371,58 TwF|Tributo Imperiale
+43,88,353,143 BwF|Puoi esaurire 1 Popolazione / per ottenere 4 Gemme:
+45,381,356,465 BwF|Se lo fai, nel Raccolto finale raccogli solo i bonus di Postura e di Fazione.
+# c/d79_00
+64,30,336,70 TwF|Terremoto
+72,78,324,168 BwF|Dopo il Raccolto finale, la / Cerimonia dei Serpens / cambia così:
+69,208,344,233 M|Le carte NON avanzano
+116,296,307,320 Mw|Fase Azioni
+102,540,249,573 T|Conta i PV
+# c/d80_00
+58,31,331,61 B|Ultimo Evento dell'Anno
+61,76,338,129 N|Dopo il Raccolto finale segui / i passi qui sotto.
+84,186,326,231 M|Tutte le carte avanzano / nel Territorio
+85,274,310,298 M|Fase Azioni bonus
+116,314,308,341 Mw|Fase Azioni
+111,366,308,386 M|Puoi convertire
+75,501,360,580 T|Conta i / Punti Vittoria

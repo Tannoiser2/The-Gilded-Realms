@@ -1,0 +1,69 @@
+# c/d25_00
+71,348,321,373 Mk|Loggia dei Mercanti
+34,380,359,506 N|Nella fase Costruzione o Azioni di ogni Round devi scartare le carte Mercato scoperte e per ognuna ottenere 1 Argento o risolvere l'effetto di livello S della carta.
+# c/d25_01
+82,348,312,373 Mk|Sala dei Mercanti
+35,380,359,506 N|Nella fase Costruzione o Azioni di ogni Round devi scartare le carte Mercato scoperte e per ognuna ottenere 1 Argento o risolvere l'effetto di livello S/I della carta.
+# c/d25_02
+76,348,318,373 Mk|Gilda dei Mercanti
+35,380,360,506 N|Nella fase Costruzione o Azioni di ogni Round devi scartare le carte Mercato scoperte e per ognuna ottenere 1 Argento o risolvere l'effetto di livello S/I/II della carta.
+# c/d25_03
+112,423,304,448 Mk|Guardia Mercantile
+66,454,341,523 N|Quando Idris Kassab difende, fornisce un dado rosso invece di uno verde.
+# c/d25_04
+81,341,321,366 Mk|Cacciatore di Fortuna
+31,374,361,448 N|A ogni Raccolto finale rivela 1 carta Mercato in più, poi scegli e scarta una carta Mercato scoperta.
+28,471,366,571 N|Una volta per partita, nel Raccolto finale, puoi tenere entrambe le carte pescate con il primo effetto e usarle tutte e due nel Round successivo.
+# c/d25_05
+112,366,289,391 Mk|Mediatrice di Gemme
+79,406,247,431 N|Ottieni subito:
+47,454,352,531 N|Dopo aver completato una Carovana, ottieni 1 Gemma, poi 1 Argento per ogni Gemma che possiedi.
+# c/d25_06
+35,323,368,349 Mk|Mercante dell'Entroterra
+35,356,368,431 N|Una volta per partita, in una fase Costruzione: pesca 3 Imprese, poi puoi Costruire un'Impresa.
+115,529,360,579 N|Il tuo Entroterra può / tenere 3 Imprese in più.
+# c/d25_07
+134,366,269,391 Mk|Investitrice
+116,396,284,421 N|Ottieni subito:
+107,524,201,549 N|Hai:
+212,521,292,551 B|-1 PV
+# c/d25_08
+91,30,306,88 Mk|Inizio con la / Gilda Kihleed
+51,96,349,173 N|Metti il tuo Pannello di Comando fra la Provincia Esercito e il Tracciato del Regno.
+31,303,368,403 N|Mescola le tue carte Mercato e mettile coperte nello spazio in cima al Pannello di Comando. Rivela una carta Mercato.
+94,443,306,468 Mk|Carte Mercato
+46,478,354,553 N|A ogni Raccolto finale rivela una carta Mercato (dalla cima del mazzo Mercato).
+# c/d25_09
+110,28,290,54 Bw|Carta Mercato
+92,206,302,233 Mk|Giro di Scommesse
+40,236,316,313 N|Scarta 1 Oro per tirare i dadi / qui sotto. Con 4 o più Marchi / ottieni 5 Oro.
+# c/d25_10
+110,28,290,54 Bw|Carta Mercato
+96,203,300,228 Mk|Ordine all'Ingrosso
+55,233,343,258 N|Scarta monete per avere Materiali:
+# c/d25_11
+110,28,290,54 Bw|Carta Mercato
+96,203,300,228 Mk|Ordine all'Ingrosso
+60,233,340,258 N|Scarta monete per avere Provviste:
+# c/d25_12
+110,28,290,54 Bw|Carta Mercato
+104,206,291,231 Mk|Commissione
+48,236,344,311 N|Nella fase Costruzione scarta l'Oro indicato qui sotto per Costruire un'Impresa.
+# c/d25_13
+110,28,290,54 Bw|Carta Mercato
+67,208,330,234 Mk|Scambio di Idee
+30,241,367,291 N|Ignora il costo in Oro quando Compri una Conoscenza del livello qui sotto:
+140,349,256,374 N|Livello I.
+140,439,256,464 N|Livello II.
+140,529,256,554 N|Livello III.
+# c/d25_14
+110,28,290,54 Bw|Carta Mercato
+103,204,293,231 Mk|Tagliatori di Gemme
+66,281,325,301 N|Scarta 1 Oro per avere 1 Gemma.
+136,429,192,449 N|Ottieni:
+111,534,167,552 N|Ottieni:
+# c/d25_15
+110,28,290,54 Bw|Carta Mercato
+104,204,289,231 Mk|Assumi Manodopera
+32,239,364,261 N|Scarta monete per recuperare Popolazione:
+132,516,185,536 N|Ottieni:

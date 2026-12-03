@@ -1,0 +1,41 @@
+# c/d21_13
+=Q
+116,33,258,66 Bw|Borgo
+26,90,74,108 Nw|Ottieni:
+88,243,318,276 B|Colonia Facoltosa
+74,286,326,333 N|La tua Provincia Agricoltura / è almeno di livello II.
+96,355,266,388 Bw|Agricoltura
+40,430,78,450 N|Compra:
+146,428,266,448 Mk|Comprare Merci
+# c/d22_00
+=Q
+115,33,267,66 Bw|Risorse
+26,90,72,108 Nw|Ottieni:
+97,240,307,276 B|Colonia Artigiana
+47,283,352,353 N|La tua Provincia Risorse è almeno di livello II e la tua Provincia Borgo almeno di livello I.
+49,375,162,400 Bw|Risorse
+219,375,337,400 Bw|Borgo
+25,420,259,468 N|Hai almeno due gettoni / Rotta Commerciale.
+# c/d23_00
+96,33,293,106 B|I Sarrukar / avanzano!
+50,323,346,373 B|Vittoria di Pirro
+140,426,343,478 N|Puoi rimuovere una / Minaccia Incombente.
+140,503,343,528 N|(Senza ottenere il premio).
+# c/d23_01
+80,58,310,98 B|Aiuto dei Serpens
+30,298,358,350 N|Metti questa carta in Coda, posizione 3. / Quando entra nel Territorio, scartala e ottieni:
+50,518,350,568 I|Puoi Accelerare questa carta / come faresti con un'Unità.
+# c/d23_02
+116,36,281,116 B|Vittoria / dei Serpens!
+# c/d23_03
+90,31,300,114 B|Minaccia / Implacabile
+120,331,275,366 B|Sfida
+100,404,292,449 N|Se questa carta fa scattare / l'Ultima Resistenza, ottieni:
+104,466,290,493 B|Tiro di Difesa
+# c/d23_04
+100,31,286,114 B|Stallo / al Fronte
+# c/d23_05
+96,34,292,106 B|I Sarrukar / avanzano!
+119,331,289,366 B|Sfida
+100,404,292,449 N|Se questa carta fa scattare / l'Ultima Resistenza, ottieni:
+104,466,290,493 B|Tiro di Difesa

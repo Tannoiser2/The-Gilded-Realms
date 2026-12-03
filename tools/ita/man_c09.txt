@@ -1,0 +1,54 @@
+# c/d18_08
+=LTS Signore della Guerra
+# c/d19_00
+=LTS Signore della Guerra
+# c/d20_00
+76,26,356,54 T|Festa dei Serpens
+1 I|Contribuisci alla / Festa.
+46,173,353,236 B|Tutte le volte che vuole, / ogni giocatore può:
+5 B|Esaurire
+6 B|per ottenere
+# c/d21_00
+=Q
+114,33,284,66 Bw|Agricoltura
+26,90,74,108 Nw|Ottieni:
+89,243,309,276 B|Regno Agrario
+74,286,326,333 N|La tua Provincia Agricoltura / è almeno di livello III.
+97,356,259,388 Bw|Agricoltura
+39,430,76,450 N|Compra:
+144,430,264,450 Mk|Contadini
+# c/d21_01
+=Q
+116,29,256,66 Bw|Borgo
+26,89,71,108 Nw|Ottieni:
+86,243,328,274 B|Regno degli Architetti
+78,286,321,331 N|La tua Provincia Risorse / è almeno di livello I.
+103,354,258,388 Bw|Risorse
+38,431,76,451 N|Compra:
+161,426,264,461 Mk|Arte / Muraria
+# c/d21_02
+=Q
+117,31,282,66 Bw|Agricoltura
+26,89,72,108 Nw|Ottieni:
+79,243,339,274 B|Regno Aristocratico
+39,326,77,348 N|Compra:
+162,321,252,358 Mk|Prevedere / il Futuro
+39,412,77,434 N|Compra:
+150,408,264,443 Mk|Coltivazione
+# c/d21_03
+=Q
+116,31,268,66 Bw|Risorse
+23,89,73,108 Nw|Ottieni:
+96,233,305,266 B|Colonia Artigiana
+53,273,343,371 N|La tua Provincia Risorse è almeno di livello II. / La tua Provincia Borgo è almeno di livello I.
+48,383,160,409 Bw|Risorse
+220,383,326,409 Bw|Borgo
+25,426,258,473 N|Hai almeno due gettoni / Rotta Commerciale.
+# c/d21_04
+=Q
+26,41,74,59 Nw|Ottieni:
+114,31,232,66 Bw|Esercito
+39,243,364,274 B|Regno Temprato
+39,306,76,326 N|Compra:
+169,296,254,336 Mk|Tiro / d'Attacco
+44,356,359,378 N|Conduci 2 Campagne in un Round.

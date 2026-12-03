@@ -1,0 +1,41 @@
+# c/d25_16
+110,28,290,54 Bw|Carta Mercato
+62,203,334,230 Mk|Assumi Mercenari
+28,236,364,261 N|Scarta monete per avere Determinazione:
+126,519,185,541 N|Ottieni:
+# c/d25_17
+110,28,290,54 Bw|Carta Mercato
+62,203,332,230 Mk|Mercato Aperto
+58,233,334,258 N|Pesca Imprese in più:
+# c/d25_18
+110,28,290,54 Bw|Carta Mercato
+110,206,280,236 Mk|Voci
+64,292,328,316 N|Prevedi 1 Evento dell'Anno.
+64,386,328,410 N|Prevedi 2 Eventi dell'Anno.
+64,484,328,508 N|Prevedi 3 Eventi dell'Anno.
+# c/d25_19
+110,28,290,54 Bw|Carta Mercato
+58,203,340,230 Mk|Occasione di Scambio
+30,233,368,258 N|Scarta Materiali per un premio:
+# c/d25_20
+110,28,290,54 Bw|Carta Mercato
+58,203,340,230 Mk|Occasione di Scambio
+40,233,360,258 N|Scarta Provviste per un premio:
+# c/d26_00
+110,28,290,54 Bw|Carta Mercato
+100,203,293,230 Mk|Assumi Manodopera
+32,239,364,261 N|Scarta monete per recuperare Popolazione:
+128,516,184,536 N|Ottieni:
+# c/d27_00
+88,32,306,90 Mk|Inizio con il / Clan Ender
+60,94,334,172 N|Metti il Pannello di Comando fra i tuoi due pannelli del Tracciato del Regno.
+140,346,340,376 Mk|Autorità
+33,380,363,575 N|A ogni Raccolto finale ottieni 1 Autorità. Puoi tenere fino a 6 gettoni Autorità in fondo al Pannello di Comando e spenderli per vari effetti, come Banchetto della Vittoria, Reclutare Boschivi o Silvicoltura.
+# c/d28_00
+44,24,352,52 Mk|Abilità del Clan Ender
+70,56,326,84 Mk|Banchetto della Vittoria
+36,88,360,206 N|Ogni volta che vinci un attacco o completi una Carovana senza danni, puoi scartare 3 Autorità e recuperare 2 Popolazione, tutte le volte che vuoi.
+54,240,346,266 Mk|Reclutare Boschivi
+32,272,366,412 N|Nella fase Azioni, fino a tre volte per partita, puoi esaurire 1 Popolazione e scartare 2 Autorità per aggiungere al tuo Esercito un'Unità di Berserker dei Boschi o di Picchieri dei Boschi.
+110,444,290,470 Mk|Silvicoltura
+32,476,366,564 N|Tutte le volte che vuoi, nella fase Costruzione o Azioni, puoi scartare 1 Autorità per ottenere 1 Materiale e 1 Argento.

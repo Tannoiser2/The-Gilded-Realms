@@ -1,0 +1,53 @@
+# c/d73_05
+154,26,251,58 B|Pesante
+96,60,306,98 T|Invasione
+95,224,305,253 B|Aggiungi alla Minaccia:
+=PROM
+# c/d73_06
+35,26,370,58 TwF|Tributo Imperiale
+57,98,337,153 BwF|Puoi ottenere le Gemme / qui sotto:
+45,268,181,290 BF|Anno 7 - 8
+231,268,341,290 BF|Anno 9+
+52,328,347,430 BwF|Se lo fai, perdi tutta la rendita tranne i bonus di Postura e di Fazione nel Raccolto finale di quest'Anno.
+# c/d73_07
+96,23,306,63 T|Invasione
+95,224,305,253 B|Aggiungi alla Minaccia:
+=PROM
+# c/d73_08
+39,28,362,60 T|Anno Produttivo
+72,133,329,163 BF|Bonus della Postura:
+136,413,264,443 BF|Ottieni anche:
+225,528,333,563 Mw|Prevedi il / prossimo Anno
+# c/d74_00
+=Q
+116,31,281,66 Bw|Agricoltura
+26,89,74,108 Nw|Ottieni:
+91,243,311,274 B|Regno Agrario
+74,284,326,331 N|La tua Provincia Agricoltura / è almeno di livello III.
+96,354,270,388 Bw|Agricoltura
+38,431,76,451 N|Compra:
+146,431,266,451 Mk|Contadini
+# c/d74_01
+=Q
+117,31,257,66 Bw|Borgo
+26,89,72,108 Nw|Ottieni:
+87,243,329,274 B|Regno degli Architetti
+79,284,320,331 N|La tua Provincia Risorse / è almeno di livello I.
+105,354,257,388 Bw|Risorse
+42,431,79,451 N|Compra:
+164,426,264,463 Mk|Arte / Muraria
+# c/d74_02
+=Q
+28,39,76,58 Nw|Ottieni:
+116,31,231,66 Bw|Esercito
+40,243,365,274 B|Regno Temprato
+38,306,78,326 N|Compra:
+175,296,253,334 Mk|Tiro / d'Attacco
+43,356,360,378 N|Conduci 2 Campagne in un Round.
+# c/d74_03
+=Q
+114,31,259,66 Bw|Borgo
+26,89,74,108 Nw|Ottieni:
+109,243,289,276 B|Città Operosa
+82,296,319,343 N|La tua Provincia Borgo / è almeno di livello III.
+109,373,254,406 Bw|Borgo

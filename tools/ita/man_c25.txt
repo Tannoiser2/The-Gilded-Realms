@@ -1,0 +1,28 @@
+# c/d42_06
+106,335,288,361 Mk|Mente Occulta
+39,366,361,416 N|Il tuo Rango e la tua Reputazione / sono ora i più alti fra tutti.
+33,438,368,486 I|In Solitario puoi sempre guardare / la prima carta del mazzo del Fronte.
+44,508,353,583 N|Una volta per partita, nella fase Azioni, puoi scartare 3 Oro per ottenere una Conoscenza di livello III.
+# c/d42_07
+52,313,344,338 Mk|Ultimi Preparativi
+82,346,317,393 N|A ogni Raccolto finale / Silvana ottiene:
+34,483,365,581 N|In una fase Costruzione o Azioni puoi prendere tutte le Risorse su questa carta. Dopo, la carta non ne accumula più.
+# c/d42_08
+33,26,366,56 Tw|Velo: Oscurità
+# c/d42_09
+59,26,336,56 Tw|Velo: Caos
+47,78,361,130 N|Emberfall ottiene 1 Determinazione / quando scarta questa carta.
+# c/d42_10
+54,26,346,56 Tw|Velo: Enigma
+64,76,336,126 N|Solo chi gioca Emberfall può / Prevedere questo Evento dell'Anno.
+76,149,336,199 N|In Solitario ignora l'"Assalto / Diretto" in questo Round.
+# c/d42_11
+150,30,262,58 Bswp22|Cultisti
+137,236,260,261 Mk|Fanatici
+42,266,357,343 N|Quando i Cultisti tirano in difesa, per ogni due Stenti che hai il risultato ottiene:
+50,418,349,521 N|In un'Invasione, se i Cultisti difendono, mettili in posizione 3 della Coda; la loro difesa è pari ai tuoi Stenti.
+# c/d42_12
+33,26,366,56 Tw|Velo: Oscurità
+# c/d42_13
+59,26,336,56 Tw|Velo: Caos
+47,78,361,130 N|Emberfall ottiene 1 Determinazione / quando scarta questa carta.

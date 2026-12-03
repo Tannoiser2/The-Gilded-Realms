@@ -1,0 +1,70 @@
+# c/d21_05
+=Q
+116,33,231,66 Bw|Esercito
+26,90,74,108 Nw|Ottieni:
+104,238,302,268 B|Regno Indomito
+58,273,341,320 N|La tua Provincia Risorse / è almeno di livello I.
+133,330,244,356 Bw|Risorse
+56,383,94,403 N|Compra:
+161,380,236,410 Mk|Parata della / Vittoria
+84,431,266,475 N|Hai almeno 3 / Fortificazioni.
+# c/d21_06
+=Q
+115,33,267,66 Bw|Risorse
+26,90,72,108 Nw|Ottieni:
+92,240,315,273 B|Colonia Fortificata
+42,305,80,325 N|Compra:
+164,298,264,338 Mk|Torri di / Guardia
+42,378,80,398 N|Compra:
+152,373,274,410 Mk|Forti / Rinforzati
+82,433,262,478 N|Hai almeno 5 / Fortificazioni.
+# c/d21_07
+=Q
+116,33,256,66 Bw|Influenza
+25,90,73,108 Nw|Ottieni:
+106,243,298,276 B|Machiavellico
+38,358,78,378 N|Compra:
+163,351,256,388 Mk|Reclutare un / Consigliere
+# c/d21_08
+=Q
+114,33,259,66 Bw|Borgo
+26,90,74,108 Nw|Ottieni:
+84,243,329,276 B|Colonia Mercantile
+82,298,319,343 N|La tua Provincia Borgo / è almeno di livello III.
+109,373,252,406 Bw|Borgo
+# c/d21_09
+=Q
+116,32,281,66 Bw|Agricoltura
+26,89,74,108 Nw|Ottieni:
+73,243,336,274 B|Forza dei Contadini
+93,284,308,331 N|La tua Provincia Esercito / è almeno di livello I.
+136,354,256,388 Bw|Esercito
+38,429,76,451 N|Compra:
+176,426,251,446 Mk|Milizia
+# c/d21_10
+115,24,255,56 Bw|Influenza
+115,76,232,108 Bw|Esercito
+26,89,74,108 Nw|Ottieni:
+64,168,350,216 Nw|Al posto dell'Artigiano dei Serpens / parti con una Cavalleria dei Serpens.
+150,243,252,268 Bw|Missione
+82,289,332,324 B|Impero Virtuoso
+42,344,357,366 N|Conduci 3 Campagne in un Round.
+80,493,322,513 Mk|Premio di fine Era
+# c/d21_11
+=Q
+116,32,268,66 Bw|Risorse
+25,89,73,108 Nw|Ottieni:
+78,243,333,274 B|Società in Espansione
+40,323,80,343 N|Compra:
+173,316,248,338 Mk|Gru
+178,341,253,356 Nw|Risorse
+70,391,330,436 N|Fai la 'Costruzione Extra' / 3 volte in un Round.
+# c/d21_12
+=Q
+114,32,267,66 Bw|Risorse
+26,89,74,108 Nw|Ottieni:
+52,243,359,276 B|Società dei Tagliapietre
+41,323,79,343 N|Compra:
+159,318,259,353 Mk|Case a / Schiera
+41,411,79,431 N|Compra:
+147,406,269,441 Mk|Entroterra / Esteso

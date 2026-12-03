@@ -1,0 +1,50 @@
+# co/d24_00
+TS|Cacciatore di Tesori
+66,228,334,253 Mk|Spedizione Ambiziosa
+38,258,363,383 N|Quando entra nel tuo Territorio, per ogni Impresa nel tuo Entroterra ottieni 1 Oro (2 Oro se è una Prosperità o una Chiave di Volta).
+TI|Campo di Grano
+# co/d27_00
+TS|Biblioteca
+77,236,317,258 Mk|Intuizioni Avanzate
+42,260,352,363 N|Quando entra nel tuo Territorio, ottieni una Conoscenza di livello I o II, ignorando requisiti e costo della Provincia.
+TI|Campo di Grano
+# co/d74_00
+46,26,343,56 B|Solo difficoltà Assediante:
+33,108,360,158 Nw|Sostituisci tutti i Guerrieri Sarrukar / con Assedianti Sarrukar a caso.
+150,178,246,210 B|Missione
+46,218,343,298 Nw|Ogni giocatore scarta la sua Missione. Se l'ha compiuta, ottiene il premio.
+70,326,278,358 B|Ottieni un Consigliere
+53,368,340,393 Nw|(Vedi Avanzamento del Regno)
+68,428,318,463 B|Solo partita Epica
+48,468,341,570 Nw|Aggiungi al mazzo le Imprese scartate e quelle dell'Era II non in gioco, poi mescolalo.
+# co/d75_00
+69,26,332,58 B|Ultimo Evento dell'Anno
+74,63,312,143 N|Dopo l'Evento dell'Anno e il / Raccolto finale segui / i passi qui sotto.
+82,183,326,230 M|Tutte le carte avanzano / nel Territorio
+109,268,309,290 M|Fase Azioni bonus
+114,306,309,333 Mw|Fase Azioni
+97,353,232,400 M|Non puoi / spendere PR
+109,408,309,428 M|Puoi convertire
+74,518,336,588 T|Conta i / Punti Vittoria
+# co/d76_00
+96,36,301,71 B|Ottieni un Consigliere
+61,74,331,176 Nw|Ogni giocatore ottiene un Consigliere o un Comandante a scelta della sua Fazione.
+66,288,329,324 B|Arrivano le Catapulte
+54,331,341,438 Nw|Con difficoltà Normale (N) appare una Catapulta. Con Difficile o Assediante (H) ne appare un'altra.
+# co/d80_00
+70,24,335,56 T|Decreto Civile
+80,84,325,111 B|Ogni giocatore decide:
+90,121,141,141 IF|Tassa
+240,121,330,141 IF|Raccogli
+95,324,307,351 B|L'Alleanza ottiene anche:
+# co/d80_01
+70,24,336,56 T|Decreto Civile
+80,84,325,111 B|Ogni giocatore decide:
+70,121,160,141 IF|Esplora
+240,121,330,141 IF|Raccogli
+30,171,92,194 Nw|Ottieni:
+96,324,308,351 B|L'Alleanza ottiene anche:
+# co/d80_02
+99,22,304,61 T|Invasione
+106,198,314,234 Bw|Aggiungi alla Minaccia:
+104,436,224,464 B|Tutti i giocatori

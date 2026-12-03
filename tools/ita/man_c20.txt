@@ -1,0 +1,35 @@
+# c/d33_00
+91,28,306,83 Mk|Inizio con / Casa Lorian
+31,91,366,138 N|Metti il Pannello del Caveau fra i tuoi / due pannelli del Tracciato del Regno.
+106,256,328,281 Mk|Fortuna del Caveau
+28,288,369,360 N|Impila le sei carte Caveau in fondo al Pannello del Caveau, con "1 Fortuna" scoperta in cima.
+126,433,318,458 Mk|Deposita Oro
+34,463,364,578 N|Tutte le volte che vuoi nella fase Azioni puoi scartare 5 Oro per ottenere 1 Fortuna (segnata con le carte Caveau) e ottenere: / 1 Popolazione / 1 Gemma / 2 Fortificazioni.
+# c/d34_00
+122,368,280,396 Mk|Tesoriera
+29,408,372,433 N|Parti con 1 Fortuna del Caveau.
+79,458,287,483 N|Puoi usare l'Atto:
+57,508,344,580 I|Consiglio: vedi la carta 'Inizio con Casa Lorian' per la preparazione.
+# c/d34_01
+108,361,293,388 Mk|Cancelliere
+76,408,246,433 N|Ottieni subito:
+50,480,266,505 N|Puoi usare gli Atti:
+# c/d34_02
+39,363,364,390 Mk|Dama di Casa Lorian
+79,411,249,436 N|Ottieni subito:
+39,483,254,508 N|Puoi usare gli Atti:
+# c/d34_03
+91,379,311,406 Mk|Custode del Caveau
+53,411,346,511 N|Quando difendi con Gideon Reinhart, aggiungi 1 Marchio al risultato per ogni 2 Fortune del Caveau che possiedi.
+# c/d34_04
+100,369,300,396 Mk|Artigiana del Vino
+57,414,222,439 N|Ottieni subito:
+24,468,377,521 N|Quando tiri i dadi della Carovana, sostituisci ogni dado delle Provviste con:
+# c/d34_05
+90,354,311,381 Mk|Esattore delle Tasse
+80,399,248,424 N|Ottieni subito:
+46,454,358,531 N|La tua Postura di Lavoro dà 1 Oro in più nel Raccolto finale se è sulla Provincia Borgo.
+133,551,213,574 Bw|Borgo
+# c/d34_06
+104,359,296,386 Mk|Conio di Monete
+56,391,342,441 N|Puoi Depositare Oro scartando / 4 Oro invece di 5.

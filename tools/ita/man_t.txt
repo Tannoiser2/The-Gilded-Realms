@@ -1,0 +1,54 @@
+# t/t23
+90,26,336,110 TkR34|Armi / d'Assedio
+100,124,242,192 Nk|Minaccia / Incombente
+# t/t24
+90,26,336,110 TkR34|Torri / di Guardia
+# t/t25
+90,26,336,110 TkR34|Tiro / di Difesa
+# t/t26
+90,26,336,110 TkR34|Parata della / Vittoria
+# t/t27
+90,26,336,74 TkR34|Gru
+146,82,306,114 Bw|Risorse
+# t/t28
+90,26,336,74 TkR34|Comprare Merci
+# t/t29
+90,26,336,74 TkR34|Contadini
+# t/t30
+90,26,336,110 TkR34|Entroterra / Esteso
+# t/t31
+90,26,336,110 TkR34|Case / a Schiera
+# t/t32
+90,26,336,70 TkR34|Tiro
+90,70,336,110 TkR34|d'Attacco
+# t/t33
+90,26,336,110 TkR34|Arte / Muraria
+# t/t34
+90,26,336,104 TkR34|Coltivazione
+# t/t35
+90,26,336,72 TkR34|Picchieri
+# t/t36
+90,26,336,72 TkR34|Milizia
+# t/t37
+90,26,336,110 TkR34|Costruire / un Jolly
+# t/t38
+90,26,336,72 TkR34|Cavalleria
+# t/t39
+90,26,336,110 TkR34|Reclutare un / Consigliere
+# t/t40
+90,26,336,110 TkR34|Forti / Rinforzati
+# t/t41
+90,26,336,110 TkR34|Prevedere / il Futuro
+238,160,338,200 Bk|Anni
+# t/t42
+90,26,336,72 TkR34|Università
+# t/t43
+106,26,336,76 TkR34|Birrificio
+# t/t44
+106,26,336,76 TkR34|Commercio / di Gemme
+# t/t45
+106,26,336,76 TkR34|Caverne
+# t/t46
+106,26,336,76 TkR34|Conquistatore
+# t/t47
+106,26,336,76 TkR34|Diplomazia

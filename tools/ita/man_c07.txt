@@ -1,0 +1,38 @@
+# c/d10_00
+=REL Borgo
+# c/d11_00
+TS|Gilda dei Costruttori
+42,236,295,258 Mk|Costruzione Rapida
+42,265,295,366 N|Quando entra nel tuo Territorio, sposta fino a 3 Edifici dalla Coda al Territorio.
+TI|Campo di Grano
+# c/d12_00
+158,28,270,56 Bswp22|Montanari
+113,240,288,263 Mk|Folla di Contadini
+33,268,360,368 N|Prima di tirare i dadi di questa Unità puoi esaurire 1 Popolazione per tirare un dado rosso. Se vinci, recuperi 1 Popolazione.
+180,28,336,56 Bswrp24|Spadaccini
+# c/d13_00
+TS|Gilda dei Pionieri
+102,236,294,258 Mk|Nuove Frontiere
+107,261,364,306 N|Il tuo Entroterra può tenere 1 Impresa in più.
+54,313,344,383 N|Quando entra nel tuo Territorio, ottieni i premi di fino a 2 delle tue Rotte Commerciali.
+TI|Campo di Grano
+# c/d14_00
+TS|Profeta
+38,236,361,258 Mk|Viaggio al Picco di Antares
+38,261,361,311 N|Quando entra nel tuo Territorio, Prevedi due Eventi dell'Anno.
+TI|Campo di Grano
+# c/d15_00
+TS|Avamposto di Razzia
+70,236,277,258 Mk|Ripresa Rapida
+32,264,307,368 N|Quando entra nel tuo Territorio, sposta fino a 3 Unità dalla Coda al tuo Esercito.
+TI|Campo di Grano
+# c/d16_00
+TS|Tempio dei Serpens
+98,236,298,258 Mk|Terra Sacra
+33,261,368,311 N|Quando entra nel tuo Territorio, recuperi 1 Popolazione e ottieni 1 Oro.
+TI|Maniero
+# c/d17_00
+TS|Biblioteca
+74,236,319,258 Mk|Intuizioni Avanzate
+44,261,354,366 N|Quando entra nel tuo Territorio, ottieni una Conoscenza di livello I o II, ignorando i requisiti della Provincia.
+TI|Campo di Grano

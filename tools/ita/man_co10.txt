@@ -1,0 +1,5 @@
+# co/d88_00
+86,196,306,234 Bw|Tattica
+80,261,320,296 Bk|Frecce Incendiarie
+60,312,340,348 N|Spingi 1 Sarrukar.
+22,486,382,582 N|Se è un Assediante Sarrukar: / tira un dado rosso; con 3 o più / Marchi giralo sul lato Guerriero.

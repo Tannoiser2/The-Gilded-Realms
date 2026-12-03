@@ -1,0 +1,22 @@
+# co/d81_00
+96,196,312,234 Bw|Aggiungi alla Minaccia:
+104,436,224,464 B|Tutti i giocatori
+99,22,304,61 T|Invasione
+# co/d81_01
+99,22,304,61 T|Invasione
+110,198,314,234 Bw|Aggiungi alla Minaccia:
+104,438,224,466 B|Tutti i giocatori
+# co/d81_02
+99,22,304,61 T|Invasione
+110,198,314,234 Bw|Aggiungi alla Minaccia:
+104,438,224,466 B|Tutti i giocatori
+# co/d81_03
+41,24,361,56 T|Anno Produttivo
+86,114,314,144 BF|Bonus della Postura:
+96,344,306,371 BF|L'Alleanza ottiene anche:
+242,419,335,451 MwF|Prevedi il / prossimo Anno
+# co/d81_04
+39,24,362,56 T|Anno Produttivo
+84,114,320,144 BF|Bonus della Postura:
+95,344,307,371 BF|L'Alleanza ottiene anche:
+241,419,336,451 MwF|Prevedi il / prossimo Anno

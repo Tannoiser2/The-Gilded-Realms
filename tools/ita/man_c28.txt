@@ -1,0 +1,30 @@
+# c/d57_00
+104,348,320,375 Mk|Riassegnazione
+33,378,366,476 N|Una volta per partita puoi scartare 2 Unità del tuo Esercito per soddisfare 4 requisiti Campo di Grano di un miglioramento di Provincia.
+# c/d58_00
+74,320,330,346 Mk|Spedizione di Ricognizione
+46,352,370,488 N|Una volta per Round, fino a tre volte per partita, puoi Prevedere l'Evento dell'Anno in corso (metti Provviste della banca su questa carta per contare gli usi rimasti).
+120,500,364,548 N|Il tuo Entroterra può / tenere 2 Imprese in più.
+# c/d59_00
+118,363,288,388 Mk|Speziale
+30,400,370,448 N|Recuperi 1 Popolazione, poi metti 4 / Provviste della banca su questa carta.
+50,530,350,578 N|Le Provviste su questa carta servono / solo ad Accelerare le Unità.
+# c/d60_00
+40,378,358,404 Mk|Generale Irascibile
+50,410,354,435 N|Ogni tiro di Velor Ulric ottiene:
+38,505,355,580 N|Raddoppia i premi delle Minacce Incombenti ottenuti con Velor Ulric (Gemme escluse).
+# c/d61_00
+54,368,346,394 Mk|Sapere Arcano
+38,461,361,541 N|Per la 2ª, 4ª, 6ª, 8ª e 10ª Conoscenza che ottieni o hai già, il Fronte arretra di 1.
+# c/d61_01
+24,360,376,386 Mk|Ingegnere delle Fortificazioni
+75,405,240,430 N|Ottieni subito:
+36,465,358,535 N|Dopo ogni Invasione in cui non subisci Danni, il Fronte arretra di 2.
+# c/d61_02
+55,370,345,396 Mk|Logistica di Guerra
+55,420,225,445 N|Ottieni subito:
+34,486,364,510 N|Quando completi una Carovana, ottieni:
+# c/d61_03
+64,358,336,384 Mk|Giustiziere Vigile
+110,384,290,409 N|Ottieni subito:
+28,486,370,588 N|Nell'Assalto Diretto o nell'Ultima Resistenza, quando tiri in difesa puoi tirare due dadi blu invece dei dadi delle tue Unità.

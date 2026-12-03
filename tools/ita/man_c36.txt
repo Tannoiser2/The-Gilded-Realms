@@ -1,0 +1,75 @@
+# c/d74_12
+=Q
+116,33,266,66 Bw|Risorse
+26,90,74,108 Nw|Ottieni:
+60,240,340,273 B|Colonia Commerciale
+48,283,351,353 N|La tua Provincia Risorse è almeno di livello II e la tua Provincia Borgo almeno di livello I.
+36,373,160,398 Bw|Risorse
+208,373,326,398 Bw|Borgo
+28,420,259,468 N|Hai almeno due gettoni / Rotta Commerciale.
+# c/d74_13
+=Q
+117,33,257,66 Bw|Borgo
+26,90,72,108 Nw|Ottieni:
+92,240,317,276 B|Colonia Facoltosa
+75,286,325,333 N|La tua Provincia Agricoltura / è almeno di livello II.
+97,355,262,388 Bw|Agricoltura
+42,430,80,450 N|Compra:
+147,428,267,448 Mk|Comprare Merci
+# c/d74_14
+=Q
+28,40,76,58 Nw|Ottieni:
+116,33,268,66 Bw|Risorse
+283,101,350,125 Mk|Entroterra / Esteso
+86,240,315,273 B|Regno di Frontiera
+76,278,325,325 N|La tua Provincia Agricoltura / è almeno di livello I.
+126,343,248,368 Bw|Agricoltura
+33,386,248,463 N|Hai almeno tre Imprese Prosperità nel Territorio.
+# c/d74_15
+26,40,74,58 Nw|Ottieni:
+116,33,284,66 Bw|Agricoltura
+29,163,364,188 Nw|Metti una Cavalleria dei Serpens in Coda, posizione 3.
+145,203,258,230 Bw|Missione
+74,243,327,276 B|Colonia dei Cavalieri
+39,280,359,378 N|Hai almeno tre Unità di tipo Cavalleria nell'Esercito e la tua Provincia Agricoltura è almeno di livello II.
+129,396,250,420 Bw|Agricoltura
+59,448,97,468 N|Compra:
+166,445,254,475 Mk|Cavalleria / Avanzata
+80,493,322,513 Mk|Premio di fine Era
+# c/d74_16
+116,26,266,54 Bw|Risorse
+116,74,231,108 Bw|Esercito
+28,89,74,108 Nw|Ottieni:
+150,243,252,268 Bw|Missione
+101,291,304,324 B|Maestro di Cava
+41,373,78,393 N|Compra:
+164,366,256,386 Mk|Caverne
+80,493,322,513 Mk|Premio di fine Era
+# c/d74_17
+=Q
+26,38,74,56 Nw|Ottieni:
+117,31,254,66 Bw|Influenza
+97,243,299,276 B|Corte Imperiale
+82,286,317,333 N|La tua Provincia Borgo / è almeno di livello I.
+109,351,252,383 Bw|Borgo
+39,429,80,449 N|Compra:
+149,426,264,446 Mk|Diplomazia
+# c/d74_18
+28,39,73,58 Nw|Ottieni:
+116,31,231,66 Bw|Esercito
+40,179,263,226 Nw|Una Rotta Commerciale qualsiasi / (senza attivarne il premio).
+150,253,252,278 Bw|Missione
+48,303,348,336 B|Regno dei Commerci Fortificati
+50,344,346,391 N|Le tue Province Agricoltura e Risorse / sono almeno di livello I.
+46,409,168,436 Bw|Agricoltura
+228,409,333,436 Bw|Risorse
+80,493,322,513 Mk|Premio di fine Era
+# c/d75_00
+=Q
+114,32,267,66 Bw|Risorse
+26,89,74,108 Nw|Ottieni:
+82,243,334,276 B|Società in Espansione
+41,323,81,343 N|Compra:
+174,316,249,338 Mk|Gru
+179,341,254,356 Nw|Risorse
+61,391,341,436 N|Fai la "Costruzione Extra" almeno / 3 volte in un Round.
