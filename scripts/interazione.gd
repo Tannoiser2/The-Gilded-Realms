@@ -5,7 +5,7 @@ class_name Interazione
 const SUGGERIMENTI := {
 	"costruisci": "Trascina un'Impresa dalla mano sulla Coda per costruirla; tocca ciò che è illuminato per le altre mosse.",
 	"azioni": "Tocca ciò che è illuminato: Province, Popolazione, Coda, Carovana, Tesoro. Trascina una Conoscenza sulla sua Provincia.",
-	"postura": "Trascina un segnalino: Lavoro su una Provincia illuminata, Difesa o Attacco sulla torre.",
+	"postura": "Trascina la torre: su una Provincia illuminata per il Lavoro, sull'Esercito per la Difesa, sul tabellone degli Eventi per l'Attacco. Oppure trascina un segnalino.",
 	"difesa": "Aggiungi Difesa: tocca un'Unità dell'Esercito, o la carta Esercito per usare una Fortificazione.",
 	"danni": "Paga i Danni toccando le risorse o le carte illuminate.",
 	"accelera": "Tocca l'Impresa della Coda da far avanzare.",
@@ -23,11 +23,12 @@ static func mappa(m, at: Dictionary) -> Dictionary:
 	var g: int = at["g"]
 	var pre := "g%d/" % g
 	var G: Dictionary = m.S["G"][g]
-	var r := {"zone": {}, "mano": [], "pulsanti": [], "scelta": []}
+	var r := {"zone": {}, "mano": [], "pulsanti": [], "scelta": [], "sorgenti": []}
 	var carte := {}
 	var posture := {}
 	var tipo: String = at["tipo"]
 	var gestiti := ["costruisci", "azioni", "postura", "accelera", "difesa", "danni", "entroterra", "scarta_carte", "campagne", "scegli_unita", "tiro", "bersaglio_balista"]
+	var torre := {"drop": "torre", "bersagli": {}, "ops": []}
 	if not gestiti.has(tipo):
 		r["scelta"] = range(at["op"].size())
 		return r
@@ -65,11 +66,16 @@ static func mappa(m, at: Dictionary) -> Dictionary:
 				var s: String = a.get("s", "")
 				if s == "lavoro" and a["dove"] in ["agr", "cit", "ris"]:
 					z = pre + "prov/" + a["dove"]
+					torre["bersagli"][z] = [i]
+					torre["ops"].append(i)
 					posture.get_or_add("lavoro", {"img": "t/t66", "titolo": "Lavoro", "drop": "postura", "bersagli": {}, "ops": [], "gettone": true})
 					posture["lavoro"]["bersagli"][z] = [i]
 					posture["lavoro"]["ops"].append(i)
 				elif s == "difesa" or s == "attacco":
 					z = pre + "torre"
+					var dove: String = pre + "esercito" if s == "difesa" else "tabellone"
+					torre["bersagli"][dove] = [i]
+					torre["ops"].append(i)
 					posture[s] = {"img": "t/t64" if s == "difesa" else "t/t65", "titolo": "Difesa" if s == "difesa" else "Attacco", "drop": "postura", "bersagli": {z: [i]}, "ops": [i], "gettone": true}
 			"accelera":
 				if a["i"] >= 0:
@@ -113,6 +119,8 @@ static func mappa(m, at: Dictionary) -> Dictionary:
 			r["pulsanti"].append(i)
 	for c in carte.values():
 		r["mano"].append(c)
+	if not torre["ops"].is_empty():
+		r["sorgenti"].append({"k": pre + "torre", "dati": torre})
 	for s in ["lavoro", "difesa", "attacco"]:
 		if posture.has(s):
 			r["mano"].append(posture[s])
@@ -125,7 +133,15 @@ static func mappa(m, at: Dictionary) -> Dictionary:
 
 static func filtra(r: Dictionary, solo: int) -> Dictionary:
 	## Tiene soltanto l'opzione indicata (la mossa guidata della partita guidata).
-	var f := {"zone": {}, "mano": [], "pulsanti": [], "scelta": []}
+	var f := {"zone": {}, "mano": [], "pulsanti": [], "scelta": [], "sorgenti": []}
+	for x in r.get("sorgenti", []):
+		if x["dati"]["ops"].has(solo):
+			var y: Dictionary = x.duplicate(true)
+			y["dati"]["ops"] = [solo]
+			for b in y["dati"]["bersagli"].keys():
+				if not y["dati"]["bersagli"][b].has(solo):
+					y["dati"]["bersagli"].erase(b)
+			f["sorgenti"].append(y)
 	for z in r["zone"]:
 		if r["zone"][z].has(solo):
 			f["zone"][z] = [solo]

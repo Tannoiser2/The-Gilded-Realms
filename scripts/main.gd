@@ -776,6 +776,7 @@ func _disegna_scelte() -> void:
 	UI.svuota(col_scelte)
 	UI.svuota(strato_tavolo)
 	tavolo.imposta_zone([])
+	tavolo.imposta_sorgenti([])
 	pannello_destro.visible = not ui_tavolo or tv
 	if ui_tavolo and not tv:
 		_disegna_tavolo_ui()
@@ -914,12 +915,13 @@ func _disegna_tavolo_ui() -> void:
 	var zone := {}
 	for k in mp["zone"]:
 		zone[k] = {"k": k, "drop": [], "forte": mp["zone"][k].has(tut_rec)}
-	for x in mp["mano"]:
+	for x in mp["mano"] + mp["sorgenti"].map(func(q): return q["dati"]):
 		for b in x["bersagli"]:
 			if not zone.has(b):
 				zone[b] = {"k": b, "drop": [], "forte": false, "solo_drop": true}
 			zone[b]["drop"].append(x["drop"])
 	tavolo.imposta_zone(zone.values())
+	tavolo.imposta_sorgenti(mp["sorgenti"])
 	# la mano in basso: carte e segnalini da trascinare o toccare
 	if not mp["mano"].is_empty():
 		var fila := HBoxContainer.new()
