@@ -582,7 +582,7 @@ func _testo_mercato(e: Dictionary) -> String:
 		"scommessa": return t + "tiri 2 dadi %s: con 4 o più Marchi vinci 5 Oro" % e["dado"]
 		"costruzione": return t + "costruisci un'Impresa in più"
 		"conoscenza": return "una Conoscenza di livello %s gratis" % Dati.ROMANI[e["l"]]
-	return t + "ottieni " + Dati.risorse(e["p"])
+	return (t + "ottieni " + Dati.risorse(e["p"])).replace("ottieni Prevedi", "Prevedi").replace("ottieni recuperi", "recuperi")
 
 func _p_costruisci(p: Dictionary) -> void:
 	var g: int = p["g"]

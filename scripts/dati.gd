@@ -131,6 +131,14 @@ static func lati_carta(c: int) -> Array:
 		return ["artigiano", "cav_serpens"]
 	return [CARTE[c][0], CARTE[c][1]]
 
+static func capovolta(c: int, l: String) -> bool:
+	## Vero se il lato costruito è quello stampato a testa in giù sulla carta.
+	if c == JOLLY:
+		return l == "cav_serpens"
+	if c < 0 or c >= CARTE.size():
+		return false
+	return CARTE[c][1] == l and CARTE[c][0] != l
+
 static func img_carta(c: int) -> String:
 	if c == JOLLY:
 		return "c/d04_00"
