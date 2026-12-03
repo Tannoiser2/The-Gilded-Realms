@@ -29,6 +29,10 @@ signal rilascio(dati: Dictionary, indice: int, punto: Vector2)
 var ancore := {}
 ## Pezzi sul tavolo che si possono afferrare e trascinare (la torre della Postura).
 var nodi := {}
+## Oggetti del tavolo legati a ogni ancora: sono loro a illuminarsi quando si può usarli.
+var oggetti := {}
+var illuminati := []
+var fondi: Node3D
 var sorgenti := []
 var presa := {}
 ## Durante un trascinamento si illuminano solo le zone dove il pezzo si può lasciare.
@@ -41,6 +45,8 @@ var premuto_in := Vector2(-999, -999)
 var tempo := 0.0
 var mat_luce: StandardMaterial3D
 var mat_luce_forte: StandardMaterial3D
+var mat_velo: StandardMaterial3D
+var mat_velo_forte: StandardMaterial3D
 
 func _ready() -> void:
 	stretch = true
@@ -90,13 +96,19 @@ func _ready() -> void:
 	mondo.add_child(dadi_nodo)
 	luci = Node3D.new()
 	mondo.add_child(luci)
+	# luce aggiunta sopra gli oggetti utilizzabili: calda, ferma, non abbagliante
 	mat_luce = StandardMaterial3D.new()
 	mat_luce.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat_luce.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat_luce.albedo_color = Color(1.0, 0.82, 0.35, 0.9)
-	mat_luce.no_depth_test = false
+	mat_luce.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat_luce.albedo_color = Color(0.24, 0.18, 0.05)
 	mat_luce_forte = mat_luce.duplicate()
-	mat_luce_forte.albedo_color = Color(1.0, 0.95, 0.7, 1.0)
+	mat_luce_forte.albedo_color = Color(0.42, 0.33, 0.1)
+	mat_velo = StandardMaterial3D.new()
+	mat_velo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat_velo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat_velo.albedo_color = Color(1.0, 0.85, 0.4, 0.16)
+	mat_velo_forte = mat_velo.duplicate()
+	mat_velo_forte.albedo_color = Color(1.0, 0.88, 0.45, 0.3)
 	var j = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sagome.json"))
 	if j is Dictionary:
 		sagome = j
@@ -330,48 +342,56 @@ func _foto_luce(percorso: String, metallo := 0.0, ruvido := 0.6) -> StandardMate
 	return mat_cache[k]
 
 func _estruso(chiave: String, poli: PackedVector2Array, h: float) -> ArrayMesh:
-	## Un pezzo piatto ricavato da un contorno (in X, Z), alto h: faccia superiore con UV dall'alto, fianchi, fondo.
+	## Un pezzo piatto ricavato da un contorno (in X, Z), alto h: faccia sopra con le UV viste dall'alto,
+	## fianchi e fondo. Ogni triangolo è girato in modo che la sua faccia guardi verso la normale voluta.
 	if mesh_cache.has(chiave):
 		return mesh_cache[chiave]
 	var mn := Vector2(1e9, 1e9)
 	var mx := Vector2(-1e9, -1e9)
+	var centro := Vector2.ZERO
 	for v in poli:
 		mn = Vector2(min(mn.x, v.x), min(mn.y, v.y))
 		mx = Vector2(max(mx.x, v.x), max(mx.y, v.y))
-	var tri := Geometry2D.triangulate_polygon(poli)
+		centro += v
+	centro /= poli.size()
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var area := 0.0
-	for i in poli.size():
-		area += poli[i].x * poli[(i + 1) % poli.size()].y - poli[(i + 1) % poli.size()].x * poli[i].y
-	var dir := 1.0 if area > 0 else -1.0
+	var tri := Geometry2D.triangulate_polygon(poli)
 	for i in range(0, tri.size(), 3):
-		var su := [tri[i + 2], tri[i + 1], tri[i]] if dir < 0 else [tri[i], tri[i + 1], tri[i + 2]]
-		for j in su:
-			st.set_normal(Vector3.UP)
-			st.set_uv((poli[j] - mn) / (mx - mn))
-			st.add_vertex(Vector3(poli[j].x, h * 0.5, poli[j].y))
-		for j in [su[2], su[1], su[0]]:
-			st.set_normal(Vector3.DOWN)
-			st.set_uv((poli[j] - mn) / (mx - mn))
-			st.add_vertex(Vector3(poli[j].x, -h * 0.5, poli[j].y))
+		for faccia in [1.0, -1.0]:
+			var vv := []
+			var uu := []
+			for j in [tri[i], tri[i + 1], tri[i + 2]]:
+				vv.append(Vector3(poli[j].x, h * 0.5 * faccia, poli[j].y))
+				uu.append((poli[j] - mn) / (mx - mn))
+			_tri(st, vv, uu, Vector3(0, faccia, 0))
 	for i in poli.size():
 		var a := poli[i]
 		var b := poli[(i + 1) % poli.size()]
-		var nrm := Vector3(b.y - a.y, 0, a.x - b.x).normalized() * -dir
+		var fuori := Vector2(b.y - a.y, a.x - b.x).normalized()
+		if fuori.dot((a + b) * 0.5 - centro) < 0:
+			fuori = -fuori
+		var nrm := Vector3(fuori.x, 0, fuori.y)
 		var q := [Vector3(a.x, h * 0.5, a.y), Vector3(b.x, h * 0.5, b.y), Vector3(b.x, -h * 0.5, b.y), Vector3(a.x, -h * 0.5, a.y)]
 		var lu := a.distance_to(b)
 		var uv := [Vector2(0, 0), Vector2(lu, 0), Vector2(lu, 1), Vector2(0, 1)]
-		var giro := [0, 1, 2, 0, 2, 3] if dir > 0 else [0, 2, 1, 0, 3, 2]
-		for j in giro:
-			st.set_normal(nrm)
-			st.set_uv(uv[j])
-			st.add_vertex(q[j])
+		_tri(st, [q[0], q[1], q[2]], [uv[0], uv[1], uv[2]], nrm)
+		_tri(st, [q[0], q[2], q[3]], [uv[0], uv[2], uv[3]], nrm)
 	var mesh := st.commit()
 	mesh_cache[chiave] = mesh
 	return mesh
 
-func _moneta(pos: Vector3, oro := true, r := 0.17) -> void:
+func _tri(st: SurfaceTool, v: Array, uv: Array, nrm: Vector3) -> void:
+	## In Godot è davanti la faccia i cui vertici girano in senso orario visti da fuori.
+	var ordine := [0, 1, 2]
+	if (v[1] - v[0]).cross(v[2] - v[0]).dot(nrm) > 0:
+		ordine = [0, 2, 1]
+	for k in ordine:
+		st.set_normal(nrm)
+		st.set_uv(uv[k])
+		st.add_vertex(v[k])
+
+func _moneta(pos: Vector3, oro := true, r := 0.17) -> Node3D:
 	## Una moneta di metallo, sottile, con il conio sulla faccia.
 	var h := 0.045
 	var n := MeshInstance3D.new()
@@ -385,6 +405,7 @@ func _moneta(pos: Vector3, oro := true, r := 0.17) -> void:
 	f.position.y = h * 0.5 + 0.002
 	n.add_child(f)
 	pezzi.add_child(n)
+	return n
 
 func _m_materiale() -> ArrayMesh:
 	var w := 0.27
@@ -394,7 +415,7 @@ func _m_materiale() -> ArrayMesh:
 		Vector2(w / 2 - sm, p / 2), Vector2(-w / 2 + sm, p / 2), Vector2(-w / 2, p / 2 - sm), Vector2(-w / 2, -p / 2 + sm)])
 	return _estruso("materiale", poli, 0.15)
 
-func _materiale(pos: Vector3, gira := 0.0) -> void:
+func _materiale(pos: Vector3, gira := 0.0) -> Node3D:
 	## Il Materiale come nelle icone della plancia: un blocco di pietra squadrata con gli spigoli smussati.
 	var n := MeshInstance3D.new()
 	n.mesh = _m_materiale()
@@ -402,6 +423,7 @@ func _materiale(pos: Vector3, gira := 0.0) -> void:
 	n.position = pos + Vector3(0, 0.075, 0)
 	n.rotation.y = gira
 	pezzi.add_child(n)
+	return n
 
 func _m_provvista() -> ArrayMesh:
 	var poli := PackedVector2Array()
@@ -415,7 +437,7 @@ func _m_provvista() -> ArrayMesh:
 		poli.append(Vector2(cos(a), sin(a)) * (r * 0.78 if incavo else r))
 	return _estruso("provvista", poli, 0.13)
 
-func _provvista(pos: Vector3, gira := 0.0) -> void:
+func _provvista(pos: Vector3, gira := 0.0) -> Node3D:
 	## La Provvista come nelle icone della plancia: un pezzo di legno tondo con quattro incavi.
 	var n := MeshInstance3D.new()
 	n.mesh = _m_provvista()
@@ -423,6 +445,7 @@ func _provvista(pos: Vector3, gira := 0.0) -> void:
 	n.position = pos + Vector3(0, 0.065, 0)
 	n.rotation.y = gira + PI * 0.25
 	pezzi.add_child(n)
+	return n
 
 func _torre(fazione: String, col: Color, pos: Vector3, scala := 1.0, segnalino := "") -> Node3D:
 	## La torre della Postura, come la miniatura del gioco: base, corpo colorato con lo stemma, merli in cima.
@@ -457,7 +480,7 @@ func _torre(fazione: String, col: Color, pos: Vector3, scala := 1.0, segnalino :
 		nodo.reparent(radice, false)
 	return radice
 
-func _carretto(pos: Vector3, mat: int, cibo: int, gira := 0.0, scala := 1.0) -> void:
+func _carretto(pos: Vector3, mat: int, cibo: int, gira := 0.0, scala := 1.0) -> Node3D:
 	## Il carretto della Carovana in plastica grigia, con il carico di Materiali e Provviste.
 	var radice := Node3D.new()
 	radice.position = pos
@@ -512,6 +535,7 @@ func _carretto(pos: Vector3, mat: int, cibo: int, gira := 0.0, scala := 1.0) -> 
 		n.position = x + Vector3(0, -0.01, 0)
 		n.rotation.y = PI * 0.25 if carico[i] == "cibo" else 0.0
 		radice.add_child(n)
+	return radice
 
 func _gemma() -> Mesh:
 	if not mesh_cache.has("gemma"):
@@ -587,9 +611,11 @@ func aggiorna(m: Motore, vista: int, mostra_posture: bool) -> void:
 	_nuovi_tiri(S["tiri"])
 	# tabellone centrale
 	nodi = {}
+	oggetti = {}
+	illuminati = []
 	presa = {}
 	sorgenti = []
-	var tb := _carta("co/centro" if m.var_coop() else "t/t17", Vector3(0, 0, -4.6), 3.75, 22.0, PI * 0.5, false, 0.05)
+	var tb := _reg("tabellone", _carta("co/centro" if m.var_coop() else "t/t17", Vector3(0, 0, -4.6), 3.75, 22.0, PI * 0.5, false, 0.05))
 	_anc("tabellone", Vector3(0, 0.1, -4.6), 22.0, 3.75)
 	for r in range(1, S["ultimo"] + 1):
 		var e: Dictionary = S["eventi"][r - 1]
@@ -599,7 +625,7 @@ func aggiorna(m: Motore, vista: int, mostra_posture: bool) -> void:
 			if Dati.ev(e["id"])["tipo"] != "minaccia":
 				continue
 		if id != "":
-			_carta(Dati.ev(id)["img"], pos, 0.74, 1.13, PI * 0.5, e["coperto"])
+			_reg("minaccia/%s" % e["id"], _carta(Dati.ev(id)["img"], pos, 0.74, 1.13, PI * 0.5, e["coperto"]))
 			_anc("minaccia/%s" % e["id"], pos + Vector3(0, 0.1, 0), 1.13, 0.74)
 		else:
 			_carta("c/retro_evento", pos, 0.74, 1.13, PI * 0.5, false)
@@ -638,7 +664,7 @@ func _fronte(m: Motore) -> void:
 	var A := L * 683.0 / 2048.0
 	var x0 := -L * 0.5
 	var z0 := -11.0
-	_carta("plance/fronte", Vector3(0, 0, z0 + A * 0.5), L, A, 0, false, 0.05)
+	_reg("fronte", _carta("plance/fronte", Vector3(0, 0, z0 + A * 0.5), L, A, 0, false, 0.05))
 	_anc("fronte", Vector3(L * 0.25, 0.1, z0 + A * 0.5), L * 0.5, A)
 	var o := Vector3.ZERO
 	var pos: int = min(S["fronte"]["pos"], 13)
@@ -653,7 +679,7 @@ func _fronte(m: Motore) -> void:
 	# Entroterra del Fronte sulla mensola di legno
 	for i in S["fronte"]["entro"].size():
 		var ue: float = 0.06 + min(i, 2) * 0.118 + max(0, i - 2) * 0.03
-		_carta(Dati.img_carta(S["fronte"]["entro"][i]), _su(o, x0, z0, L, A, ue, 0.74, 0.05 + max(0, i - 2) * 0.03), 1.0, 1.52)
+		_reg("fronte/entro/%d" % i, _carta(Dati.img_carta(S["fronte"]["entro"][i]), _su(o, x0, z0, L, A, ue, 0.74, 0.05 + max(0, i - 2) * 0.03), 1.0, 1.52))
 		_anc("fronte/entro/%d" % i, _su(o, x0, z0, L, A, ue, 0.74, 0.12), 1.0, 1.52)
 
 func _alleato_fazione(c: String) -> bool:
@@ -679,8 +705,8 @@ func _fortezza(m: Motore) -> void:
 		if not C["usata"]:
 			_solido(_cubo(Vector3(L * 0.24, 0.02, A * 0.42)), Color(0.08, 0.07, 0.07), _su(o, x0, z0, L, A, u, 0.24, 0.06), 0.9)
 			continue
-		_carta("co/muro_%d" % C["muro"], _su(o, x0, z0, L, A, u, 0.345, 0.05), L * 0.24, L * 0.24 * 306.0 / 480.0, 0, false, 0.04)
-		_carta("co/rocca_%d" % C["rocca"], _su(o, x0, z0, L, A, u, 0.43, 0.05), L * 0.24, L * 0.24 * 306.0 / 480.0, 0, false, 0.04)
+		_reg("corsia/%d" % l, _carta("co/muro_%d" % C["muro"], _su(o, x0, z0, L, A, u, 0.345, 0.05), L * 0.24, L * 0.24 * 306.0 / 480.0, 0, false, 0.04))
+		_reg("corsia/%d" % l, _carta("co/rocca_%d" % C["rocca"], _su(o, x0, z0, L, A, u, 0.43, 0.05), L * 0.24, L * 0.24 * 306.0 / 480.0, 0, false, 0.04))
 		if C["sar"] >= 0:
 			_carta("co/sarrukar", _su(o, x0, z0, L, A, u, vs[C["sar"]], 0.07), 0.8, 0.67, 0, false, 0.08)
 		if C["cat"] > 0:
@@ -691,7 +717,7 @@ func _fortezza(m: Motore) -> void:
 			_carta(Dati.ADDON[C["add"]]["img"], _su(o, x0, z0, L, A, u, 0.5, 0.05), 0.75, 0.7, 0, false, 0.05)
 	# le tre Requisizioni di Guerra
 	for i in co["req"].size():
-		_carta(Dati.REQUISIZIONI[co["req"][i]]["img"], _su(o, x0, z0, L, A, 0.17 + i * 0.333, 0.69, 0.05), 1.3, 1.98)
+		_reg("req/%d" % i, _carta(Dati.REQUISIZIONI[co["req"][i]]["img"], _su(o, x0, z0, L, A, 0.17 + i * 0.333, 0.69, 0.05), 1.3, 1.98))
 		_anc("req/%d" % i, _su(o, x0, z0, L, A, 0.17 + i * 0.333, 0.69, 0.1), 1.3, 1.98)
 	# Punti Regno sul tracciato da 0 a 10: oltre il 10 un gettone d'oro segna la decina
 	var pr: int = co["pr"]
@@ -721,12 +747,14 @@ func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> v
 	for k in G["entro"].size():
 		var img: String = Dati.img_carta(G["entro"][k]) if mio else "c/retro_impresa"
 		var u: float = slot[k] if k < 3 else 0.344 + (k - 2) * 0.04
-		_carta(img, _su(o, sx, sz, SL, SA, u, 0.36, 0.05 + max(0, k - 2) * 0.03), 1.1, 1.68)
+		var ne2 := _carta(img, _su(o, sx, sz, SL, SA, u, 0.36, 0.05 + max(0, k - 2) * 0.03), 1.1, 1.68)
+		_reg("g%d/entro/%d" % [g, k], ne2)
+		_reg("g%d/entroterra" % g, ne2)
 		_anc("g%d/entro/%d" % [g, k], _su(o, sx, sz, SL, SA, u, 0.36, 0.1), 1.1, 1.68)
 	_anc("g%d/entroterra" % g, _su(o, sx, sz, SL, SA, 0.215, 0.37, 0.1), SL * 0.4, SA * 0.7)
 	# il carretto della Carovana: a casa nel suo scaffale, in viaggio sull'Evento dell'Anno del ritorno
 	if G["car"]["stato"] == "casa":
-		_carretto(_su(o, sx, sz, SL, SA, 0.49, 0.62, 0.05), 0, 0, 0.0, 0.85)
+		_reg("g%d/car" % g, _carretto(_su(o, sx, sz, SL, SA, 0.49, 0.62, 0.05), 0, 0, 0.0, 0.85))
 		_anc("g%d/car" % g, _su(o, sx, sz, SL, SA, 0.49, 0.55, 0.3), SL * 0.16, SA * 0.85)
 	else:
 		var pe := _posto_evento(min(G["car"]["round"], S["ultimo"]))
@@ -748,16 +776,16 @@ func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> v
 	if G["missione"] >= 0:
 		_carta("c/d74_%02d" % G["missione"], _su(o, sx, sz, SL, SA, 0.92, 0.41), 1.0, 1.52, 0, G["missione_fatta"])
 	# Province sulla mensola sotto la striscia
+	var posti_prov := {}
 	var PL := SL / 5.0 - 0.04
 	var PA := PL * 686.0 / 400.0
 	var pz := sz + SA * 0.8
 	var i := 0
 	for p in Dati.PROV:
 		var pp := o + Vector3(sx + 0.02 + PL * 0.5 + i * (PL + 0.04), 0.07, pz + PA * 0.5)
-		_carta("prov/%s_%d" % [p, G["prov"][p]], pp, PL, PA)
+		_reg("g%d/prov/%s" % [g, p], _carta("prov/%s_%d" % [p, G["prov"][p]], pp, PL, PA))
 		_anc("g%d/prov/%s" % [g, p], pp, PL, PA)
-		if G["postura"] == "lavoro" and G["dove"] == p and mostra_posture:
-			_gettone("t/t66", pp + Vector3(0, 0.03, 0.55), 0.62, 0.1, col.darkened(0.3))
+		posti_prov[p] = pp
 		if p == "mil":
 			for f in G["forti"]:
 				var nf := MeshInstance3D.new()
@@ -783,7 +811,7 @@ func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> v
 	var passo_t: float = min(CW + 0.06, (SL - 1.15 - CW) / max(1, min(G["terr"].size(), per_riga) - 1))
 	for k in G["terr"].size():
 		var tp := o + Vector3(sx + CW * 0.5 + 0.05 + (k % per_riga) * passo_t, 0.03 + (k / per_riga) * 0.04, tz + CH * 0.5 + (k / per_riga) * 0.75)
-		_carta(Dati.img_pezzo(G["terr"][k]["c"], G["terr"][k]["l"]), tp, CW, CH, PI if Dati.capovolta(G["terr"][k]["c"], G["terr"][k]["l"]) else 0.0)
+		_reg("g%d/terr/%d" % [g, k], _carta(Dati.img_pezzo(G["terr"][k]["c"], G["terr"][k]["l"]), tp, CW, CH, PI if Dati.capovolta(G["terr"][k]["c"], G["terr"][k]["l"]) else 0.0))
 		_anc("g%d/terr/%d" % [g, k], tp, CW, CH if k / per_riga == (G["terr"].size() - 1) / per_riga else 0.75)
 	if PANNELLO_FAZ.has(G["fazione"]):
 		_carta(PANNELLO_FAZ[G["fazione"]], o + Vector3(sx + SL - 0.5, 0, cz + 2.0), 0.95, 3.8, 0, false, 0.05)
@@ -802,7 +830,12 @@ func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> v
 	# Popolazione nei sei cerchi: in piedi se disponibile, stesa se esaurita
 	for k in G["popmax"]:
 		var c2 := _su(o, rx, rz, RL, RA, [0.135, 0.32][k % 2], [0.0625, 0.156, 0.253][k / 2])
-		_gettone("t/t%02d" % F["pop"], c2 + Vector3(0, -0.02, 0), 0.62, 0.12, col.darkened(0.35) if k < G["pop"] else Color(0.2, 0.19, 0.18), k >= G["pop"])
+		var np := _gettone("t/t%02d" % F["pop"], c2 + Vector3(0, -0.02, 0), 0.62, 0.12, col.darkened(0.35) if k < G["pop"] else Color(0.2, 0.19, 0.18), k >= G["pop"])
+		_reg("g%d/pop" % g, np)
+		if k < G["pop"]:
+			_reg("g%d/pop_libera" % g, np)
+			if k == G["pop"] - 1:
+				nodi["g%d/pop" % g] = np
 	# Tesoro nella cassa
 	var t := _su(o, rx, rz, RL, RA, 0.53, 0.05, 0.04)
 	_anc("g%d/oro" % g, t + Vector3(0.45 * kk, 0.1, 0.05), 1.3 * kk, 0.5 * kk)
@@ -812,19 +845,19 @@ func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> v
 	_anc("g%d/det" % g, t + Vector3(1.2 * kk, 0.1, 1.3 * kk), 0.65 * kk, 0.55 * kk)
 	for k in G["arg"] / 2:
 		var c3: int = k / 5
-		_moneta(t + Vector3((c3 % 4) * 0.37, (k % 5) * 0.046, (c3 / 4) * 0.37), true)
+		_reg("g%d/oro" % g, _moneta(t + Vector3((c3 % 4) * 0.37, (k % 5) * 0.046, (c3 / 4) * 0.37), true))
 	if G["arg"] % 2 == 1:
-		_moneta(t + Vector3(1.1 * kk, 0, 0), false, 0.14)
+		_reg("g%d/oro" % g, _moneta(t + Vector3(1.1 * kk, 0, 0), false, 0.14))
 	for k in G["mat"]:
 		var c3: int = k % 8
-		_materiale(t + Vector3((c3 % 4) * 0.31 - 0.05, (k / 8) * 0.15, 0.58 * kk + (c3 / 4) * 0.22), 0.08 * ((k * 7) % 3 - 1))
+		_reg("g%d/mat" % g, _materiale(t + Vector3((c3 % 4) * 0.31 - 0.05, (k / 8) * 0.15, 0.58 * kk + (c3 / 4) * 0.22), 0.08 * ((k * 7) % 3 - 1)))
 	for k in G["cibo"]:
 		var c3: int = k % 8
-		_provvista(t + Vector3((c3 % 4) * 0.32 - 0.05, (k / 8) * 0.13, 1.12 * kk + (c3 / 4) * 0.3), k * 0.4)
+		_reg("g%d/cibo" % g, _provvista(t + Vector3((c3 % 4) * 0.32 - 0.05, (k / 8) * 0.13, 1.12 * kk + (c3 / 4) * 0.3), k * 0.4))
 	for k in G["gemme"]:
-		_gettone("t/t12", t + Vector3((1.05 + (k % 2) * 0.3) * kk, (k / 4) * 0.1, (0.55 + ((k / 2) % 2) * 0.3) * kk), 0.34, 0.1, Color(0.35, 0.2, 0.5))
+		_reg("g%d/gemme" % g, _gettone("t/t12", t + Vector3((1.05 + (k % 2) * 0.3) * kk, (k / 4) * 0.1, (0.55 + ((k / 2) % 2) * 0.3) * kk), 0.34, 0.1, Color(0.35, 0.2, 0.5)))
 	for k in G["det"]:
-		_gettone("t/t13", t + Vector3((1.05 + (k % 2) * 0.3) * kk, (k / 4) * 0.1, (1.15 + ((k / 2) % 2) * 0.3) * kk), 0.34, 0.1, Color(0.5, 0.15, 0.12))
+		_reg("g%d/det" % g, _gettone("t/t13", t + Vector3((1.05 + (k % 2) * 0.3) * kk, (k / 4) * 0.1, (1.15 + ((k / 2) % 2) * 0.3) * kk), 0.34, 0.1, Color(0.5, 0.15, 0.12)))
 	# Esercito: le carte delle Unità coricate e sovrapposte nella colonna
 	var ne: int = G["eser"].size()
 	var colonna := (0.995 - 0.435) * RA
@@ -832,16 +865,28 @@ func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> v
 	for k in ne:
 		var x: Dictionary = G["eser"][k]
 		var pz2 := _su(o, rx, rz, RL, RA, 0.263, 0.435, 0.05 + k * 0.025) + Vector3(0, 0, CH * 0.5 + k * passo)
-		_carta(Dati.img_pezzo(x["c"], x["l"]), pz2, CW, CH, PI if Dati.capovolta(x["c"], x["l"]) else 0.0, false, 0.03)
+		var nu := _carta(Dati.img_pezzo(x["c"], x["l"]), pz2, CW, CH, PI if Dati.capovolta(x["c"], x["l"]) else 0.0, false, 0.03)
+		_reg("g%d/eser/%d" % [g, k], nu)
+		_reg("g%d/esercito" % g, nu)
 		var vis: float = CH if k == ne - 1 else passo
 		_anc("g%d/eser/%d" % [g, k], pz2 + Vector3(0, 0.05, -CH * 0.5 + vis * 0.5), CW, vis)
 	# la torre della Postura; la Postura scoperta sta in cima
+	# a casa sta nello spazio libero a destra della striscia; scelta la Postura, resta dove la si è posata:
+	# sulla Provincia del Lavoro, sull'Esercito per la Difesa, sul tabellone per l'Attacco.
+	# La Postura degli altri resta segreta finché non si scopre.
+	var vedo: bool = (mostra_posture or mio) and G["postura"] != ""
 	var segno := ""
-	if mostra_posture and G["postura"] != "":
+	if vedo:
 		segno = {"lavoro": "t/t66", "difesa": "t/t64", "attacco": "t/t65"}.get(G["postura"], "")
-	# nello spazio libero a destra della striscia, sopra la plancia del Regno: non copre nessuna carta
-	var tp2 := o + Vector3(rx + 0.65, 0.0, sz + 0.62)
-	nodi["g%d/torre" % g] = _torre(G["fazione"], col, tp2, 1.0, segno)
+	var casa := o + Vector3(rx + 0.65, 0.0, sz + 0.62)
+	var tp2 := casa
+	if vedo and G["postura"] == "lavoro" and posti_prov.has(G["dove"]):
+		tp2 = posti_prov[G["dove"]] + Vector3(0.25, 0.0, 0.45)
+	elif vedo and G["postura"] == "difesa":
+		tp2 = _su(o, rx, rz, RL, RA, 0.263, 0.5, 0.06)
+	elif vedo and G["postura"] == "attacco":
+		tp2 = _posto_evento(S["round"]) + Vector3(-0.6 + g * 0.42, 0.0, 1.2 if S["round"] <= 6 else -1.2)
+	nodi["g%d/torre" % g] = _reg("g%d/torre" % g, _torre(G["fazione"], col, tp2, 1.0, segno))
 	_anc("g%d/torre" % g, tp2 + Vector3(0, 0.5, 0), 0.95, 0.95)
 	# Coda di Costruzione: carte coricate sotto le linguette 4, 3, 2, 1 del bordo destro
 	var conta := {}
@@ -850,7 +895,9 @@ func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> v
 		conta[x["pos"]] = c + 1
 		var v: float = [0.885, 0.63, 0.375, 0.12][min(x["pos"], 4) - 1]
 		var cp := _su(o, rx, rz, RL, RA, 1.0, v, 0.04 + c * 0.035) + Vector3(CW * 0.5 + 0.06 + c * 0.14, 0, c * 0.2)
-		_carta(Dati.img_pezzo(x["c"], x["l"]), cp, CW, CH, PI if Dati.capovolta(x["c"], x["l"]) else 0.0)
+		var nq := _carta(Dati.img_pezzo(x["c"], x["l"]), cp, CW, CH, PI if Dati.capovolta(x["c"], x["l"]) else 0.0)
+		_reg("g%d/coda/%d" % [g, G["coda"].find(x)], nq)
+		_reg("g%d/coda" % g, nq)
 		_anc("g%d/coda/%d" % [g, G["coda"].find(x)], cp + Vector3(0, 0.05, 0), CW, CH)
 
 # ---------------------------------------------------------------- dadi in 3D
@@ -934,9 +981,6 @@ func _lancia_dado(d: String, faccia: int, inizio: Vector3, fine: Vector3, durata
 
 func _process(delta: float) -> void:
 	tempo += delta
-	if not zone.is_empty():
-		var a := 0.45 + 0.4 * (0.5 + 0.5 * sin(tempo * 4.0))
-		mat_luce.albedo_color.a = a
 	if dadi_anim.is_empty():
 		return
 	var resto := []
@@ -961,6 +1005,11 @@ func _process(delta: float) -> void:
 
 # ---------------------------------------------------------------- gioco sul tavolo: zone, tocco, trascinamento
 
+func _reg(k: String, n: Node3D) -> Node3D:
+	if n != null:
+		oggetti.get_or_add(k, []).append(n)
+	return n
+
 func _anc(k: String, c: Vector3, w: float, h: float) -> void:
 	ancore[k] = {"r": Rect2(c.x - w * 0.5, c.z - h * 0.5, w, h), "y": c.y}
 
@@ -977,7 +1026,21 @@ func imposta_zone(z: Array) -> void:
 	zona_drop = -1
 	_disegna_luci()
 
+func _illumina(n: Node, mt: Material) -> void:
+	if n is MeshInstance3D:
+		n.material_overlay = mt
+		illuminati.append(n)
+	for c in n.get_children():
+		_illumina(c, mt)
+
 func _disegna_luci() -> void:
+	## Si illuminano gli oggetti con cui si può fare qualcosa (carte, segnalini, risorse, torre), con una
+	## luce calda e ferma; quello sotto il dito o il mouse un po' di più. Dove non c'è un oggetto
+	## (una Coda vuota, il tabellone) compare solo mentre si trascina un leggero velo dorato.
+	for n in illuminati:
+		if is_instance_valid(n):
+			n.material_overlay = null
+	illuminati = []
 	UI.svuota(luci)
 	for i in zones_count():
 		var z: Dictionary = zone[i]
@@ -986,21 +1049,23 @@ func _disegna_luci() -> void:
 				continue
 		elif z.get("solo_drop", false):
 			continue
-		var r: Rect2 = z["r"]
 		var forte: bool = i == zona_hover or i == zona_drop or z.get("forte", false)
-		var mt: StandardMaterial3D = mat_luce_forte if forte else mat_luce
-		var sp := 0.07 if forte else 0.05
-		var y: float = z["y"] + 0.06
-		for lato in [[Vector3(r.size.x + sp, 0.03, sp), Vector3(r.get_center().x, y, r.position.y)],
-				[Vector3(r.size.x + sp, 0.03, sp), Vector3(r.get_center().x, y, r.end.y)],
-				[Vector3(sp, 0.03, r.size.y + sp), Vector3(r.position.x, y, r.get_center().y)],
-				[Vector3(sp, 0.03, r.size.y + sp), Vector3(r.end.x, y, r.get_center().y)]]:
-			var n := MeshInstance3D.new()
-			n.mesh = _cubo(lato[0])
-			n.material_override = mt
-			n.position = lato[1]
-			luci.add_child(n)
-	set_process(true)
+		var ogg: Array = oggetti.get(z["k"], [])
+		if z["k"].ends_with("/pop"):
+			ogg = oggetti.get(z["k"] + "_libera", ogg)
+		if not ogg.is_empty() and z["k"] != "tabellone" and z["k"] != "fronte":
+			for n in ogg:
+				if is_instance_valid(n):
+					_illumina(n, mat_luce_forte if forte else mat_luce)
+			continue
+		var r: Rect2 = z["r"]
+		var velo := MeshInstance3D.new()
+		var pm := PlaneMesh.new()
+		pm.size = r.size
+		velo.mesh = pm
+		velo.material_override = mat_velo_forte if forte else mat_velo
+		velo.position = Vector3(r.get_center().x, z["y"] + 0.02, r.get_center().y)
+		luci.add_child(velo)
 
 func imposta_sorgenti(s: Array) -> void:
 	## s: elenco di {"k": ancora del pezzo da afferrare, "dati": {"drop", "bersagli", "ops"}}.

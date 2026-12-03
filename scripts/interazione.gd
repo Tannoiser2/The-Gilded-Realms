@@ -3,7 +3,7 @@ class_name Interazione
 ## quali carte o segnalini si trascinano e dove, e quali scelte restano come pulsanti o come carte da scegliere.
 
 const SUGGERIMENTI := {
-	"costruisci": "Trascina un'Impresa dalla mano sulla Coda per costruirla; tocca ciò che è illuminato per le altre mosse.",
+	"costruisci": "Trascina un'Impresa dalla mano sulla Coda per costruirla. Per una Costruzione Extra puoi anche portare un cittadino sulla Coda. Tocca ciò che è illuminato per le altre mosse.",
 	"azioni": "Tocca ciò che è illuminato: Province, Popolazione, Coda, Carovana, Tesoro. Trascina una Conoscenza sulla sua Provincia.",
 	"postura": "Trascina la torre: su una Provincia illuminata per il Lavoro, sull'Esercito per la Difesa, sul tabellone degli Eventi per l'Attacco. Oppure trascina un segnalino.",
 	"difesa": "Aggiungi Difesa: tocca un'Unità dell'Esercito, o la carta Esercito per usare una Fortificazione.",
@@ -29,6 +29,8 @@ static func mappa(m, at: Dictionary) -> Dictionary:
 	var tipo: String = at["tipo"]
 	var gestiti := ["costruisci", "azioni", "postura", "accelera", "difesa", "danni", "entroterra", "scarta_carte", "campagne", "scegli_unita", "tiro", "bersaglio_balista"]
 	var torre := {"drop": "torre", "bersagli": {}, "ops": []}
+	# la Costruzione Extra si paga con un cittadino: lo si porta sulla Coda, o lo si tocca
+	var cittadino := {"drop": "pop", "bersagli": {pre + "coda": []}, "ops": []}
 	if not gestiti.has(tipo):
 		r["scelta"] = range(at["op"].size())
 		return r
@@ -46,6 +48,10 @@ static func mappa(m, at: Dictionary) -> Dictionary:
 							carte[chiave] = {"img": Dati.img_carta(c), "titolo": m._nome_carta(c), "drop": "impresa", "bersagli": {pre + "coda": []}, "ops": [], "da": a["da"]}
 						carte[chiave]["bersagli"][pre + "coda"].append(i)
 						carte[chiave]["ops"].append(i)
+						if a.get("extra", false):
+							cittadino["bersagli"][pre + "coda"].append(i)
+							cittadino["ops"].append(i)
+							r["zone"].get_or_add(pre + "pop", []).append(i)
 						continue
 					"conoscenza":
 						var K: Dictionary = Dati.CONOSCENZE[a["id"]]
@@ -121,6 +127,8 @@ static func mappa(m, at: Dictionary) -> Dictionary:
 		r["mano"].append(c)
 	if not torre["ops"].is_empty():
 		r["sorgenti"].append({"k": pre + "torre", "dati": torre})
+	if not cittadino["ops"].is_empty():
+		r["sorgenti"].append({"k": pre + "pop", "dati": cittadino})
 	for s in ["lavoro", "difesa", "attacco"]:
 		if posture.has(s):
 			r["mano"].append(posture[s])
