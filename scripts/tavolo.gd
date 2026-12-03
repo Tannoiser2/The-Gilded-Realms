@@ -828,12 +828,14 @@ func _regno(m: Motore, g: int, o: Vector3, mio: bool, mostra_posture: bool) -> v
 		_carta(Dati.img_pezzo(x["c"], x["l"]), pz2, CW, CH, PI if Dati.capovolta(x["c"], x["l"]) else 0.0, false, 0.03)
 		var vis: float = CH if k == ne - 1 else passo
 		_anc("g%d/eser/%d" % [g, k], pz2 + Vector3(0, 0.05, -CH * 0.5 + vis * 0.5), CW, vis)
-	# la torre della Postura, all'angolo della carta Esercito; la Postura scoperta sta in cima
+	# la torre della Postura; la Postura scoperta sta in cima
 	var segno := ""
 	if mostra_posture and G["postura"] != "":
 		segno = {"lavoro": "t/t66", "difesa": "t/t64", "attacco": "t/t65"}.get(G["postura"], "")
-	nodi["g%d/torre" % g] = _torre(G["fazione"], col, o + Vector3(rx - 0.55, 0.0, pz + PA - 0.35), 1.0, segno)
-	_anc("g%d/torre" % g, o + Vector3(rx - 0.55, 0.5, pz + PA - 0.35), 0.9, 0.9)
+	# nello spazio libero a destra della striscia, sopra la plancia del Regno: non copre nessuna carta
+	var tp2 := o + Vector3(rx + 0.65, 0.0, sz + 0.62)
+	nodi["g%d/torre" % g] = _torre(G["fazione"], col, tp2, 1.0, segno)
+	_anc("g%d/torre" % g, tp2 + Vector3(0, 0.5, 0), 0.95, 0.95)
 	# Coda di Costruzione: carte coricate sotto le linguette 4, 3, 2, 1 del bordo destro
 	var conta := {}
 	for x in G["coda"]:
