@@ -13,6 +13,7 @@ var dist := 21.0
 var imbardata := 0.0
 var inclinazione := 1.02
 var tocchi := {}
+var tocco := ToccoMappa.new()   # gesti con le dita (modulo comune della ludoteca)
 var sagome := {}
 var mesh_cache := {}
 var mat_cache := {}
@@ -152,11 +153,17 @@ func _sposta(rel: Vector2) -> void:
 	_camera()
 
 func _gui_input(ev: InputEvent) -> void:
+	if ToccoMappa.mouse_finto(ev):
+		return   # il mouse simulato dal tocco tace: il tocco è gestito qui sotto
+	# dita: un dito sposta, due dita pizzicano (zoom), girano il tavolo nello stesso verso delle dita
+	# e, salendo o scendendo insieme, lo inclinano; dopo un gesto a due dita il dito rimasto non
+	# sposta il tavolo finché non si alzano tutte le dita
+	var gt := tocco.evento(ev)
 	# un pezzo afferrato (la torre): lo segue il dito o il mouse, il tavolo resta fermo
 	if _trascina_pezzo(ev):
 		accept_event()
 		return
-	if (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT) or (ev is InputEventScreenTouch and ev.index == 0):
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
 		if ev.pressed:
 			premuto_in = ev.position
 		elif ev.position.distance_to(premuto_in) < 8.0 and not zone.is_empty():
@@ -165,29 +172,21 @@ func _gui_input(ev: InputEvent) -> void:
 				zona_premuta.emit(i, ev.position)
 	if ev is InputEventMouseMotion and ev.button_mask == 0 and not zone.is_empty():
 		_hover(zona_in(ev.position), ev.position)
-	if ev is InputEventScreenTouch:
-		if ev.pressed:
-			tocchi[ev.index] = ev.position
-		else:
-			tocchi.erase(ev.index)
-	elif ev is InputEventScreenDrag:
-		if tocchi.size() >= 2 and tocchi.has(ev.index):
-			var altro := Vector2.ZERO
-			for k in tocchi:
-				if k != ev.index:
-					altro = tocchi[k]
-			var prima: Vector2 = tocchi[ev.index] - altro
-			var dopo: Vector2 = ev.position - altro
-			if prima.length() > 4.0 and dopo.length() > 4.0:
-				dist *= prima.length() / dopo.length()
-				if not piatta:
-					imbardata -= prima.angle_to(dopo)
-			tocchi[ev.index] = ev.position
-			_camera()
-		elif tocchi.size() == 1 and presa.is_empty():
-			tocchi[ev.index] = ev.position
-			_sposta(ev.relative)
-	elif ev is InputEventMouseButton:
+	if not gt.is_empty():
+		if gt["clic"] and not zone.is_empty():
+			var it := zona_in(gt["centro"])
+			if it >= 0:
+				zona_premuta.emit(it, gt["centro"])
+		dist /= gt["zoom"]
+		if not piatta:
+			imbardata += gt["ruota"]                 # il tavolo gira come le dita
+			inclinazione += gt["inclina"] * 0.004    # due dita che salgono: vista più radente
+		if presa.is_empty() and gt["sposta"] != Vector2.ZERO:
+			_sposta(gt["sposta"])
+		_camera()
+		accept_event()
+		return
+	if ev is InputEventMouseButton:
 		if ev.button_index == MOUSE_BUTTON_WHEEL_UP:
 			dist *= 0.92
 			_camera()
@@ -1087,7 +1086,7 @@ func _trascina_pezzo(ev: InputEvent) -> bool:
 	## Vero se l'evento riguarda un pezzo afferrato: premere sul pezzo lo prenota, muoversi oltre 8 punti
 	## lo solleva e lo porta con sé, rilasciare su una zona illuminata fa la mossa.
 	var premi: bool = (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT) or (ev is InputEventScreenTouch and ev.index == 0)
-	if premi and ev.pressed and presa.is_empty() and tocchi.size() <= 1:
+	if premi and ev.pressed and presa.is_empty() and tocco.tocchi.size() <= 1:
 		var i := _sorgente_in(ev.position)
 		if i >= 0:
 			var nodo: Node3D = nodi[sorgenti[i]["k"]]
